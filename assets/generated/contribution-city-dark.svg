@@ -674,9 +674,10 @@
   <polygon points="864.0,466.0 876.0,472.0 864.0,478.0 852.0,472.0" fill="#111D2E" stroke="#243B55" stroke-width="0.35" opacity="0.6" />
   <polygon points="888.0,466.0 900.0,472.0 888.0,478.0 876.0,472.0" fill="#111D2E" stroke="#243B55" stroke-width="0.35" opacity="0.6" />
   <polygon points="912.0,466.0 924.0,472.0 912.0,478.0 900.0,472.0" fill="#111D2E" stroke="#243B55" stroke-width="0.35" opacity="0.6" />
-  <polygon points="925.7,429.0 936.0,434.2 936.0,477.2 925.7,472.0" fill="#0369A1" stroke="#080D15" stroke-width="0.4" />
-  <polygon points="936.0,434.2 946.3,429.0 946.3,472.0 936.0,477.2" fill="#0C4A6E" stroke="#080D15" stroke-width="0.4" />
-  <polygon points="936.0,423.8 946.3,429.0 936.0,434.2 925.7,429.0" fill="#0284C7" stroke="#080D15" stroke-width="0.4" />
+  <polygon points="925.7,425.5 936.0,430.6 936.0,477.2 925.7,472.0" fill="#06B6D4" stroke="#080D15" stroke-width="0.4" />
+  <polygon points="936.0,430.6 946.3,425.5 946.3,472.0 936.0,477.2" fill="#0E7490" stroke="#080D15" stroke-width="0.4" />
+  <polygon points="936.0,420.3 946.3,425.5 936.0,430.6 925.7,425.5" fill="#22D3EE" stroke="#080D15" stroke-width="0.4" />
+  <circle cx="936.0" cy="425.5" r="2.2" fill="#22D3EE"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.6s" begin="1.10s" repeatCount="indefinite" /></circle>
   <polygon points="828.0,472.0 840.0,478.0 828.0,484.0 816.0,478.0" fill="#111D2E" stroke="#243B55" stroke-width="0.35" opacity="0.6" />
   <polygon points="852.0,472.0 864.0,478.0 852.0,484.0 840.0,478.0" fill="#111D2E" stroke="#243B55" stroke-width="0.35" opacity="0.6" />
   <polygon points="876.0,472.0 888.0,478.0 876.0,484.0 864.0,478.0" fill="#111D2E" stroke="#243B55" stroke-width="0.35" opacity="0.6" />
@@ -695,7 +696,7 @@
   <polygon points="864.0,490.0 876.0,496.0 864.0,502.0 852.0,496.0" fill="#111D2E" stroke="#243B55" stroke-width="0.35" opacity="0.6" />
   <rect x="48" y="508" width="210" height="64" rx="10" fill="#101E30" stroke="#243B55" stroke-width="1.2" />
   <text x="62" y="530" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">TOTAL CONTRIBUTIONS</text>
-  <text x="62" y="556" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">566</text>
+  <text x="62" y="556" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">567</text>
   <rect x="271" y="508" width="210" height="64" rx="10" fill="#101E30" stroke="#243B55" stroke-width="1.2" />
   <text x="285" y="530" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">ACTIVE DAYS</text>
   <text x="285" y="556" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">120</text>
@@ -708,5 +709,5 @@
   <rect x="940" y="508" width="210" height="64" rx="10" fill="#101E30" stroke="#243B55" stroke-width="1.2" />
   <text x="954" y="530" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">MOST ACTIVE DAY</text>
   <text x="954" y="556" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">20 (2026-02-08)</text>
-  <text x="1152" y="72" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">2025-12-21 → 2026-12-21 · updated 2026-12-21 15:22 UTC</text>
+  <text x="1152" y="72" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">2025-12-21 → 2026-12-21 · updated 2026-12-21 15:28 UTC</text>
 </svg>
