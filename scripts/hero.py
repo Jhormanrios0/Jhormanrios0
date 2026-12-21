@@ -8,170 +8,204 @@ from typing import Any
 from svg_utils import FONT_MONO, FONT_SANS, esc, format_number, svg_open
 
 
-def _render_linux_vector(t: dict[str, Any]) -> str:
-    """Crisp vector Tux (Linux) silhouette with high-contrast rim so it pops on dark/light."""
-    rim = t["secondary"]
-    return (
-        f'      <!-- Tux Silhouette + Rim -->\n'
-        f'      <path d="M 80 10 C 56 10, 44 26, 46 48 C 36 62, 16 86, 12 104 C 10 112, 20 114, 30 104 C 34 100, 38 92, 42 86 C 40 112, 44 136, 56 146 C 68 154, 92 154, 104 146 C 116 136, 120 112, 118 86 C 122 92, 126 100, 130 104 C 140 114, 150 112, 148 104 C 144 86, 124 62, 114 48 C 116 26, 104 10, 80 10 Z" fill="#111827" stroke="{rim}" stroke-width="2.2" stroke-linejoin="round" />\n'
-        f'      <!-- White Belly -->\n'
-        f'      <path d="M 80 62 C 62 62, 50 82, 50 110 C 50 134, 62 146, 80 146 C 98 146, 110 134, 110 110 C 110 82, 98 62, 80 62 Z" fill="#F8FAFC" />\n'
-        f'      <!-- Eyes -->\n'
-        f'      <ellipse cx="67" cy="36" rx="8.5" ry="11.5" transform="rotate(-8 67 36)" fill="#F8FAFC" />\n'
-        f'      <ellipse cx="93" cy="36" rx="8.5" ry="11.5" transform="rotate(8 93 36)" fill="#F8FAFC" />\n'
-        f'      <ellipse cx="70" cy="38" rx="3.8" ry="5.2" fill="#0F172A" />\n'
-        f'      <ellipse cx="90" cy="38" rx="3.8" ry="5.2" fill="#0F172A" />\n'
-        f'      <circle cx="71.5" cy="35.5" r="1.4" fill="#FFFFFF" />\n'
-        f'      <circle cx="91.5" cy="35.5" r="1.4" fill="#FFFFFF" />\n'
-        f'      <!-- Beak -->\n'
-        f'      <path d="M 63 48 C 72 42, 88 42, 97 48 C 99 52, 91 63, 80 65 C 69 63, 61 52, 63 48 Z" fill="#F59E0B" stroke="#D97706" stroke-width="1" />\n'
-        f'      <path d="M 66 49 C 74 45, 86 45, 94 49 C 88 53, 72 53, 66 49 Z" fill="#FBBF24" />\n'
-        f'      <!-- Webbed Feet -->\n'
-        f'      <path d="M 60 142 C 48 140, 30 144, 24 152 C 22 156, 30 158, 38 156 C 42 160, 50 160, 56 156 C 62 158, 68 154, 66 148 Z" fill="#F59E0B" stroke="#D97706" stroke-width="1" />\n'
-        f'      <path d="M 100 142 C 112 140, 130 144, 136 152 C 138 156, 130 158, 122 156 C 118 160, 110 160, 104 156 C 98 158, 92 154, 94 148 Z" fill="#F59E0B" stroke="#D97706" stroke-width="1" />'
-    )
+def _pixel_linux_grid() -> list[list[str]]:
+    """36x36 crisp pixel-art sitting Tux (Linux) with high-contrast rim."""
+    n = 36
+    g = [["." for _ in range(n)] for _ in range(n)]
+
+    def ellipse(cx: float, cy: float, rx: float, ry: float, ch: str) -> None:
+        for y in range(n):
+            for x in range(n):
+                if ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1.0:
+                    g[y][x] = ch
+
+    def tilted(cx: float, cy: float, rx: float, ry: float, deg: float, ch: str) -> None:
+        rad = math.radians(deg)
+        ca, sa = math.cos(rad), math.sin(rad)
+        for y in range(n):
+            for x in range(n):
+                dx, dy = (x + 0.5) - cx, (y + 0.5) - cy
+                u = dx * ca + dy * sa
+                v = -dx * sa + dy * ca
+                if (u / rx) ** 2 + (v / ry) ** 2 <= 1.0:
+                    g[y][x] = ch
+
+    # Outer electric-blue rim + dark slate body
+    tilted(8.0, 21.0, 2.6, 7.2, 26.0, "o")
+    tilted(28.0, 21.0, 2.6, 7.2, -26.0, "o")
+    ellipse(18.0, 22.0, 9.2, 9.5, "o")
+    ellipse(18.0, 9.5, 6.8, 6.5, "o")
+
+    tilted(8.0, 21.0, 1.7, 6.0, 26.0, "b")
+    tilted(28.0, 21.0, 1.7, 6.0, -26.0, "b")
+    ellipse(18.0, 22.0, 8.0, 8.3, "b")
+    ellipse(18.0, 9.5, 5.7, 5.4, "b")
+
+    # White belly
+    ellipse(18.0, 23.0, 5.8, 6.8, "*")
+    ellipse(18.0, 17.0, 4.0, 3.2, "*")
+
+    # Eyes (white ovals + cyan/dark pupils)
+    ellipse(15.2, 8.2, 1.7, 2.3, "*")
+    ellipse(20.8, 8.2, 1.7, 2.3, "*")
+    g[8][15] = "#"
+    g[8][20] = "#"
+
+    # Golden beak
+    for y in range(10, 14):
+        hw = 3.6 * (1.0 - (y - 10) / 4.2)
+        for x in range(int(18 - hw), int(18 + hw) + 1):
+            g[y][x] = "y"
+
+    # Webbed golden feet
+    tilted(11.5, 31.8, 4.4, 2.1, -10.0, "y")
+    tilted(24.5, 31.8, 4.4, 2.1, 10.0, "y")
+    return g
 
 
-def _render_dev_vector(t: dict[str, Any]) -> str:
-    """Crisp frameless </> developer symbol."""
-    c1 = t["accent"]
-    c2 = t["text_primary"]
-    return (
-        f'      <path d="M 54 44 L 14 82 L 54 120" fill="none" stroke="{c1}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />\n'
-        f'      <line x1="94" y1="34" x2="66" y2="130" stroke="{c2}" stroke-width="12" stroke-linecap="round" />\n'
-        f'      <path d="M 106 44 L 146 82 L 106 120" fill="none" stroke="{c1}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />'
-    )
+def _pixel_dev_grid() -> list[list[str]]:
+    """36x36 crisp pixel-art </> developer symbol (no outer frame)."""
+    n = 36
+    g = [["." for _ in range(n)] for _ in range(n)]
+
+    # '<' bracket
+    for i in range(9):
+        for t in (0, 1, 2):
+            g[18 - i][3 + i + t] = "#"
+            g[18 + i][3 + i + t] = "#"
+    # '/' slash
+    for i in range(22):
+        px = 21 - int(i * 0.42)
+        for t in (0, 1, 2):
+            g[7 + i][px + t] = "*"
+    # '>' bracket
+    for i in range(9):
+        for t in (0, 1, 2):
+            g[18 - i][32 - i - t] = "#"
+            g[18 + i][32 - i - t] = "#"
+    return g
 
 
-def _render_python_vector(t: dict[str, Any]) -> str:
-    """Crisp interlocking Python dual-snake logo."""
-    blue = t["secondary"]
-    gold = "#FACC15"
-    return (
-        f'      <!-- Blue Top-Left Snake -->\n'
-        f'      <path d="M 79 16 C 55 16, 56 26, 56 26 L 56 38 L 80 38 L 80 43 L 46 43 C 34 43, 28 52, 28 66 C 28 80, 33 88, 44 88 L 54 88 L 54 75 C 54 64, 63 56, 75 56 L 98 56 C 107 56, 113 49, 113 40 L 113 26 C 113 18, 102 16, 79 16 Z" fill="{blue}" />\n'
-        f'      <circle cx="67" cy="27" r="4.2" fill="#0F172A" />\n'
-        f'      <circle cx="68" cy="26" r="1.4" fill="#FFFFFF" />\n'
-        f'      <!-- Yellow Bottom-Right Snake -->\n'
-        f'      <path d="M 81 148 C 105 148, 104 138, 104 138 L 104 126 L 80 126 L 80 121 L 114 121 C 126 121, 132 112, 132 98 C 132 84, 127 76, 116 76 L 106 76 L 106 89 C 106 100, 97 108, 85 108 L 62 108 C 53 108, 47 115, 47 124 L 47 138 C 47 146, 58 148, 81 148 Z" fill="{gold}" />\n'
-        f'      <circle cx="93" cy="137" r="4.2" fill="#0F172A" />\n'
-        f'      <circle cx="94" cy="136" r="1.4" fill="#FFFFFF" />'
-    )
+def _pixel_python_grid() -> list[list[str]]:
+    """36x36 crisp pixel-art Python dual-snake logo."""
+    n = 36
+    g = [["." for _ in range(n)] for _ in range(n)]
+
+    # Top-left blue snake ('+')
+    for y in range(4, 11):
+        for x in range(12, 24):
+            if y == 4 and x in (12, 23):
+                continue
+            g[y][x] = "+"
+    for y in range(11, 18):
+        for x in range(6, 24):
+            if (y == 11 and x == 6) or (y == 17 and x == 6):
+                continue
+            if y >= 15 and x >= 18:
+                continue
+            g[y][x] = "+"
+    for y in range(17, 23):
+        for x in range(6, 12):
+            g[y][x] = "+"
+    g[6][14] = "*"
+    g[6][15] = "*"
+    g[7][14] = "*"
+    g[7][15] = "*"
+
+    # Bottom-right yellow snake ('y')
+    for y in range(12, 18):
+        for x in range(24, 30):
+            g[y][x] = "y"
+    for y in range(17, 24):
+        for x in range(12, 30):
+            if (y == 17 and x <= 17) or (y == 23 and x == 29):
+                continue
+            g[y][x] = "y"
+    for y in range(24, 31):
+        for x in range(12, 24):
+            if y == 30 and x in (12, 23):
+                continue
+            g[y][x] = "y"
+    g[27][20] = "*"
+    g[27][21] = "*"
+    g[28][20] = "*"
+    g[28][21] = "*"
+    return g
 
 
-def _uniform_points_for_scene(scene_idx: int, count: int, t: dict[str, Any]) -> list[tuple[float, float, str]]:
-    """Generate uniform, hole-free particle coordinates inside each logo's 160x164 local box."""
-    pts: list[tuple[float, float, str]] = []
-    # Uniform Fibonacci-spiral / polar-grid sampling inside each logo silhouette
-    golden_angle = math.pi * (3.0 - math.sqrt(5.0))
-    for i in range(count):
-        frac = (i + 0.5) / count
-        ang = i * golden_angle
-        if scene_idx == 0:
-            # Tux bounding pear
-            r = math.sqrt(frac)
-            x = 80.0 + math.cos(ang) * 52.0 * r
-            y = 84.0 + math.sin(ang) * 66.0 * r
-            if y < 56:
-                col = "#F59E0B" if (abs(x - 80) < 16 and y > 44) else "#F8FAFC" if abs(x - 80) < 22 else t["secondary"]
-            elif y > 138:
-                col = "#F59E0B"
-            else:
-                col = "#F8FAFC" if abs(x - 80) < 26 else "#38BDF8"
-        elif scene_idx == 1:
-            # </> 3 strokes
-            third = count // 3
-            if i < third:
-                u = (i / max(third, 1))
-                x = 54.0 - 40.0 * (1.0 - abs(2 * u - 1))
-                y = 44.0 + 76.0 * u
-                col = t["accent"]
-            elif i < 2 * third:
-                u = ((i - third) / max(third, 1))
-                x = 94.0 - 28.0 * u
-                y = 34.0 + 96.0 * u
-                col = t["text_primary"]
-            else:
-                u = ((i - 2 * third) / max(count - 2 * third, 1))
-                x = 106.0 + 40.0 * (1.0 - abs(2 * u - 1))
-                y = 44.0 + 76.0 * u
-                col = t["accent"]
-        else:
-            # Python dual snakes
-            r = math.sqrt(frac)
-            x = 80.0 + math.cos(ang) * 48.0 * r
-            y = 82.0 + math.sin(ang) * 58.0 * r
-            col = t["secondary"] if (y < 82 or x < 64) else "#FACC15"
-
-        pts.append((x, y, col))
-
-    # Sort by angle around center (80, 82) for smooth non-crossing morph
-    pts.sort(key=lambda p: (math.atan2(p[1] - 82.0, p[0] - 80.0), math.hypot(p[0] - 80.0, p[1] - 82.0)))
-    return pts
-
-
-def _render_hybrid_morph(t: dict[str, Any], ox: float, oy: float) -> list[str]:
-    """Render 3 crisp vector resting logos + 300-particle uniform morph bridge."""
+def _render_pixel_morph_scene(
+    grid: list[list[str]],
+    scene_idx: int,
+    t: dict[str, Any],
+    origin_x: float,
+    origin_y: float,
+) -> list[str]:
+    """Render crisp 36x36 pixel-art scene clustered by (color, sector) for 60fps morphing."""
+    palette = {
+        "#": t["accent"],
+        "+": t["secondary"],
+        "o": t["secondary"],
+        "b": "#1E293B",
+        "*": "#F8FAFC",
+        "y": "#FACC15",
+    }
     dur = "12s"
-    # Hold vector crisp during rest, fade out briefly during particle morph
-    vec_op = [
-        "1;1;0;0;0;0;1",
-        "0;0;1;1;0;0;0",
-        "0;0;0;0;1;1;0",
-    ]
-    vec_kt = "0;0.20;0.25;0.53;0.58;0.86;0.91;1"
-    vec_op_fixed = [
-        "1;1;0;0;0;0;0;1",
-        "0;0;0;1;1;0;0;0",
-        "0;0;0;0;0;1;1;0",
-    ]
-    # Simpler 8-keyframe timing:
-    # 0.00-0.20: Linux crisp | 0.20-0.33: morph to DEV | 0.33-0.53: DEV crisp
-    # 0.53-0.66: morph to Python | 0.66-0.86: Python crisp | 0.86-1.00: morph to Linux
-    kt = "0;0.20;0.24;0.30;0.34;0.53;0.57;0.63;0.67;0.86;0.90;0.96;1"
-    v_ops = [
-        "1;1;0;0;0;0;0;0;0;0;0;1;1",
-        "0;0;0;1;1;1;0;0;0;0;0;0;0",
-        "0;0;0;0;0;0;0;1;1;1;0;0;0",
-    ]
-    p_op = "0;0;1;0;0;0;1;0;0;0;1;0;0"
+    if scene_idx == 0:
+        kt = "0;0.22;0.33;0.89;1"
+        op_vals = "1;1;0;0;1"
+        tr_mode = "0_in_out"
+    elif scene_idx == 1:
+        kt = "0;0.22;0.33;0.55;0.66;1"
+        op_vals = "0;0;1;1;0;0"
+        tr_mode = "1_mid"
+    else:
+        kt = "0;0.55;0.66;0.89;1"
+        op_vals = "0;0;1;1;0"
+        tr_mode = "2_end"
 
-    lines: list[str] = [f'    <g transform="translate({ox:.1f}, {oy:.1f})">']
+    cell = 5.0
+    size = 4.2
+    cx_grid, cy_grid = 17.5, 17.5
+    num_sectors = 12
 
-    # Layer A: Crisp vector logos
-    for idx, vec_svg in enumerate((_render_linux_vector(t), _render_dev_vector(t), _render_python_vector(t))):
-        init_o = "1" if idx == 0 else "0"
-        lines.extend([
-            f'      <g opacity="{init_o}">',
-            f'        <animate attributeName="opacity" values="{v_ops[idx]}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite" />',
-            vec_svg,
-            "      </g>",
-        ])
+    clusters: dict[tuple[str, int], list[str]] = {}
+    for r_idx, row in enumerate(grid):
+        for c_idx, ch in enumerate(row):
+            if ch not in palette:
+                continue
+            fill = palette[ch]
+            ang = (math.atan2(r_idx - cy_grid, c_idx - cx_grid) + math.pi) / (2.0 * math.pi)
+            sector = min(num_sectors - 1, int(ang * num_sectors))
+            vx = origin_x + c_idx * cell
+            vy = origin_y + r_idx * cell
+            clusters.setdefault((fill, sector), []).append(
+                f"M{vx:.1f},{vy:.1f}h{size}v{size}h-{size}z"
+            )
 
-    # Layer B: 300-particle uniform morph bridge (active only during transitions)
-    count = 300
-    s0 = _uniform_points_for_scene(0, count, t)
-    s1 = _uniform_points_for_scene(1, count, t)
-    s2 = _uniform_points_for_scene(2, count, t)
-    seq = (0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 0, 0)
-    scenes = (s0, s1, s2)
+    lines: list[str] = []
+    for (fill, sector), cmds in clusters.items():
+        mid_angle = ((sector + 0.5) / num_sectors) * 2.0 * math.pi - math.pi
+        scatter = 34.0 + (sector % 3) * 14.0
+        dx = math.cos(mid_angle) * scatter
+        dy = math.sin(mid_angle) * scatter
 
-    lines.append(f'      <g opacity="0">')
-    lines.append(f'        <animate attributeName="opacity" values="{p_op}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite" />')
-    for i in range(count):
-        frames = [scenes[j][i] for j in seq]
-        xs = ";".join(f"{p[0]:.1f}" for p in frames)
-        ys = ";".join(f"{p[1]:.1f}" for p in frames)
-        cols = ";".join(p[2] for p in frames)
+        if tr_mode == "0_in_out":
+            tr_vals = f"0 0; 0 0; {dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}; 0 0"
+            init_op = "1"
+        elif tr_mode == "1_mid":
+            tr_vals = f"{dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}; 0 0; 0 0; {dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}"
+            init_op = "0"
+        else:
+            tr_vals = f"{dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}; 0 0; 0 0; {dx:.1f} {dy:.1f}"
+            init_op = "0"
+
+        d_attr = "".join(cmds)
         lines.append(
-            f'        <circle cx="{frames[0][0]:.1f}" cy="{frames[0][1]:.1f}" r="1.8" fill="{frames[0][2]}">'
-            f'<animate attributeName="cx" values="{xs}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite" />'
-            f'<animate attributeName="cy" values="{ys}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite" />'
-            f'<animate attributeName="fill" values="{cols}" keyTimes="{kt}" calcMode="discrete" dur="{dur}" repeatCount="indefinite" />'
-            "</circle>"
+            f'    <path d="{d_attr}" fill="{fill}" opacity="{init_op}">'
+            f'<animateTransform attributeName="transform" type="translate" values="{tr_vals}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite" />'
+            f'<animate attributeName="opacity" values="{op_vals}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite" />'
+            f"</path>"
         )
-    lines.append("      </g>")
-    lines.append("    </g>")
     return lines
 
 
@@ -180,7 +214,7 @@ def render_hero(
     theme: dict[str, Any],
     github_data: dict[str, Any] | None = None,
 ) -> str:
-    """Render Developer Universe Hero SVG with crisp Linux/DEV/Python logos and particle morph."""
+    """Render Developer Universe Hero SVG with crisp 36x36 pixel-art Linux/DEV/Python morph."""
     w, h = 1200, 350
     t = theme
     specialties = " · ".join(profile["specialties"])
@@ -199,7 +233,7 @@ def render_hero(
             w,
             h,
             f"{profile['name']} — {profile['title']}",
-            f"Developer Universe identity card for {profile['name']} with Linux, DEV </>, and Python morphing.",
+            f"Developer Universe identity card for {profile['name']} with 36x36 pixel-art Linux, DEV </>, and Python morphing.",
         ),
         "  <defs>",
         '    <linearGradient id="hero-bg" x1="0%" y1="0%" x2="100%" y2="100%">',
@@ -272,7 +306,7 @@ def render_hero(
         f'    <text x="34" y="21" fill="{t["text_primary"]}" font-family="{FONT_MONO}" font-size="12.5">{esc(status_text)}</text>',
         "  </g>",
         "",
-        "  <!-- Right Holo-Stage: Crisp Vector Resting + Particle Morph -->",
+        "  <!-- Right Holo-Stage: 36x36 Pixel Art Morph -->",
         '  <g transform="translate(734, 40)">',
         f'    <polygon points="12,0 404,0 416,12 416,258 404,270 12,270 0,258 0,12" fill="url(#stage-bg)" stroke="{t["border"]}" stroke-width="1.4" />',
         f'    <line x1="28" y1="0" x2="128" y2="0" stroke="{t["accent"]}" stroke-width="2.5" />',
@@ -283,14 +317,16 @@ def render_hero(
         f'    <circle cx="22" cy="18" r="4" fill="{t["primary"]}" />',
         f'    <circle cx="36" cy="18" r="4" fill="{t["secondary"]}" />',
         f'    <circle cx="50" cy="18" r="4" fill="{t["accent"]}" />',
-        f'    <text x="70" y="22" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="11.5">holo-stage · morph.svg</text>',
+        f'    <text x="70" y="22" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="11.5">holo-stage · pixel.svg</text>',
         f'    <rect x="346" y="9" width="52" height="18" rx="4" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1" />',
         f'    <text x="372" y="21.5" text-anchor="middle" fill="{t["accent"]}" font-family="{FONT_MONO}" font-size="10">60fps</text>',
         "",
-        "    <!-- Hybrid Vector + Uniform Particle Morph: Linux -> DEV -> Python -->",
+        "    <!-- 36x36 Pixel Art Scenes: Linux -> DEV -> Python -->",
     ]
 
-    parts.extend(_render_hybrid_morph(t, 128.0, 54.0))
+    parts.extend(_render_pixel_morph_scene(_pixel_linux_grid(), 0, t, 118.0, 46.0))
+    parts.extend(_render_pixel_morph_scene(_pixel_dev_grid(), 1, t, 118.0, 46.0))
+    parts.extend(_render_pixel_morph_scene(_pixel_python_grid(), 2, t, 118.0, 46.0))
 
     parts.extend([
         "",
