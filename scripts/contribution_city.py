@@ -106,18 +106,17 @@ def _draw_animated_iso_prism(
     """Emit 3D prism polygons with 3D rise-in extrusion + continuous 3D camera sway."""
     l_flat, r_flat, t_flat, _ = _prism_faces_at_angle(u, v, half_size, 0.0, 0.0, cx_screen, cy_screen, tile_w, tile_h)
     l_0, r_0, t_0, c_0 = _prism_faces_at_angle(u, v, half_size, height, 0.0, cx_screen, cy_screen, tile_w, tile_h)
-    l_p, r_p, t_p, c_p = _prism_faces_at_angle(u, v, half_size, height, 15.0, cx_screen, cy_screen, tile_w, tile_h)
-    l_n, r_n, t_n, c_n = _prism_faces_at_angle(u, v, half_size, height, -15.0, cx_screen, cy_screen, tile_w, tile_h)
+    l_p, r_p, t_p, c_p = _prism_faces_at_angle(u, v, half_size, height, 10.0, cx_screen, cy_screen, tile_w, tile_h)
+    l_n, r_n, t_n, c_n = _prism_faces_at_angle(u, v, half_size, height, -10.0, cx_screen, cy_screen, tile_w, tile_h)
 
-    cycle_dur = "10s"
-    key_times = "0;0.12;0.34;0.56;0.78;1"
+    cycle_dur = "12s"
+    key_times = "0;0.10;0.33;0.55;0.78;1"
 
     def poly(flat_pts: str, p0: str, pp: str, pn: str, fill: str) -> str:
-        # Single SMIL <animate> per polygon avoids Chrome freeze conflicts:
-        # rises from flat -> full 3D height, then sways -15/+15 deg smoothly.
+        # Omit polygon stroke on animated faces to cut browser rasterization lag significantly
         vals = f"{flat_pts}; {p0}; {pp}; {p0}; {pn}; {p0}"
         return (
-            f'  <polygon points="{p0}" fill="{fill}" stroke="{stroke_color}" stroke-width="0.4">'
+            f'  <polygon points="{p0}" fill="{fill}">'
             f'<animate attributeName="points" values="{vals}" keyTimes="{key_times}" dur="{cycle_dur}" begin="0s" repeatCount="indefinite" />'
             f"</polygon>"
         )
@@ -159,10 +158,10 @@ def render_contribution_city(
     fetched_at = (github_data or {}).get("fetched_at", "Awaiting GitHub API sync")
 
     # Centered isometric geometry for 53 weeks (u in [-26, 26]) x 7 days (v in [-3, 3])
-    tile_w = 23.0
-    tile_h = 11.5
+    tile_w = 21.0
+    tile_h = 10.5
     cx_screen = 600.0
-    cy_screen = 326.0
+    cy_screen = 312.0
 
     def slab_pts_at(angle: float) -> str:
         p1 = _iso_rotate_project(-27.2, -4.2, angle, cx_screen, cy_screen, tile_w, tile_h)
@@ -172,8 +171,8 @@ def render_contribution_city(
         return f"{p1[0]:.1f},{p1[1]:.1f} {p2[0]:.1f},{p2[1]:.1f} {p3[0]:.1f},{p3[1]:.1f} {p4[0]:.1f},{p4[1]:.1f}"
 
     slab_0 = slab_pts_at(0.0)
-    slab_p = slab_pts_at(15.0)
-    slab_n = slab_pts_at(-15.0)
+    slab_p = slab_pts_at(10.0)
+    slab_n = slab_pts_at(-10.0)
     slab_vals = f"{slab_0}; {slab_0}; {slab_p}; {slab_0}; {slab_n}; {slab_0}"
 
     parts = [
@@ -213,7 +212,7 @@ def render_contribution_city(
         "",
         "  <!-- Animated Isometric Base Platform -->",
         f'  <polygon points="{slab_0}" fill="{t["surface"]}" stroke="{t["accent"]}" stroke-width="1.2" stroke-opacity="0.55">',
-        f'    <animate attributeName="points" values="{slab_vals}" keyTimes="0;0.12;0.34;0.56;0.78;1" dur="10s" begin="0s" repeatCount="indefinite" />',
+        f'    <animate attributeName="points" values="{slab_vals}" keyTimes="0;0.10;0.33;0.55;0.78;1" dur="12s" begin="0s" repeatCount="indefinite" />',
         "  </polygon>",
     ])
 
@@ -246,19 +245,25 @@ def render_contribution_city(
         max_building_h = 74.0
         min_building_h = 6.0
 
-        # Month labels along the top-right week axis (static reference)
+        # Clean horizontal month timeline bar below the 3D city (never clipped by rotation)
+        seen_months: list[tuple[int, str]] = []
         last_month = ""
         for w_idx, wk in enumerate(weeks):
             days_in_wk = wk.get("contributionDays", [])
             if not days_in_wk:
                 continue
             m = _month_abbr(str(days_in_wk[0].get("date", "")))
-            if m and m != last_month and (w_idx % 2 == 0 or w_idx > 2):
-                mx, my = _iso_rotate_project(w_idx - 26.0, -5.2, 0.0, cx_screen, cy_screen, tile_w, tile_h)
-                parts.append(
-                    f'  <text x="{mx:.1f}" y="{my:.1f}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10.5">{esc(m)}</text>'
-                )
+            if m and m != last_month:
+                seen_months.append((w_idx, m))
                 last_month = m
+
+        parts.append(f'  <line x1="250" y1="478" x2="950" y2="478" stroke="{t["border"]}" stroke-width="1" />')
+        for w_idx, m in seen_months:
+            mx = 260.0 + (w_idx / max(len(weeks) - 1, 1)) * 680.0
+            parts.extend([
+                f'  <circle cx="{mx:.1f}" cy="478" r="2" fill="{t["accent"]}" />',
+                f'  <text x="{mx:.1f}" y="494" text-anchor="middle" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10.5">{esc(m)}</text>',
+            ])
 
         # Render back-to-front by (week + day)
         cells: list[tuple[int, int, int]] = []
