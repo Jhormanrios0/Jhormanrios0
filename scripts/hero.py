@@ -7,68 +7,125 @@ from typing import Any
 
 from svg_utils import FONT_MONO, FONT_SANS, esc, format_number, svg_open
 
-# 22x14 voxel art templates for the 3 morphing scenes:
-# '.' = empty, '#' = accent (cyan), '+' = secondary (sky blue), 'o' = primary (blue), '*' = bright white/highlight
-SCENE_CODE = [
-    "......................",
-    ".oooooooooooooooooooo.",
-    ".o*+o................o",
-    ".oooooooooooooooooooo.",
-    ".o..................o.",
-    ".o...##........##...o.",
-    ".o..##...++...##....o.",
-    ".o.##....++....##...o.",
-    ".o..##..++....##....o.",
-    ".o...##.......##....o.",
-    ".o..................o.",
-    ".o...++++++++++++...o.",
-    ".oooooooooooooooooooo.",
-    "......................",
-]
 
-SCENE_CLOUD_API = [
-    "......................",
-    ".......######.........",
-    ".....##########.......",
-    "....############......",
-    "..################....",
-    ".##################...",
-    ".##################...",
-    "..oooooooooooooooo....",
-    "..........+...........",
-    "....+.....+.....+.....",
-    "....+.....+.....+.....",
-    "...###...***...###....",
-    "...###...***...###....",
-    "......................",
-]
+def _build_code_grid() -> list[list[str]]:
+    """44x28 high-density terminal + </> code art."""
+    w, h = 44, 28
+    g = [["." for _ in range(w)] for _ in range(h)]
 
-SCENE_SKYLINE = [
-    "......................",
-    "..........*...........",
-    ".........***..........",
-    "..........*....##.....",
-    ".....##........##.....",
-    ".....##...++...##.....",
-    "..o..##...++...##..o..",
-    "..o..##..++++..##..o..",
-    "..o..##..++++..##..o..",
-    ".oo..##..++++..##..oo.",
-    ".oo.###..++++..###.oo.",
-    ".oo.###.++++++.###.oo.",
-    ".oooooooooooooooooooo.",
-    "......................",
-]
+    # Outer terminal frame
+    for x in range(2, 42):
+        g[2][x] = "o"
+        g[3][x] = "o"
+        g[6][x] = "o"
+        g[25][x] = "o"
+    for y in range(2, 26):
+        g[y][2] = "o"
+        g[y][3] = "o"
+        g[y][40] = "o"
+        g[y][41] = "o"
+    # Window control dots
+    for dx, col in ((5, "*"), (8, "#"), (11, "+")):
+        g[4][dx] = col
+        g[4][dx + 1] = col
+        g[5][dx] = col
+        g[5][dx + 1] = col
+
+    # Crisp '<' bracket
+    for i in range(5):
+        for t in (0, 1):
+            g[13 - i][10 + i + t] = "#"
+            g[13 + i][10 + i + t] = "#"
+    # Crisp '/' slash
+    for i in range(10):
+        g[18 - i][18 + (i // 2)] = "+"
+        g[18 - i][19 + (i // 2)] = "+"
+    # Crisp '>' bracket
+    for i in range(5):
+        for t in (0, 1):
+            g[13 - i][32 - i - t] = "#"
+            g[13 + i][32 - i - t] = "#"
+
+    # Bottom status bars
+    for x in range(7, 21):
+        g[21][x] = "+"
+    for x in range(24, 37):
+        g[21][x] = "*"
+    return g
+
+
+def _build_cloud_api_grid() -> list[list[str]]:
+    """44x28 high-density cloud + connected API nodes."""
+    w, h = 44, 28
+    g = [["." for _ in range(w)] for _ in range(h)]
+
+    # Smooth composite cloud circles
+    circles = [(22.0, 9.0, 5.5), (15.5, 11.0, 4.2), (28.5, 11.0, 4.2), (11.5, 12.5, 2.8), (32.5, 12.5, 2.8)]
+    for y in range(2, 16):
+        for x in range(6, 38):
+            for cx, cy, r in circles:
+                if math.hypot(x - cx, y - cy) <= r:
+                    g[y][x] = "#" if y < 11 else "+"
+                    break
+    for x in range(10, 35):
+        g[14][x] = "o"
+        g[15][x] = "o"
+
+    # API bus lines
+    for y in range(16, 20):
+        g[y][22] = "+"
+    for x in range(10, 35):
+        g[19][x] = "+"
+    for nx in (10, 22, 34):
+        g[20][nx] = "+"
+        g[21][nx] = "+"
+        for dy in range(22, 26):
+            for dx in range(nx - 2, nx + 3):
+                g[dy][dx] = "*" if nx == 22 else "#"
+    return g
+
+
+def _build_skyline_grid() -> list[list[str]]:
+    """44x28 high-density 3D skyline + glowing star."""
+    w, h = 44, 28
+    g = [["." for _ in range(w)] for _ in range(h)]
+
+    # Towers: (x0, x1, y_top, fill, window_col)
+    towers = [
+        (3, 6, 16, "o", "+"),
+        (8, 12, 10, "#", "*"),
+        (14, 18, 14, "+", "*"),
+        (19, 24, 6, "#", "*"),
+        (25, 29, 12, "o", "#"),
+        (31, 35, 8, "#", "*"),
+        (37, 40, 15, "o", "+"),
+    ]
+    for x0, x1, yt, fill, win in towers:
+        for y in range(yt, 25):
+            for x in range(x0, x1 + 1):
+                if (y - yt) % 3 == 1 and x0 < x < x1 and (x - x0) % 2 == 1:
+                    g[y][x] = win
+                else:
+                    g[y][x] = fill
+    # Base ground line
+    for x in range(2, 42):
+        g[25][x] = "o"
+    # Spire on tallest tower + floating star
+    g[4][21] = "*"
+    g[5][21] = "*"
+    for sx, sy in ((10, 4), (10, 5), (9, 4), (11, 4), (33, 3), (33, 4), (32, 4), (34, 4)):
+        g[sy][sx] = "*"
+    return g
 
 
 def _render_morph_scene(
-    grid: list[str],
+    grid: list[list[str]],
     scene_idx: int,
     t: dict[str, Any],
     origin_x: float,
     origin_y: float,
 ) -> list[str]:
-    """Render one voxel scene with GPU-accelerated translate + opacity SMIL morphing."""
+    """Render a 44x28 micro-particle scene with GPU-accelerated translate + opacity SMIL."""
     color_map = {
         "#": t["accent"],
         "+": t["secondary"],
@@ -76,7 +133,6 @@ def _render_morph_scene(
         "*": t["text_primary"],
     }
     dur = "12s"
-    # Keytimes and values for seamless 3-scene loop
     if scene_idx == 0:
         kt = "0;0.22;0.33;0.89;1"
         op_vals = "1;1;0;0;1"
@@ -91,9 +147,9 @@ def _render_morph_scene(
         tr_mode = "2_end"
 
     lines: list[str] = []
-    cell = 13.0
-    size = 10.0
-    cx_grid, cy_grid = 10.5, 6.5
+    cell = 6.2
+    size = 4.6
+    cx_grid, cy_grid = 21.5, 13.5
 
     for r_idx, row in enumerate(grid):
         for c_idx, ch in enumerate(row):
@@ -103,13 +159,15 @@ def _render_morph_scene(
             vy = origin_y + r_idx * cell
             fill = color_map[ch]
 
-            # Radial scatter vector away from center
             dx_raw = c_idx - cx_grid
             dy_raw = r_idx - cy_grid
             dist = math.hypot(dx_raw, dy_raw) or 1.0
-            scatter = 26.0 + ((r_idx * 7 + c_idx * 13) % 24)
-            dx = (dx_raw / dist) * scatter
-            dy = (dy_raw / dist) * scatter
+            # Deterministic organic scatter angle & distance
+            jitter = ((r_idx * 17 + c_idx * 31) % 19) - 9
+            angle = math.atan2(dy_raw, dx_raw) + math.radians(jitter * 2.5)
+            scatter = 28.0 + ((r_idx * 11 + c_idx * 7) % 34)
+            dx = math.cos(angle) * scatter
+            dy = math.sin(angle) * scatter
 
             if tr_mode == "0_in_out":
                 tr_vals = f"0 0; 0 0; {dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}; 0 0"
@@ -122,7 +180,7 @@ def _render_morph_scene(
                 init_op = "0"
 
             lines.append(
-                f'    <rect x="{vx:.1f}" y="{vy:.1f}" width="{size}" height="{size}" rx="2.2" fill="{fill}" opacity="{init_op}">'
+                f'    <rect x="{vx:.1f}" y="{vy:.1f}" width="{size}" height="{size}" rx="1.1" fill="{fill}" opacity="{init_op}">'
                 f'<animateTransform attributeName="transform" type="translate" values="{tr_vals}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite" />'
                 f'<animate attributeName="opacity" values="{op_vals}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite" />'
                 f"</rect>"
@@ -135,7 +193,7 @@ def render_hero(
     theme: dict[str, Any],
     github_data: dict[str, Any] | None = None,
 ) -> str:
-    """Render Developer Universe Hero SVG with 3-scene GPU particle morphing."""
+    """Render Developer Universe Hero SVG with high-density 3-scene particle morphing."""
     w, h = 1200, 350
     t = theme
     specialties = " · ".join(profile["specialties"])
@@ -154,7 +212,7 @@ def render_hero(
             w,
             h,
             f"{profile['name']} — {profile['title']}",
-            f"Developer Universe identity card for {profile['name']} with 3-scene particle morphing showcase.",
+            f"Developer Universe identity card for {profile['name']} with high-density 3-scene particle morphing.",
         ),
         "  <defs>",
         '    <linearGradient id="hero-bg" x1="0%" y1="0%" x2="100%" y2="100%">',
@@ -227,7 +285,7 @@ def render_hero(
         f'    <text x="34" y="21" fill="{t["text_primary"]}" font-family="{FONT_MONO}" font-size="12.5">{esc(status_text)}</text>',
         "  </g>",
         "",
-        "  <!-- Right Holo-Stage: 3-Scene GPU Particle Morph -->",
+        "  <!-- Right Holo-Stage: High-Density 44x28 Particle Morph -->",
         '  <g transform="translate(734, 40)">',
         f'    <polygon points="12,0 404,0 416,12 416,258 404,270 12,270 0,258 0,12" fill="url(#stage-bg)" stroke="{t["border"]}" stroke-width="1.4" />',
         f'    <line x1="28" y1="0" x2="128" y2="0" stroke="{t["accent"]}" stroke-width="2.5" />',
@@ -242,12 +300,12 @@ def render_hero(
         f'    <rect x="346" y="9" width="52" height="18" rx="4" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1" />',
         f'    <text x="372" y="21.5" text-anchor="middle" fill="{t["accent"]}" font-family="{FONT_MONO}" font-size="10">60fps</text>',
         "",
-        "    <!-- Morphing Voxel Scenes -->",
+        "    <!-- High-Density Morphing Particle Scenes -->",
     ]
 
-    parts.extend(_render_morph_scene(SCENE_CODE, 0, t, 65.0, 48.0))
-    parts.extend(_render_morph_scene(SCENE_CLOUD_API, 1, t, 65.0, 48.0))
-    parts.extend(_render_morph_scene(SCENE_SKYLINE, 2, t, 65.0, 48.0))
+    parts.extend(_render_morph_scene(_build_code_grid(), 0, t, 72.0, 48.0))
+    parts.extend(_render_morph_scene(_build_cloud_api_grid(), 1, t, 72.0, 48.0))
+    parts.extend(_render_morph_scene(_build_skyline_grid(), 2, t, 72.0, 48.0))
 
     parts.extend([
         "",
