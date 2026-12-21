@@ -102,13 +102,15 @@ Beyond writing code, I focus on software architecture, technical documentation, 
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/connect-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/connect-light.svg" />
-  <img src="./assets/generated/connect-dark.svg" alt="Connect with Jhorman Rios — Building software with purpose, precision and curiosity." width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/connect-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/connect-light.svg?v=2" />
+  <img src="./assets/generated/connect-dark.svg?v=2" alt="Connect with Jhorman Rios — Building software with purpose, precision and curiosity." width="100%" />
 </picture>
 
 <br /><br />
 
-[GitHub](https://github.com/jhormanrios0) · [Repositories](https://github.com/jhormanrios0?tab=repositories) · [LinkedIn](https://www.linkedin.com/in/jhorman-rios-47b585224/)
+<a href="https://github.com/jhormanrios0"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/btn-github-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/generated/btn-github-light.svg" /><img src="./assets/generated/btn-github-dark.svg" alt="GitHub" height="44" /></picture></a>&nbsp;&nbsp;
+<a href="https://github.com/jhormanrios0?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/btn-repos-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/generated/btn-repos-light.svg" /><img src="./assets/generated/btn-repos-dark.svg" alt="Repositories" height="44" /></picture></a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/jhorman-rios-47b585224/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/btn-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/generated/btn-linkedin-light.svg" /><img src="./assets/generated/btn-linkedin-dark.svg" alt="LinkedIn" height="44" /></picture></a>
 
 </div>

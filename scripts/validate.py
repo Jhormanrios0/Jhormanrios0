@@ -24,6 +24,12 @@ EXPECTED_FILES = [
     "workflow-light.svg",
     "connect-dark.svg",
     "connect-light.svg",
+    "btn-github-dark.svg",
+    "btn-github-light.svg",
+    "btn-repos-dark.svg",
+    "btn-repos-light.svg",
+    "btn-linkedin-dark.svg",
+    "btn-linkedin-light.svg",
 ]
 
 DISALLOWED_PATTERNS = [

@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from contribution_city import render_contribution_city
-from connect import render_connect
+from connect import render_connect, render_connect_button
 from ecosystem import render_ecosystem
 from github_client import fetch_github_data
 from hero import render_hero
@@ -50,6 +50,9 @@ def main() -> int:
             f"languages-{theme_key}.svg": render_languages(theme, github_data),
             f"workflow-{theme_key}.svg": render_workflow(profile, theme),
             f"connect-{theme_key}.svg": render_connect(profile, theme),
+            f"btn-github-{theme_key}.svg": render_connect_button("GitHub", "github", theme),
+            f"btn-repos-{theme_key}.svg": render_connect_button("Repositories", "repos", theme),
+            f"btn-linkedin-{theme_key}.svg": render_connect_button("LinkedIn", "linkedin", theme),
         }
         for filename, content in outputs.items():
             (out_dir / filename).write_text(content, encoding="utf-8")
