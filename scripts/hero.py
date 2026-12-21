@@ -11,17 +11,17 @@ from svg_utils import FONT_MONO, FONT_SANS, esc, format_number, svg_open
 
 _GW = 260
 _GH = 240
-_TARGET_PTS = 1120
+_N_TRAVEL = 920
 _STAGE_ORIGIN_X = 78
 _STAGE_ORIGIN_Y = 50
-_PARTICLE_D = "M-.65-.65h1.3v1.3h-1.3z"
-_ANIM_DUR = "13.5s"
-_ANIM_KEYTIMES = "0;0.23;0.33;0.56;0.66;0.89;1"
+_PARTICLE_D = "M-.75-.75h1.5v1.5h-1.5z"
+_ANIM_DUR = "16.8s"
+_ANIM_KEYTIMES_TRAVEL = "0;.178;.25;.428;.5;.678;.75;.928;1"
 
 _TOKEN_RE = re.compile(r"[MmLlHhVvCcSsQqTtZz]|[-+]?(?:\d*\.\d+|\d+)(?:[eE][-+]?\d+)?")
 _CMD_CHARS = set("MmLlHhVvCcSsQqTtZz")
 
-# Authentic vector compound paths (Font Awesome 6: FaLinux, FaCode, FaPython)
+# Authentic vector compound paths (Font Awesome 6: FaLinux, FaWindows, FaCode, FaPython)
 _FA_LINUX_VB = (0.0, 0.0, 448.0, 512.0)
 _FA_LINUX_D = (
     "M220.8 123.3c1 .5 1.8 1.7 3 1.7 1.1 0 2.8-.4 2.9-1.5.2-1.4-1.9-2.3-3.2-2.9"
@@ -76,6 +76,12 @@ _FA_LINUX_D = (
     "-2.5-5.7-5-7.7-6.9-1.5-1.4-1.9-4.6-4.3-4.9-1.4-.1-1.8 3.7 1.7 6.5z"
 )
 
+_FA_WINDOWS_VB = (0.0, 0.0, 448.0, 512.0)
+_FA_WINDOWS_D = (
+    "M0 93.7l183.6-25.3v177.4H0V93.7zm0 324.6l183.6 25.3V268.4H0v149.9zm"
+    "203.8 28L448 480V268.4H203.8v177.9zm0-380.6v180.1H448V32L203.8 65.7z"
+)
+
 _FA_CODE_VB = (0.0, 0.0, 640.0, 512.0)
 _FA_CODE_D = (
     "M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 "
@@ -88,13 +94,16 @@ _FA_CODE_D = (
 )
 
 _FA_PYTHON_VB = (0.0, 0.0, 448.0, 512.0)
-_FA_PYTHON_D = (
+_FA_PYTHON_BOT_D = (
     "M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8"
     "-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 "
     "33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2"
     "v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6z"
     "M286.2 404c11.1 0 20.1 9.1 20.1 20.3 0 11.3-9 20.4-20.1 20.4-11 0-20.1"
-    "-9.2-20.1-20.4.1-11.3 9.1-20.3 20.1-20.3zM167.8 248.1h106.8c29.7 0 53.4"
+    "-9.2-20.1-20.4.1-11.3 9.1-20.3 20.1-20.3z"
+)
+_FA_PYTHON_TOP_D = (
+    "M167.8 248.1h106.8c29.7 0 53.4"
     "-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1"
     "-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 "
     "54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8"
@@ -103,8 +112,12 @@ _FA_PYTHON_D = (
 )
 
 
+def _clamp(v: float, lo: float, hi: float) -> float:
+    return lo if v < lo else (hi if v > hi else v)
+
+
 def _parse_svg_path_to_polygons(d: str, bezier_steps: int = 16) -> list[list[tuple[float, float]]]:
-    """Flatten an SVG path string (M/L/H/V/C/S/Q/T/Z) into closed polygon rings."""
+    """Flatten an SVG path string (M/L/H/V/C/S/Z) into closed polygon rings."""
     tokens = _TOKEN_RE.findall(d)
     polys: list[list[tuple[float, float]]] = []
     cur_poly: list[tuple[float, float]] | None = None
@@ -221,49 +234,6 @@ def _parse_svg_path_to_polygons(d: str, bezier_steps: int = 16) -> list[list[tup
             prev_x2, prev_y2 = x2, y2
             cx, cy = x3, y3
             prev_cmd = cmd
-        elif cmd in ("Q", "q"):
-            x1a, y1a = next_num(), next_num()
-            xa, ya = next_num(), next_num()
-            x0, y0 = cx, cy
-            if cmd == "q":
-                x1, y1 = x0 + x1a, y0 + y1a
-                x2, y2 = x0 + xa, y0 + ya
-            else:
-                x1, y1 = x1a, y1a
-                x2, y2 = xa, ya
-            if cur_poly is None:
-                cur_poly = [(x0, y0)]
-            for s in range(1, bezier_steps + 1):
-                t = s / bezier_steps
-                mt = 1.0 - t
-                bx = mt * mt * x0 + 2.0 * mt * t * x1 + t * t * x2
-                by = mt * mt * y0 + 2.0 * mt * t * y1 + t * t * y2
-                cur_poly.append((bx, by))
-            prev_x2, prev_y2 = x1, y1
-            cx, cy = x2, y2
-            prev_cmd = cmd
-        elif cmd in ("T", "t"):
-            xa, ya = next_num(), next_num()
-            x0, y0 = cx, cy
-            if prev_cmd in ("Q", "q", "T", "t"):
-                x1, y1 = 2.0 * x0 - prev_x2, 2.0 * y0 - prev_y2
-            else:
-                x1, y1 = x0, y0
-            if cmd == "t":
-                x2, y2 = x0 + xa, y0 + ya
-            else:
-                x2, y2 = xa, ya
-            if cur_poly is None:
-                cur_poly = [(x0, y0)]
-            for s in range(1, bezier_steps + 1):
-                t = s / bezier_steps
-                mt = 1.0 - t
-                bx = mt * mt * x0 + 2.0 * mt * t * x1 + t * t * x2
-                by = mt * mt * y0 + 2.0 * mt * t * y1 + t * t * y2
-                cur_poly.append((bx, by))
-            prev_x2, prev_y2 = x1, y1
-            cx, cy = x2, y2
-            prev_cmd = cmd
         elif cmd in ("Z", "z"):
             close_current()
             cx, cy = sx, sy
@@ -313,8 +283,7 @@ def _rasterize_even_odd(
         xs: list[float] = []
         for x0, y0, x1, y1 in edges:
             if y0 <= py < y1:
-                t = (py - y0) / (y1 - y0)
-                xs.append(x0 + t * (x1 - x0))
+                xs.append(x0 + ((py - y0) / (y1 - y0)) * (x1 - x0))
         xs.sort()
         row = mask[y]
         for k in range(0, len(xs) - 1, 2):
@@ -325,18 +294,12 @@ def _rasterize_even_odd(
     return mask
 
 
-def _build_intensity(
-    mask: list[list[bool]],
-    edge_val: float,
-    near_val: float,
-    base_min: float,
-    base_span: float,
-) -> tuple[list[list[float]], list[list[bool]]]:
-    """Compute a contour-preserving grayscale intensity buffer from a boolean mask."""
+def _chamfer_distance(mask: list[list[bool]]) -> list[list[float]]:
+    """Compute a 2-pass Chamfer distance-to-boundary transform for a boolean mask."""
     gh = len(mask)
     gw = len(mask[0])
-    is_edge = [[False] * gw for _ in range(gh)]
-    is_near = [[False] * gw for _ in range(gh)]
+    inf = 1e6
+    dist = [[0.0] * gw for _ in range(gh)]
 
     for y in range(gh):
         for x in range(gw):
@@ -353,34 +316,98 @@ def _build_intensity(
                     if ny < 0 or ny >= gh or nx < 0 or nx >= gw or not mask[ny][nx]:
                         edge = True
                         break
-            if edge:
-                is_edge[y][x] = True
+            dist[y][x] = 1.0 if edge else inf
 
     for y in range(gh):
         for x in range(gw):
-            if not mask[y][x] or is_edge[y][x]:
+            d = dist[y][x]
+            if d <= 1.0:
                 continue
-            if (
-                (y > 0 and is_edge[y - 1][x])
-                or (y + 1 < gh and is_edge[y + 1][x])
-                or (x > 0 and is_edge[y][x - 1])
-                or (x + 1 < gw and is_edge[y][x + 1])
-            ):
-                is_near[y][x] = True
+            if y > 0:
+                d = min(d, dist[y - 1][x] + 1.0)
+            if x > 0:
+                d = min(d, dist[y][x - 1] + 1.0)
+            if y > 0 and x > 0:
+                d = min(d, dist[y - 1][x - 1] + 1.4)
+            if y > 0 and x + 1 < gw:
+                d = min(d, dist[y - 1][x + 1] + 1.4)
+            dist[y][x] = d
 
-    raw = [[0.0] * gw for _ in range(gh)]
+    for y in range(gh - 1, -1, -1):
+        for x in range(gw - 1, -1, -1):
+            d = dist[y][x]
+            if d <= 1.0:
+                continue
+            if y + 1 < gh:
+                d = min(d, dist[y + 1][x] + 1.0)
+            if x + 1 < gw:
+                d = min(d, dist[y][x + 1] + 1.0)
+            if y + 1 < gh and x + 1 < gw:
+                d = min(d, dist[y + 1][x + 1] + 1.4)
+            if y + 1 < gh and x > 0:
+                d = min(d, dist[y + 1][x - 1] + 1.4)
+            dist[y][x] = d
+
+    return dist
+
+
+def _flood_exterior(mask: list[list[bool]]) -> list[list[bool]]:
+    """Return True for all background pixels reachable from the image border."""
+    gh = len(mask)
+    gw = len(mask[0])
+    ext = [[False] * gw for _ in range(gh)]
+    stack: list[tuple[int, int]] = []
+
+    for x in range(gw):
+        if not mask[0][x] and not ext[0][x]:
+            ext[0][x] = True
+            stack.append((x, 0))
+        if not mask[gh - 1][x] and not ext[gh - 1][x]:
+            ext[gh - 1][x] = True
+            stack.append((x, gh - 1))
     for y in range(gh):
-        for x in range(gw):
-            if not mask[y][x]:
-                continue
-            if is_edge[y][x]:
-                raw[y][x] = edge_val
-            elif is_near[y][x]:
-                raw[y][x] = near_val
-            else:
-                raw[y][x] = base_min + base_span * ((1.0 - y / gh) * 0.6 + (x / gw) * 0.4)
+        if not mask[y][0] and not ext[y][0]:
+            ext[y][0] = True
+            stack.append((0, y))
+        if not mask[y][gw - 1] and not ext[y][gw - 1]:
+            ext[y][gw - 1] = True
+            stack.append((gw - 1, y))
 
-    return raw, is_edge
+    while stack:
+        x, y = stack.pop()
+        if x > 0 and not mask[y][x - 1] and not ext[y][x - 1]:
+            ext[y][x - 1] = True
+            stack.append((x - 1, y))
+        if x + 1 < gw and not mask[y][x + 1] and not ext[y][x + 1]:
+            ext[y][x + 1] = True
+            stack.append((x + 1, y))
+        if y > 0 and not mask[y - 1][x] and not ext[y - 1][x]:
+            ext[y - 1][x] = True
+            stack.append((x, y - 1))
+        if y + 1 < gh and not mask[y + 1][x] and not ext[y + 1][x]:
+            ext[y + 1][x] = True
+            stack.append((x, y + 1))
+
+    return ext
+
+
+def _bbox(mask: list[list[bool]]) -> tuple[int, int, int, int]:
+    gh = len(mask)
+    gw = len(mask[0])
+    min_x, max_x, min_y, max_y = gw, 0, gh, 0
+    for y in range(gh):
+        row = mask[y]
+        for x in range(gw):
+            if row[x]:
+                if x < min_x:
+                    min_x = x
+                if x > max_x:
+                    max_x = x
+                if y < min_y:
+                    min_y = y
+                if y > max_y:
+                    max_y = y
+    return min_x, min_y, max(1, max_x - min_x), max(1, max_y - min_y)
 
 
 def _floyd_steinberg_serpentine(buf: list[list[float]]) -> list[tuple[int, int]]:
@@ -413,19 +440,24 @@ def _floyd_steinberg_serpentine(buf: list[list[float]]) -> list[tuple[int, int]]
     return pts
 
 
-def _dither_normalized(
+def _scale_interior_to_range(
     raw: list[list[float]],
     is_edge: list[list[bool]],
-    target_pts: int = _TARGET_PTS,
-    edge_floor: float = 0.30,
+    min_pts: int = 2700,
+    max_pts: int = 3800,
 ) -> list[tuple[int, int]]:
-    """Binary-search gain so serpentine Floyd-Steinberg hits target_pts with crisp edges."""
+    """Adjust interior density so serpentine Floyd-Steinberg stays crisp and within [min_pts, max_pts]."""
+    pts = _floyd_steinberg_serpentine(raw)
+    if min_pts <= len(pts) <= max_pts:
+        return pts
+
     gh = len(raw)
     gw = len(raw[0])
-    lo, hi = 0.15, 3.5
-    best: list[tuple[int, int]] | None = None
+    target = (min_pts + max_pts) * 0.5
+    lo, hi = 0.15, 2.5
+    best = pts
 
-    for _ in range(14):
+    for _ in range(12):
         mid = (lo + hi) * 0.5
         buf = [[0.0] * gw for _ in range(gh)]
         for y in range(gh):
@@ -433,35 +465,139 @@ def _dither_normalized(
             e_row = is_edge[y]
             b_row = buf[y]
             for x in range(gw):
-                val = r_row[x]
-                if val <= 0.0:
+                v = r_row[x]
+                if v <= 0.0:
                     continue
-                scaled = min(1.0, val * mid)
-                if e_row[x] and scaled < edge_floor:
-                    scaled = edge_floor
-                b_row[x] = scaled
-
-        pts = _floyd_steinberg_serpentine(buf)
-        if best is None or abs(len(pts) - target_pts) < abs(len(best) - target_pts):
-            best = pts
-        if len(pts) > target_pts:
+                b_row[x] = max(0.94, v) if e_row[x] else _clamp(v * mid, 0.0, 0.92)
+        cur = _floyd_steinberg_serpentine(buf)
+        if abs(len(cur) - target) < abs(len(best) - target):
+            best = cur
+        if len(cur) > target:
             hi = mid
         else:
             lo = mid
 
-    out = best or []
-    if len(out) > target_pts:
-        n = len(out)
-        out = [out[(i * n) // target_pts] for i in range(target_pts)]
-    elif len(out) < target_pts and out:
-        padded = list(out)
-        n = len(out)
-        k = 0
-        while len(padded) < target_pts:
-            padded.append(out[(k * 7) % n])
-            k += 1
-        out = padded
-    return out
+    return best
+
+
+def _build_linux_scene(gw: int, gh: int) -> list[tuple[int, int]]:
+    polys = _parse_svg_path_to_polygons(_FA_LINUX_D, 16)
+    mask = _rasterize_even_odd(polys, _FA_LINUX_VB, gw, gh, float(gw), 216.0)
+    dist = _chamfer_distance(mask)
+    ext = _flood_exterior(mask)
+    min_x, min_y, bw, bh = _bbox(mask)
+
+    hole_mask = [[(not mask[y][x]) and (not ext[y][x]) for x in range(gw)] for y in range(gh)]
+    hole_dist = _chamfer_distance(hole_mask)
+
+    raw = [[0.0] * gw for _ in range(gh)]
+    is_edge = [[False] * gw for _ in range(gh)]
+
+    for y in range(gh):
+        ny = (y - min_y) / bh
+        for x in range(gw):
+            nx = (x - min_x) / bw
+            if mask[y][x]:
+                if dist[y][x] <= 1.5:
+                    raw[y][x] = 0.96
+                    is_edge[y][x] = True
+                else:
+                    light = (1.0 - nx) * 0.48 + (1.0 - ny) * 0.52
+                    shade = math.pow(_clamp(1.0 - light, 0.0, 1.0), 1.4)
+                    raw[y][x] = _clamp(0.18 + 0.68 * shade + 0.12 * min(1.0, dist[y][x] / 9.0), 0.12, 0.90)
+            elif hole_mask[y][x]:
+                if ny < 0.235:
+                    raw[y][x] = 0.0
+                elif 0.21 <= ny <= 0.355 and 0.30 <= nx <= 0.68:
+                    raw[y][x] = 0.18 + 0.26 * ((ny - 0.21) / 0.145)
+                elif ny > 0.68 and (nx < 0.45 or nx > 0.54):
+                    raw[y][x] = _clamp(0.18 + 0.24 * ((ny - 0.68) / 0.32) + 0.06 * math.sin(nx * 45.0), 0.10, 0.50)
+                else:
+                    hd = hole_dist[y][x]
+                    raw[y][x] = 0.24 * (1.0 - hd / 5.5) if hd <= 5.0 else 0.0
+
+    return _scale_interior_to_range(raw, is_edge)
+
+
+def _build_windows_scene(gw: int, gh: int) -> list[tuple[int, int]]:
+    polys = _parse_svg_path_to_polygons(_FA_WINDOWS_D, 16)
+    mask = _rasterize_even_odd(polys, _FA_WINDOWS_VB, gw, gh, 192.0, 196.0)
+    dist = _chamfer_distance(mask)
+    min_x, min_y, bw, bh = _bbox(mask)
+
+    raw = [[0.0] * gw for _ in range(gh)]
+    is_edge = [[False] * gw for _ in range(gh)]
+
+    for y in range(gh):
+        ny = (y - min_y) / bh
+        for x in range(gw):
+            if not mask[y][x]:
+                continue
+            if dist[y][x] <= 1.5:
+                raw[y][x] = 0.96
+                is_edge[y][x] = True
+            else:
+                nx = (x - min_x) / bw
+                base = 0.58 - 0.50 * (nx * 0.55 + ny * 0.45)
+                ribbon = 0.55 * math.pow(max(0.0, 1.0 - abs((nx + ny) - 0.90) / 0.20), 1.6)
+                edge_glow = 0.12 if dist[y][x] <= 3.5 else 0.0
+                raw[y][x] = _clamp(base + ribbon + edge_glow, 0.06, 0.92)
+
+    return _scale_interior_to_range(raw, is_edge)
+
+
+def _build_code_scene(gw: int, gh: int) -> list[tuple[int, int]]:
+    polys = _parse_svg_path_to_polygons(_FA_CODE_D, 16)
+    mask = _rasterize_even_odd(polys, _FA_CODE_VB, gw, gh, 224.0, 180.0)
+    dist = _chamfer_distance(mask)
+
+    raw = [[0.0] * gw for _ in range(gh)]
+    is_edge = [[False] * gw for _ in range(gh)]
+
+    for y in range(gh):
+        for x in range(gw):
+            if not mask[y][x]:
+                continue
+            if dist[y][x] <= 1.5:
+                raw[y][x] = 0.96
+                is_edge[y][x] = True
+            else:
+                gx = dist[y][min(gw - 1, x + 1)] - dist[y][max(0, x - 1)]
+                gy = dist[min(gh - 1, y + 1)][x] - dist[max(0, y - 1)][x]
+                bevel = _clamp((gx * 0.65 + gy * 0.75) / 2.2, -1.0, 1.0)
+                ridge = 0.22 if dist[y][x] >= 6.2 else 0.0
+                raw[y][x] = _clamp(0.46 + 0.26 * bevel + ridge, 0.22, 0.90)
+
+    return _scale_interior_to_range(raw, is_edge)
+
+
+def _build_python_scene(gw: int, gh: int) -> list[tuple[int, int]]:
+    polys_bot = _parse_svg_path_to_polygons(_FA_PYTHON_BOT_D, 16)
+    polys_top = _parse_svg_path_to_polygons(_FA_PYTHON_TOP_D, 16)
+    mask_bot = _rasterize_even_odd(polys_bot, _FA_PYTHON_VB, gw, gh, float(gw), 204.0)
+    mask_top = _rasterize_even_odd(polys_top, _FA_PYTHON_VB, gw, gh, float(gw), 204.0)
+    dist_bot = _chamfer_distance(mask_bot)
+    dist_top = _chamfer_distance(mask_top)
+
+    raw = [[0.0] * gw for _ in range(gh)]
+    is_edge = [[False] * gw for _ in range(gh)]
+
+    for y in range(gh):
+        for x in range(gw):
+            if mask_top[y][x]:
+                if dist_top[y][x] <= 1.5:
+                    raw[y][x] = 0.96
+                    is_edge[y][x] = True
+                else:
+                    raw[y][x] = _clamp(0.46 + 0.42 * min(1.0, dist_top[y][x] / 8.0), 0.42, 0.90)
+            elif mask_bot[y][x]:
+                if dist_bot[y][x] <= 1.5:
+                    raw[y][x] = 0.96
+                    is_edge[y][x] = True
+                else:
+                    raw[y][x] = _clamp(0.12 + 0.20 * min(1.0, dist_bot[y][x] / 10.0), 0.10, 0.34)
+
+    return _scale_interior_to_range(raw, is_edge)
 
 
 def _serpentine_sort(pts: list[tuple[int, int]], bands: int = 20) -> list[tuple[int, int]]:
@@ -483,22 +619,47 @@ def _serpentine_sort(pts: list[tuple[int, int]], bands: int = 20) -> list[tuple[
     return sorted(pts, key=sort_key)
 
 
+def _rle_path(pts: list[tuple[int, int]], ox: int, oy: int) -> str:
+    """Pack integer pixels into a single run-length-encoded horizontal SVG path."""
+    ordered = sorted(pts, key=lambda p: (p[1], p[0]))
+    cmds: list[str] = []
+    i = 0
+    n = len(ordered)
+    while i < n:
+        x0, y = ordered[i]
+        run = 1
+        while i + run < n and ordered[i + run][1] == y and ordered[i + run][0] == x0 + run:
+            run += 1
+        cmds.append(f"M{ox + x0} {oy + y}h{run}")
+        i += run
+    return "".join(cmds)
+
+
 @lru_cache(maxsize=1)
-def _get_scenes() -> tuple[list[tuple[int, int]], list[tuple[int, int]], list[tuple[int, int]]]:
-    """Generate and cache the 3 normalized 1-bit stipple scenes (Linux, DEV, Python)."""
-    specs = (
-        (_FA_LINUX_D, _FA_LINUX_VB, float(_GW), 214.0, 0.85, 0.42, 0.22, 0.14),
-        (_FA_CODE_D, _FA_CODE_VB, 212.0, float(_GH), 0.85, 0.34, 0.14, 0.08),
-        (_FA_PYTHON_D, _FA_PYTHON_VB, float(_GW), 204.0, 0.85, 0.34, 0.14, 0.08),
+def _get_morph_data() -> tuple[list[list[tuple[int, int]]], list[str], int]:
+    """Generate and cache traveling particles, RLE resting detail paths, and avg point count."""
+    scenes_full = (
+        _serpentine_sort(_build_linux_scene(_GW, _GH), bands=20),
+        _serpentine_sort(_build_windows_scene(_GW, _GH), bands=20),
+        _serpentine_sort(_build_code_scene(_GW, _GH), bands=20),
+        _serpentine_sort(_build_python_scene(_GW, _GH), bands=20),
     )
-    scenes: list[list[tuple[int, int]]] = []
-    for d, vb, tw, th, edge_val, near_val, base_min, base_span in specs:
-        polys = _parse_svg_path_to_polygons(d, bezier_steps=16)
-        mask = _rasterize_even_odd(polys, vb, _GW, _GH, tw, th)
-        raw, is_edge = _build_intensity(mask, edge_val, near_val, base_min, base_span)
-        pts = _dither_normalized(raw, is_edge, target_pts=_TARGET_PTS, edge_floor=0.30)
-        scenes.append(_serpentine_sort(pts, bands=20))
-    return scenes[0], scenes[1], scenes[2]
+
+    travel: list[list[tuple[int, int]]] = []
+    rest_paths: list[str] = []
+    total_sum = 0
+
+    for pts in scenes_full:
+        n = len(pts)
+        total_sum += n
+        idx_set = {(i * n) // _N_TRAVEL for i in range(_N_TRAVEL)}
+        tr = [pts[(i * n) // _N_TRAVEL] for i in range(_N_TRAVEL)]
+        rs = [pts[i] for i in range(n) if i not in idx_set]
+        travel.append(tr)
+        rest_paths.append(_rle_path(rs, _STAGE_ORIGIN_X, _STAGE_ORIGIN_Y))
+
+    avg_pts = round(total_sum / len(scenes_full))
+    return travel, rest_paths, avg_pts
 
 
 def render_hero(
@@ -506,9 +667,10 @@ def render_hero(
     theme: dict[str, Any],
     github_data: dict[str, Any] | None = None,
 ) -> str:
-    """Render Developer Universe Hero SVG with VISUAL.MAP 1-bit stipple morph."""
+    """Render Developer Universe Hero SVG with 2-layer volumetric 1-bit stipple morph."""
     w, h = 1200, 380
     t = theme
+    accent = t["accent"]
     specialties = " · ".join(profile["specialties"])
 
     signals = (github_data or {}).get("signals")
@@ -520,30 +682,68 @@ def render_hero(
     else:
         status_text = f"{profile['location'].lower()} · web engineering · automation"
 
-    s0, s1, s2 = _get_scenes()
+    travel, rest_paths, avg_pts = _get_morph_data()
+    s0, s1, s2, s3 = travel
+
+    rest_anims = (
+        ("0;.168;.196;.972;1", ".92;.92;0;0;.92", ".92", "0 0;0 0;4 -3;4 -3;0 0"),
+        ("0;.222;.25;.418;.446;1", "0;0;.92;.92;0;0", "0", "-4 2;-4 2;0 0;0 0;4 -2;4 -2"),
+        ("0;.472;.5;.668;.696;1", "0;0;.92;.92;0;0", "0", "3 3;3 3;0 0;0 0;-3 -3;-3 -3"),
+        ("0;.722;.75;.918;.946;1", "0;0;.92;.92;0;0", "0", "-3 -3;-3 -3;0 0;0 0;4 2;4 2"),
+    )
+
+    detail_lines: list[str] = []
+    for k in range(4):
+        kt, op, init_op, drift = rest_anims[k]
+        detail_lines.append(
+            f'      <path d="{rest_paths[k]}" fill="none" stroke="{accent}" stroke-width="1.45" opacity="{init_op}">'
+            f'<animateTransform attributeName="transform" type="translate" dur="{_ANIM_DUR}" '
+            f'repeatCount="indefinite" calcMode="linear" keyTimes="{kt}" values="{drift}"/>'
+            f'<animate attributeName="opacity" dur="{_ANIM_DUR}" repeatCount="indefinite" '
+            f'calcMode="linear" keyTimes="{kt}" values="{op}"/></path>'
+        )
+
     particle_lines: list[str] = []
-    accent = t["accent"]
-    for i in range(_TARGET_PTS):
+    for i in range(_N_TRAVEL):
         x0 = _STAGE_ORIGIN_X + s0[i][0]
         y0 = _STAGE_ORIGIN_Y + s0[i][1]
         x1 = _STAGE_ORIGIN_X + s1[i][0]
         y1 = _STAGE_ORIGIN_Y + s1[i][1]
         x2 = _STAGE_ORIGIN_X + s2[i][0]
         y2 = _STAGE_ORIGIN_Y + s2[i][1]
-        vals = f"{x0} {y0};{x0} {y0};{x1} {y1};{x1} {y1};{x2} {y2};{x2} {y2};{x0} {y0}"
+        x3 = _STAGE_ORIGIN_X + s3[i][0]
+        y3 = _STAGE_ORIGIN_Y + s3[i][1]
+        vals = (
+            f"{x0} {y0};{x0} {y0};{x1} {y1};{x1} {y1};"
+            f"{x2} {y2};{x2} {y2};{x3} {y3};{x3} {y3};{x0} {y0}"
+        )
         particle_lines.append(
-            f'      <path d="{_PARTICLE_D}" fill="{accent}" opacity=".92">'
+            f'      <path d="{_PARTICLE_D}" fill="{accent}" opacity=".95">'
             f'<animateTransform attributeName="transform" type="translate" dur="{_ANIM_DUR}" '
-            f'repeatCount="indefinite" calcMode="linear" keyTimes="{_ANIM_KEYTIMES}" '
+            f'repeatCount="indefinite" calcMode="linear" keyTimes="{_ANIM_KEYTIMES_TRAVEL}" '
             f'values="{vals}"/></path>'
         )
+
+    label_specs = (
+        ("LINUX", 248, "0;.178;.20;.96;1", "1;1;.32;.32;1", "1"),
+        ("WINDOWS", 298, "0;.23;.25;.428;.45;1", ".32;.32;1;1;.32;.32", ".32"),
+        ("DEV", 342, "0;.48;.5;.678;.70;1", ".32;.32;1;1;.32;.32", ".32"),
+        ("PYTHON", 400, "0;.73;.75;.928;.95;1", ".32;.32;1;1;.32;.32", ".32"),
+    )
+    label_lines = [
+        f'    <text x="{lx}" y="314" text-anchor="end" fill="{accent}" font-family="{FONT_MONO}" '
+        f'font-size="9.2" font-weight="700" opacity="{init_op}">{text}'
+        f'<animate attributeName="opacity" dur="{_ANIM_DUR}" repeatCount="indefinite" '
+        f'calcMode="linear" keyTimes="{kt}" values="{op}"/></text>'
+        for text, lx, kt, op, init_op in label_specs
+    ]
 
     parts = [
         svg_open(
             w,
             h,
             f"{profile['name']} — {profile['title']}",
-            f"Developer Universe identity card for {profile['name']} with 1-bit stippled Linux, DEV </>, and Python morphing.",
+            f"Developer Universe identity card for {profile['name']} with volumetric 1-bit stippled Linux, Windows, DEV </>, and Python morphing.",
         ),
         "  <defs>",
         '    <linearGradient id="hero-bg" x1="0%" y1="0%" x2="100%" y2="100%">',
@@ -619,7 +819,7 @@ def render_hero(
         f'    <text x="34" y="21" fill="{t["text_primary"]}" font-family="{FONT_MONO}" font-size="12.5">{esc(status_text)}</text>',
         "  </g>",
         "",
-        "  <!-- Right Holo-Stage: VISUAL.MAP 1-BIT FS/SERPENTINE Morph -->",
+        "  <!-- Right Holo-Stage: VISUAL.MAP 2-Layer Volumetric 1-BIT Morph -->",
         '  <g transform="translate(734, 28)">',
         f'    <rect x="0" y="0" width="416" height="324" rx="8" fill="url(#stage-bg)" stroke="{t["border"]}" stroke-width="1.4" />',
         f'    <line x1="28" y1="0" x2="128" y2="0" stroke="{t["accent"]}" stroke-width="2" opacity="0.85" />',
@@ -631,9 +831,11 @@ def render_hero(
         f'    <text x="400" y="22" text-anchor="end" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10.5">{_GW}×{_GH} / 1-BIT</text>',
         f'    <path d="M16 57V46h11M400 57V46h-11M16 289v11h11M400 289v11h-11" fill="none" stroke="{t["accent"]}" stroke-width="1.2" opacity="0.55" />',
         '    <g clip-path="url(#stage-clip)" shape-rendering="crispEdges">',
+        *detail_lines,
         *particle_lines,
         "    </g>",
-        f'    <text x="24" y="314" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="9.5">PTS {_TARGET_PTS} · FS/SERPENTINE · LINUX → DEV → PYTHON</text>',
+        f'    <text x="16" y="314" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="9.5">PTS {avg_pts} · FS/SERPENTINE</text>',
+        *label_lines,
         "  </g>",
         "</svg>",
     ]
