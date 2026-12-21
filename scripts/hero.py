@@ -145,9 +145,9 @@ def _render_pixel_morph_scene(
         "#": t["accent"],
         "+": t["secondary"],
         "o": t["secondary"],
-        "b": "#1E293B",
-        "*": "#F8FAFC",
-        "y": "#FACC15",
+        "b": t["primary"],
+        "*": t["text_primary"],
+        "y": t["accent"],
     }
     dur = "12s"
     if scene_idx == 0:
