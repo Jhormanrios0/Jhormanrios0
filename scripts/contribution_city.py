@@ -109,12 +109,12 @@ def _draw_animated_iso_prism(
     l_p, r_p, t_p, c_p = _prism_faces_at_angle(u, v, half_size, height, 10.0, cx_screen, cy_screen, tile_w, tile_h)
     l_n, r_n, t_n, c_n = _prism_faces_at_angle(u, v, half_size, height, -10.0, cx_screen, cy_screen, tile_w, tile_h)
 
-    cycle_dur = "12s"
-    key_times = "0;0.10;0.33;0.55;0.78;1"
+    cycle_dur = "13s"
+    key_times = "0;0.10;0.30;0.50;0.70;0.88;1"
 
     def poly(flat_pts: str, p0: str, pp: str, pn: str, fill: str) -> str:
-        # Omit polygon stroke on animated faces to cut browser rasterization lag significantly
-        vals = f"{flat_pts}; {p0}; {pp}; {p0}; {pn}; {p0}"
+        # Seamless loop: flat -> rise -> sway +10 -> center -> sway -10 -> center -> shrink to flat
+        vals = f"{flat_pts}; {p0}; {pp}; {p0}; {pn}; {p0}; {flat_pts}"
         return (
             f'  <polygon points="{p0}" fill="{fill}">'
             f'<animate attributeName="points" values="{vals}" keyTimes="{key_times}" dur="{cycle_dur}" begin="0s" repeatCount="indefinite" />'
@@ -128,11 +128,11 @@ def _draw_animated_iso_prism(
     ]
 
     if animate_beacon:
-        cx_vals = f"{c_0[0]:.1f};{c_0[0]:.1f};{c_p[0]:.1f};{c_0[0]:.1f};{c_n[0]:.1f};{c_0[0]:.1f}"
-        cy_vals = f"{c_0[1]:.1f};{c_0[1]:.1f};{c_p[1]:.1f};{c_0[1]:.1f};{c_n[1]:.1f};{c_0[1]:.1f}"
+        cx_vals = f"{c_0[0]:.1f};{c_0[0]:.1f};{c_p[0]:.1f};{c_0[0]:.1f};{c_n[0]:.1f};{c_0[0]:.1f};{c_0[0]:.1f}"
+        cy_vals = f"{c_0[1]:.1f};{c_0[1]:.1f};{c_p[1]:.1f};{c_0[1]:.1f};{c_n[1]:.1f};{c_0[1]:.1f};{c_0[1]:.1f}"
         lines.append(
             f'  <circle cx="{c_0[0]:.1f}" cy="{c_0[1]:.1f}" r="2.2" fill="{beacon_color}">'
-            f'<animate attributeName="opacity" values="0.3;1;0.3" dur="2.6s" begin="{rise_delay:.2f}s" repeatCount="indefinite" />'
+            f'<animate attributeName="opacity" values="0;0.9;1;0.9;1;0.9;0" keyTimes="{key_times}" dur="{cycle_dur}" begin="0s" repeatCount="indefinite" />'
             f'<animate attributeName="cx" values="{cx_vals}" keyTimes="{key_times}" dur="{cycle_dur}" begin="0s" repeatCount="indefinite" />'
             f'<animate attributeName="cy" values="{cy_vals}" keyTimes="{key_times}" dur="{cycle_dur}" begin="0s" repeatCount="indefinite" />'
             f"</circle>"
@@ -173,7 +173,7 @@ def render_contribution_city(
     slab_0 = slab_pts_at(0.0)
     slab_p = slab_pts_at(10.0)
     slab_n = slab_pts_at(-10.0)
-    slab_vals = f"{slab_0}; {slab_0}; {slab_p}; {slab_0}; {slab_n}; {slab_0}"
+    slab_vals = f"{slab_0}; {slab_0}; {slab_p}; {slab_0}; {slab_n}; {slab_0}; {slab_0}"
 
     parts = [
         svg_open(
@@ -212,7 +212,7 @@ def render_contribution_city(
         "",
         "  <!-- Animated Isometric Base Platform -->",
         f'  <polygon points="{slab_0}" fill="{t["surface"]}" stroke="{t["accent"]}" stroke-width="1.2" stroke-opacity="0.55">',
-        f'    <animate attributeName="points" values="{slab_vals}" keyTimes="0;0.10;0.33;0.55;0.78;1" dur="12s" begin="0s" repeatCount="indefinite" />',
+        f'    <animate attributeName="points" values="{slab_vals}" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" />',
         "  </polygon>",
     ])
 
