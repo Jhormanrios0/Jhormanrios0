@@ -1,3 +1,4 @@
+
 """Generator for assets/generated/hero-{theme}.svg."""
 
 from __future__ import annotations
@@ -136,91 +137,73 @@ def _build_python_grid() -> list[list[str]]:
     return g
 
 
-def _render_clustered_morph_scene(
-    grid: list[list[str]],
-    scene_idx: int,
-    t: dict[str, Any],
-    origin_x: float,
-    origin_y: float,
-) -> list[str]:
-    """Cluster 88x56 micro-bits by (color, angular_sector) into ~36 <path> nodes for 60fps zero-lag morphing."""
-    color_map = {
-        "#": t["accent"],
-        "+": t["secondary"],
-        "o": t["primary"],
-        "b": "#1E293B",
-        "*": "#F8FAFC",
-        "y": "#FACC15",
+def _scene_particles(grid: list[list[str]], count: int, palette: dict[str, str]) -> list[tuple[float, float, str]]:
+    """Deterministically resample a pixel-art silhouette into equal-count particles."""
+    height, width = len(grid), len(grid[0])
+    occupied = []
+    for y, row in enumerate(grid):
+        for x, symbol in enumerate(row):
+            if symbol in palette:
+                # Normalized to the common 88 x 56 particle stage.
+                px = (x + 0.5) * 88.0 / width
+                py = (y + 0.5) * 56.0 / height
+                angle = math.atan2(py - 28.0, px - 44.0)
+                radius = math.hypot(px - 44.0, py - 28.0)
+                occupied.append((angle, radius, px, py, palette[symbol]))
+    if not occupied:
+        raise ValueError("Particle scene must contain painted pixels")
+    # Sorting by angular sector and distance reduces long-distance crossings.
+    occupied.sort(key=lambda p: (int((p[0] + math.pi) / (2 * math.pi) * 24), p[1], p[0]))
+    result = []
+    for i in range(count):
+        source = occupied[min(len(occupied) - 1, int((i + 0.5) * len(occupied) / count))]
+        result.append((source[2], source[3], source[4]))
+    return result
+
+
+def _render_particle_morph(t: dict[str, Any], origin_x: float, origin_y: float) -> list[str]:
+    """One persistent set of particles: Linux -> DEV -> Python -> Linux.
+
+    SMIL animation works in SVG <img> contexts such as GitHub README images.
+    No script, external assets, CSS animation, or runtime dependencies required.
+    """
+    palette = {
+        "#": t["accent"], "+": t["secondary"], "o": t["primary"],
+        "b": "#1E293B", "*": "#F8FAFC", "y": "#FACC15",
     }
-    dur = "12s"
-    if scene_idx == 0:
-        kt = "0;0.22;0.33;0.89;1"
-        op_vals = "1;1;0;0;1"
-        tr_mode = "0_in_out"
-    elif scene_idx == 1:
-        kt = "0;0.22;0.33;0.55;0.66;1"
-        op_vals = "0;0;1;1;0;0"
-        tr_mode = "1_mid"
-    else:
-        kt = "0;0.55;0.66;0.89;1"
-        op_vals = "0;0;1;1;0"
-        tr_mode = "2_end"
-
-    sub_step = 3.1
-    size = 2.3
-    cx_grid, cy_grid = 43.5, 27.5
-    num_sectors = 12
-
-    # Normalize 44x28 grids up to 88x56 so all scenes share the same 88x56 micro-bit canvas
-    if len(grid) == 28:
-        hi_grid: list[list[str]] = []
-        for row in grid:
-            expanded = [ch for ch in row for _ in range(2)]
-            hi_grid.append(expanded)
-            hi_grid.append(list(expanded))
-    else:
-        hi_grid = grid
-
-    # Group micro-bit path commands by (color, sector)
-    clusters: dict[tuple[str, int], list[str]] = {}
-    for r_idx, row in enumerate(hi_grid):
-        for c_idx, ch in enumerate(row):
-            if ch not in color_map:
-                continue
-            fill = color_map[ch]
-            dx_raw = c_idx - cx_grid
-            dy_raw = r_idx - cy_grid
-            ang = (math.atan2(dy_raw, dx_raw) + math.pi) / (2.0 * math.pi)
-            sector = min(num_sectors - 1, int(ang * num_sectors))
-            vx = origin_x + c_idx * sub_step
-            vy = origin_y + r_idx * sub_step
-            clusters.setdefault((fill, sector), []).append(
-                f"M{vx:.1f},{vy:.1f}h{size}v{size}h-{size}z"
-            )
-
-    lines: list[str] = []
-    for (fill, sector), cmds in clusters.items():
-        mid_angle = ((sector + 0.5) / num_sectors) * 2.0 * math.pi - math.pi
-        scatter = 34.0 + (sector % 3) * 14.0
-        dx = math.cos(mid_angle) * scatter
-        dy = math.sin(mid_angle) * scatter
-
-        if tr_mode == "0_in_out":
-            tr_vals = f"0 0; 0 0; {dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}; 0 0"
-            init_op = "1"
-        elif tr_mode == "1_mid":
-            tr_vals = f"{dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}; 0 0; 0 0; {dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}"
-            init_op = "0"
-        else:
-            tr_vals = f"{dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}; 0 0; 0 0; {dx:.1f} {dy:.1f}"
-            init_op = "0"
-
-        d_attr = "".join(cmds)
+    count = 640
+    scenes = [
+        _scene_particles(_build_linux_grid(), count, palette),
+        _scene_particles(_build_dev_grid(), count, palette),
+        _scene_particles(_build_python_grid(), count, palette),
+    ]
+    # Each shape rests for ~2.6 seconds; each morph takes ~1.3 seconds.
+    # Seven keyframes include a final return to Linux for a seamless loop.
+    key_times = "0;0.22;0.33;0.55;0.66;0.88;1"
+    # Linear holds, eased movement; a smooth continuous 12-second cycle.
+    splines = ";".join([
+        "0 0 1 1", "0.42 0 0.58 1", "0 0 1 1",
+        "0.42 0 0.58 1", "0 0 1 1", "0.42 0 0.58 1",
+    ])
+    sequence = (0, 0, 1, 1, 2, 2, 0)
+    lines = ['    <!-- Persistent particle system: real coordinate interpolation -->']
+    for i in range(count):
+        frames = [scenes[j][i] for j in sequence]
+        xs = ";".join(f"{origin_x + x * 3.1:.2f}" for x, _, _ in frames)
+        ys = ";".join(f"{origin_y + y * 3.1:.2f}" for _, y, _ in frames)
+        colors = ";".join(c for _, _, c in frames)
+        x0, y0, c0 = frames[0]
+        # Circles are intentionally independent, so particles really travel.
         lines.append(
-            f'    <path d="{d_attr}" fill="{fill}" opacity="{init_op}">'
-            f'<animateTransform attributeName="transform" type="translate" values="{tr_vals}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite" />'
-            f'<animate attributeName="opacity" values="{op_vals}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite" />'
-            f"</path>"
+            f'    <circle cx="{origin_x + x0 * 3.1:.2f}" cy="{origin_y + y0 * 3.1:.2f}" '
+            f'r="1.48" fill="{c0}">'
+            f'<animate attributeName="cx" values="{xs}" keyTimes="{key_times}" '
+            f'calcMode="spline" keySplines="{splines}" dur="12s" repeatCount="indefinite" />'
+            f'<animate attributeName="cy" values="{ys}" keyTimes="{key_times}" '
+            f'calcMode="spline" keySplines="{splines}" dur="12s" repeatCount="indefinite" />'
+            f'<animate attributeName="fill" values="{colors}" keyTimes="{key_times}" '
+            f'calcMode="discrete" dur="12s" repeatCount="indefinite" />'
+            '</circle>'
         )
     return lines
 
@@ -230,7 +213,7 @@ def render_hero(
     theme: dict[str, Any],
     github_data: dict[str, Any] | None = None,
 ) -> str:
-    """Render Developer Universe Hero SVG with clustered zero-lag Linux/DEV/Python morphing."""
+    """Render Developer Universe Hero SVG with intelligent Linux/DEV/Python particle morphing."""
     w, h = 1200, 350
     t = theme
     specialties = " · ".join(profile["specialties"])
@@ -337,12 +320,10 @@ def render_hero(
         f'    <rect x="346" y="9" width="52" height="18" rx="4" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1" />',
         f'    <text x="372" y="21.5" text-anchor="middle" fill="{t["accent"]}" font-family="{FONT_MONO}" font-size="10">60fps</text>',
         "",
-        "    <!-- Clustered 88x56 Scenes: Linux -> DEV </> -> Python -->",
+        "    <!-- Intelligent particle morph: Linux -> DEV -> Python -->",
     ]
 
-    parts.extend(_render_clustered_morph_scene(_build_linux_grid(), 0, t, 72.0, 48.0))
-    parts.extend(_render_clustered_morph_scene(_build_dev_grid(), 1, t, 72.0, 48.0))
-    parts.extend(_render_clustered_morph_scene(_build_python_grid(), 2, t, 72.0, 48.0))
+    parts.extend(_render_particle_morph(t, 72.0, 48.0))
 
     parts.extend([
         "",
