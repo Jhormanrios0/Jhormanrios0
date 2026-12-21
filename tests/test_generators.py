@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from contribution_city import _iso_project, _level_index, render_contribution_city
+from contribution_city import _iso_rotate_project, _level_index, render_contribution_city
 from ecosystem import render_ecosystem
 from hero import render_hero
 from languages import render_languages
@@ -27,9 +27,9 @@ class TestGenerators(unittest.TestCase):
         cls.tech = load_json("technologies.json")
 
     def test_isometric_projection_math(self) -> None:
-        sx, sy = _iso_project(0, 0, 100.0, 100.0, 20.0, 10.0)
+        sx, sy = _iso_rotate_project(0.0, 0.0, 0.0, 100.0, 100.0, 20.0, 10.0)
         self.assertEqual((sx, sy), (100.0, 100.0))
-        sx2, sy2 = _iso_project(2, 1, 100.0, 100.0, 20.0, 10.0)
+        sx2, sy2 = _iso_rotate_project(2.0, 1.0, 0.0, 100.0, 100.0, 20.0, 10.0)
         self.assertEqual((sx2, sy2), (110.0, 115.0))
 
     def test_level_index_bounds(self) -> None:
