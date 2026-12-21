@@ -57,9 +57,9 @@ Beyond writing code, I focus on software architecture, technical documentation, 
 <br />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/languages-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/languages-light.svg" />
-  <img src="./assets/generated/languages-dark.svg" alt="Language Intelligence — Byte distribution across public repositories" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/languages-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/languages-light.svg?v=2" />
+  <img src="./assets/generated/languages-dark.svg?v=2" alt="Language Intelligence — Byte distribution across public repositories" width="100%" />
 </picture>
 
 <img src="./assets/divider.svg" alt="" width="100%" />
@@ -89,9 +89,9 @@ Beyond writing code, I focus on software architecture, technical documentation, 
 ## Engineering Workflow
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/workflow-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/workflow-light.svg" />
-  <img src="./assets/generated/workflow-dark.svg" alt="Engineering Workflow: Analyze, Design, Build, Automate, Validate, Improve" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/workflow-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/workflow-light.svg?v=2" />
+  <img src="./assets/generated/workflow-dark.svg?v=2" alt="Engineering Workflow: Analyze, Design, Build, Automate, Validate, Improve" width="100%" />
 </picture>
 
 - **Understand before implementing** — Analyze requirements, dependencies, and API contracts before touching code.

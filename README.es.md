@@ -57,9 +57,9 @@ Más allá del código, me enfoco en arquitectura de software, documentación t�
 <br />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/languages-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/languages-light.svg" />
-  <img src="./assets/generated/languages-dark.svg" alt="Language Intelligence — Distribución de bytes en repositorios públicos" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/languages-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/languages-light.svg?v=2" />
+  <img src="./assets/generated/languages-dark.svg?v=2" alt="Language Intelligence — Distribución de bytes en repositorios públicos" width="100%" />
 </picture>
 
 <img src="./assets/divider.svg" alt="" width="100%" />
@@ -89,9 +89,9 @@ Más allá del código, me enfoco en arquitectura de software, documentación t�
 ## Flujo de ingeniería
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/workflow-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/workflow-light.svg" />
-  <img src="./assets/generated/workflow-dark.svg" alt="Flujo de ingeniería: Analizar, Diseñar, Construir, Automatizar, Validar, Mejorar" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/workflow-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/workflow-light.svg?v=2" />
+  <img src="./assets/generated/workflow-dark.svg?v=2" alt="Flujo de ingeniería: Analizar, Diseñar, Construir, Automatizar, Validar, Mejorar" width="100%" />
 </picture>
 
 - **Entender antes de implementar** — Analizar requisitos, dependencias y contratos de API antes de modificar código.
