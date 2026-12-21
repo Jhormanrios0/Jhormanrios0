@@ -39,9 +39,9 @@ Beyond writing code, I focus on software architecture, technical documentation, 
 <br />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/developer-signals-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/developer-signals-light.svg" />
-  <img src="./assets/generated/developer-signals-dark.svg" alt="Developer Signals — Verified GitHub activity and repository metrics" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/developer-signals-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/developer-signals-light.svg?v=2" />
+  <img src="./assets/generated/developer-signals-dark.svg?v=2" alt="Developer Signals — Verified GitHub activity and repository metrics" width="100%" />
 </picture>
 
 <img src="./assets/divider.svg" alt="" width="100%" />
@@ -49,9 +49,9 @@ Beyond writing code, I focus on software architecture, technical documentation, 
 ## Engineering Ecosystem
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/engineering-ecosystem-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/engineering-ecosystem-light.svg" />
-  <img src="./assets/generated/engineering-ecosystem-dark.svg" alt="Engineering Ecosystem — Modular technology districts" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/engineering-ecosystem-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/engineering-ecosystem-light.svg?v=2" />
+  <img src="./assets/generated/engineering-ecosystem-dark.svg?v=2" alt="Engineering Ecosystem — Modular technology districts" width="100%" />
 </picture>
 
 <br />
