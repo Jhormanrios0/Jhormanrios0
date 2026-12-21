@@ -148,43 +148,47 @@ def _render_morph_scene(
 
     lines: list[str] = []
     cell = 6.2
-    size = 4.6
+    sub_step = 3.1
+    size = 2.3
     cx_grid, cy_grid = 21.5, 13.5
 
     for r_idx, row in enumerate(grid):
         for c_idx, ch in enumerate(row):
             if ch not in color_map:
                 continue
-            vx = origin_x + c_idx * cell
-            vy = origin_y + r_idx * cell
+            base_x = origin_x + c_idx * cell
+            base_y = origin_y + r_idx * cell
             fill = color_map[ch]
 
             dx_raw = c_idx - cx_grid
             dy_raw = r_idx - cy_grid
-            dist = math.hypot(dx_raw, dy_raw) or 1.0
-            # Deterministic organic scatter angle & distance
-            jitter = ((r_idx * 17 + c_idx * 31) % 19) - 9
-            angle = math.atan2(dy_raw, dx_raw) + math.radians(jitter * 2.5)
-            scatter = 28.0 + ((r_idx * 11 + c_idx * 7) % 34)
-            dx = math.cos(angle) * scatter
-            dy = math.sin(angle) * scatter
 
-            if tr_mode == "0_in_out":
-                tr_vals = f"0 0; 0 0; {dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}; 0 0"
-                init_op = "1"
-            elif tr_mode == "1_mid":
-                tr_vals = f"{dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}; 0 0; 0 0; {dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}"
-                init_op = "0"
-            else:
-                tr_vals = f"{dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}; 0 0; 0 0; {dx:.1f} {dy:.1f}"
-                init_op = "0"
+            # Subdivide each cell into 2x2 micro-particles (88x56 effective bits)
+            for s_idx, (ox, oy) in enumerate(((0.0, 0.0), (sub_step, 0.0), (0.0, sub_step), (sub_step, sub_step))):
+                vx = base_x + ox
+                vy = base_y + oy
+                jitter = ((r_idx * 17 + c_idx * 31 + s_idx * 13) % 23) - 11
+                angle = math.atan2(dy_raw, dx_raw) + math.radians(jitter * 3.0)
+                scatter = 24.0 + ((r_idx * 11 + c_idx * 7 + s_idx * 19) % 42)
+                dx = math.cos(angle) * scatter
+                dy = math.sin(angle) * scatter
 
-            lines.append(
-                f'    <rect x="{vx:.1f}" y="{vy:.1f}" width="{size}" height="{size}" rx="1.1" fill="{fill}" opacity="{init_op}">'
-                f'<animateTransform attributeName="transform" type="translate" values="{tr_vals}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite" />'
-                f'<animate attributeName="opacity" values="{op_vals}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite" />'
-                f"</rect>"
-            )
+                if tr_mode == "0_in_out":
+                    tr_vals = f"0 0; 0 0; {dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}; 0 0"
+                    init_op = "1"
+                elif tr_mode == "1_mid":
+                    tr_vals = f"{dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}; 0 0; 0 0; {dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}"
+                    init_op = "0"
+                else:
+                    tr_vals = f"{dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}; 0 0; 0 0; {dx:.1f} {dy:.1f}"
+                    init_op = "0"
+
+                lines.append(
+                    f'    <rect x="{vx:.1f}" y="{vy:.1f}" width="{size}" height="{size}" rx="0.6" fill="{fill}" opacity="{init_op}">'
+                    f'<animateTransform attributeName="transform" type="translate" values="{tr_vals}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite" />'
+                    f'<animate attributeName="opacity" values="{op_vals}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite" />'
+                    f"</rect>"
+                )
     return lines
 
 
