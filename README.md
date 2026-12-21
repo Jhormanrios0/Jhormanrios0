@@ -31,9 +31,9 @@ Beyond writing code, I focus on software architecture, technical documentation, 
 ## The City I Built This Year
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/contribution-city-dark.svg?v=3" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/contribution-city-light.svg?v=3" />
-  <img src="./assets/generated/contribution-city-dark.svg?v=3" alt="Contribution City — Isometric 3D visualization of GitHub contributions" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/contribution-city-dark.svg?v=4" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/contribution-city-light.svg?v=4" />
+  <img src="./assets/generated/contribution-city-dark.svg?v=4" alt="Contribution City — Isometric 3D visualization of GitHub contributions" width="100%" />
 </picture>
 
 <br />
