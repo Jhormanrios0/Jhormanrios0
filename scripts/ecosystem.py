@@ -1,7 +1,7 @@
 """Generator for assets/generated/engineering-ecosystem-{theme}.svg.
 
-Renders modular bento-grid technology cards with inline vector icons
-(100% self-contained, zero external image dependencies).
+Renders modular sci-fi HUD technology districts with inline vector icons,
+circuit connections, and subtle animated data pulses.
 """
 
 from __future__ import annotations
@@ -100,8 +100,8 @@ def _tech_icon(name: str, fallback_color: str) -> str:
         )
     if "github" in key or "dependabot" in key or "sha" in key:
         return (
-            '<circle cx="8" cy="8" r="6.5" fill="none" stroke="#8B5CF6" stroke-width="1.5" />'
-            '<circle cx="8" cy="8" r="2.5" fill="#8B5CF6" />'
+            '<circle cx="8" cy="8" r="6.5" fill="none" stroke="#38BDF8" stroke-width="1.5" />'
+            '<circle cx="8" cy="8" r="2.5" fill="#22D3EE" />'
         )
     if key == "docker":
         return (
@@ -119,20 +119,30 @@ def _tech_icon(name: str, fallback_color: str) -> str:
             '<circle cx="6" cy="12" r="2" fill="#0ACF83" />'
         )
     if "ai" in key or "prompt" in key:
-        return (
-            '<path d="M8 1.5 L9.4 6.6 L14.5 8 L9.4 9.4 L8 14.5 L6.6 9.4 L1.5 8 L6.6 6.6 Z" fill="#22D3EE" />'
-        )
+        return '<path d="M8 1.5 L9.4 6.6 L14.5 8 L9.4 9.4 L8 14.5 L6.6 9.4 L1.5 8 L6.6 6.6 Z" fill="#22D3EE" />'
 
-    # Clean geometric fallback
     return (
         f'<rect x="2" y="2" width="12" height="12" rx="3" fill="none" stroke="{fallback_color}" stroke-width="1.5" />'
         f'<circle cx="8" cy="8" r="2.5" fill="{fallback_color}" />'
     )
 
 
+def _short_label(name: str) -> str:
+    """Keep technical names crisp without awkward ellipsis truncation."""
+    aliases = {
+        "Microsoft SharePoint": "SharePoint",
+        "SharePoint REST API": "SharePoint REST",
+        "Institutional Portals": "Gov Portals",
+        "Cloudflare Workers": "CF Workers",
+        "Prompt Engineering": "Prompt Eng.",
+        "Automated Backups": "Auto Backups",
+    }
+    return aliases.get(name, name)
+
+
 def render_ecosystem(tech_config: dict[str, Any], theme: dict[str, Any]) -> str:
-    """Render modular bento-grid Engineering Ecosystem SVG with vector icons."""
-    w, h = 1200, 560
+    """Render unified sci-fi HUD Engineering Ecosystem SVG with icons and circuit pulses."""
+    w, h = 1200, 566
     t = theme
     districts = tech_config["districts"]
     complementary = " · ".join(tech_config.get("complementary", []))
@@ -142,63 +152,94 @@ def render_ecosystem(tech_config: dict[str, Any], theme: dict[str, Any]) -> str:
             w,
             h,
             "Engineering Ecosystem — Technology Architecture",
-            "Modular technology cards with vector icons across Frontend, Automation, Systems Integration, Enterprise Platforms, DevOps, and AI Engineering.",
+            "Sci-fi HUD technology districts with vector icons and animated circuit connectors.",
         ),
         "  <defs>",
-        '    <linearGradient id="eco-top" x1="0%" y1="0%" x2="100%" y2="0%">',
-        f'      <stop offset="0%" stop-color="{t["primary"]}" />',
-        f'      <stop offset="50%" stop-color="{t["accent"]}" />',
-        f'      <stop offset="100%" stop-color="{t["purple"]}" />',
+        '    <linearGradient id="eco-bg" x1="0%" y1="0%" x2="100%" y2="100%">',
+        f'      <stop offset="0%" stop-color="{t["bg"]}" />',
+        f'      <stop offset="100%" stop-color="{t["surface"]}" />',
         "    </linearGradient>",
+        '    <pattern id="eco-grid" width="36" height="36" patternUnits="userSpaceOnUse">',
+        f'      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="{t["grid"]}" stroke-width="0.9" stroke-opacity="0.4" />',
+        "    </pattern>",
         "  </defs>",
-        f'  <rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="2" />',
+        f'  <rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18" fill="url(#eco-bg)" stroke="{t["border"]}" stroke-width="1.5" />',
+        f'  <rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18" fill="url(#eco-grid)" />',
+        f'  <path d="M 18 38 V 18 H 38" fill="none" stroke="{t["accent"]}" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />',
+        f'  <path d="M {w - 38} 18 H {w - 18} V 38" fill="none" stroke="{t["accent"]}" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />',
         f'  <text x="40" y="46" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="22" font-weight="700">Engineering Ecosystem</text>',
         f'  <text x="40" y="68" fill="{t["text_secondary"]}" font-family="{FONT_SANS}" font-size="13.5">Core capabilities, platforms, and automation tooling organized by domain</text>',
         f'  <text x="1160" y="46" text-anchor="end" fill="{t["accent"]}" font-family="{FONT_MONO}" font-size="12">6 capability districts</text>',
+        "",
+        "  <!-- Animated Circuit Connectors Between Districts -->",
+        f'  <line x1="400" y1="185" x2="796" y2="185" stroke="{t["border"]}" stroke-width="1.5" />',
+        f'  <line x1="400" y1="398" x2="796" y2="398" stroke="{t["border"]}" stroke-width="1.5" />',
+        f'  <line x1="220" y1="278" x2="220" y2="308" stroke="{t["border"]}" stroke-width="1.5" />',
+        f'  <line x1="600" y1="278" x2="600" y2="308" stroke="{t["border"]}" stroke-width="1.5" />',
+        f'  <line x1="980" y1="278" x2="980" y2="308" stroke="{t["border"]}" stroke-width="1.5" />',
+        f'  <circle cx="400" cy="185" r="3" fill="{t["accent"]}">',
+        '    <animate attributeName="cx" values="400;796;400" dur="5.5s" repeatCount="indefinite" />',
+        "  </circle>",
+        f'  <circle cx="796" cy="398" r="3" fill="{t["secondary"]}">',
+        '    <animate attributeName="cx" values="796;400;796" dur="6.2s" repeatCount="indefinite" />',
+        "  </circle>",
     ]
 
     col_w = 360
     row_h = 194
     gap_x = 20
-    gap_y = 18
+    gap_y = 20
     start_x = 40
     start_y = 88
+
+    # Unified cyan/electric-blue accents per district
+    district_accents = [t["accent"], t["secondary"], t["primary"], t["secondary"], t["accent"], t["primary"]]
 
     for idx, dist in enumerate(districts[:6]):
         col = idx % 3
         row = idx // 3
         cx = start_x + col * (col_w + gap_x)
         cy = start_y + row * (row_h + gap_y)
-        accent = t.get(dist.get("accent_key", "accent"), t["accent"])
+        accent = district_accents[idx]
+        ch = 10
+        card_pts = (
+            f"{cx + ch},{cy} {cx + col_w - ch},{cy} {cx + col_w},{cy + ch} "
+            f"{cx + col_w},{cy + row_h - ch} {cx + col_w - ch},{cy + row_h} {cx + ch},{cy + row_h} "
+            f"{cx},{cy + row_h - ch} {cx},{cy + ch}"
+        )
+        pulse_delay = idx * 0.4
 
         parts.extend([
-            f'  <rect x="{cx}" y="{cy}" width="{col_w}" height="{row_h}" rx="14" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.4" />',
-            f'  <rect x="{cx}" y="{cy}" width="{col_w}" height="4" rx="2" fill="{accent}" />',
-            f'  <text x="{cx + 18}" y="{cy + 30}" fill="{accent}" font-family="{FONT_MONO}" font-size="12" font-weight="700" letter-spacing="0.6">{esc(dist["title"].upper())}</text>',
-            f'  <line x1="{cx + 16}" y1="{cy + 42}" x2="{cx + col_w - 16}" y2="{cy + 42}" stroke="{t["border"]}" stroke-width="1" />',
+            f'  <polygon points="{card_pts}" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.3" />',
+            f'  <line x1="{cx + 20}" y1="{cy}" x2="{cx + 110}" y2="{cy}" stroke="{accent}" stroke-width="2.5" />',
+            f'  <circle cx="{cx + col_w - 22}" cy="{cy + 24}" r="3" fill="{accent}">',
+            f'    <animate attributeName="opacity" values="0.3;1;0.3" dur="2.4s" begin="{pulse_delay:.1f}s" repeatCount="indefinite" />',
+            "  </circle>",
+            f'  <text x="{cx + 18}" y="{cy + 29}" fill="{accent}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="0.8">{esc(dist["title"].upper())}</text>',
+            f'  <line x1="{cx + 16}" y1="{cy + 41}" x2="{cx + col_w - 16}" y2="{cy + 41}" stroke="{t["border"]}" stroke-width="1" />',
         ])
 
-        # 2-column grid of icon + label mini-cards inside each district
         tile_w = 158
         tile_h = 28
         for t_idx, item in enumerate(dist["items"][:8]):
             t_col = t_idx % 2
             t_row = t_idx // 2
             tx = cx + 16 + t_col * (tile_w + 12)
-            ty = cy + 52 + t_row * (tile_h + 7)
+            ty = cy + 51 + t_row * (tile_h + 7)
             icon_svg = _tech_icon(item, accent)
-            label = item if len(item) <= 18 else item[:16] + "…"
+            label = _short_label(item)
 
             parts.extend([
-                f'  <rect x="{tx}" y="{ty}" width="{tile_w}" height="{tile_h}" rx="7" fill="{t["surface_elevated"]}" stroke="{t["border"]}" stroke-width="0.9" />',
+                f'  <rect x="{tx}" y="{ty}" width="{tile_w}" height="{tile_h}" rx="6" fill="{t["surface_elevated"]}" stroke="{t["border"]}" stroke-width="0.9" />',
                 f'  <g transform="translate({tx + 7}, {ty + 6})">{icon_svg}</g>',
-                f'  <text x="{tx + 29}" y="{ty + 18}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="11.5" font-weight="500">{esc(label)}</text>',
+                f'  <text x="{tx + 28}" y="{ty + 18}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="11.2" font-weight="500">{esc(label)}</text>',
             ])
 
-    # Complementary footer bar
+    # Complementary footer bar (chamfered)
     parts.extend([
-        f'  <rect x="40" y="508" width="1120" height="34" rx="9" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1" />',
-        f'  <text x="58" y="529" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="12"><tspan fill="{t["accent"]}">complementary:</tspan> {esc(complementary)}</text>',
+        f'  <polygon points="48,512 1152,512 1160,520 1160,538 1152,546 48,546 40,538 40,520" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.1" />',
+        f'  <rect x="40" y="519" width="3" height="20" fill="{t["accent"]}" />',
+        f'  <text x="58" y="533" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="12"><tspan fill="{t["accent"]}">complementary:</tspan> {esc(complementary)}</text>',
     ])
 
     parts.append("</svg>")
