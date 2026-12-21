@@ -9,38 +9,38 @@ from svg_utils import FONT_MONO, FONT_SANS, esc, format_number, svg_open
 
 
 def _build_linux_grid() -> list[list[str]]:
-    """44x28 stylized Tux (Linux) silhouette."""
+    """44x28 crisp hand-crafted Tux (Linux) pixel-art centered in grid."""
+    sprite = [
+        "........oooooo........",
+        "......oobbbbbbbo......",
+        ".....obbbbbbbbbbbo....",
+        "....obbb**bbbb**bbo...",
+        "....obbb*#bbbb#*bbo...",
+        "....obbb**yyyy**bbo...",
+        "....obbbbyyyyyybbbo...",
+        "....obbbbbyyyybbbbo...",
+        "...oobbbb******bbbbo..",
+        "..oobbb**********bboo.",
+        "..obbb************bbo.",
+        ".oobbb************bboo",
+        ".obbbb************bbbo",
+        ".obbbb************bbbo",
+        ".oobbb************bboo",
+        "..obbb************bbo.",
+        "..obbbb**********bbbo.",
+        "...obbbb********bbbbo.",
+        "...ooyybb******bbyyoo.",
+        "..yyyyyybbbbbbbbyyyyyy",
+        ".yyyyyyyy......yyyyyyy",
+        "..yyyyyy........yyyyyy",
+    ]
     w, h = 44, 28
     g = [["." for _ in range(w)] for _ in range(h)]
-
-    def fill_ellipse(cx: float, cy: float, rx: float, ry: float, ch: str) -> None:
-        for y in range(h):
-            for x in range(w):
-                if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1.0:
-                    g[y][x] = ch
-
-    # Outer penguin body + wings
-    fill_ellipse(22.0, 15.5, 9.5, 9.5, "o")
-    fill_ellipse(22.0, 7.5, 6.2, 5.2, "o")
-    # Flippers
-    fill_ellipse(12.2, 16.0, 2.6, 5.2, "o")
-    fill_ellipse(31.8, 16.0, 2.6, 5.2, "o")
-    # White belly
-    fill_ellipse(22.0, 16.8, 5.8, 6.8, "*")
-    # Eyes
-    for ex in (19, 25):
-        g[6][ex] = "*"
-        g[6][ex + 1] = "*"
-        g[7][ex] = "#"
-        g[7][ex + 1] = "*"
-    # Golden beak
-    for x in range(19, 26):
-        g[9][x] = "y"
-    for x in range(20, 25):
-        g[10][x] = "y"
-    # Golden feet
-    fill_ellipse(17.0, 24.5, 3.6, 1.6, "y")
-    fill_ellipse(27.0, 24.5, 3.6, 1.6, "y")
+    ox, oy = 11, 3
+    for r_idx, row in enumerate(sprite):
+        for c_idx, ch in enumerate(row):
+            if ch != ".":
+                g[oy + r_idx][ox + c_idx] = ch
     return g
 
 
@@ -135,7 +135,8 @@ def _render_clustered_morph_scene(
         "#": t["accent"],
         "+": t["secondary"],
         "o": t["primary"],
-        "*": t["text_primary"],
+        "b": "#1E293B",
+        "*": "#F8FAFC",
         "y": "#FACC15",
     }
     dur = "12s"
