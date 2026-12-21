@@ -49,9 +49,9 @@ Beyond writing code, I focus on software architecture, technical documentation, 
 ## Engineering Ecosystem
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/engineering-ecosystem-dark.svg?v=2" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/engineering-ecosystem-light.svg?v=2" />
-  <img src="./assets/generated/engineering-ecosystem-dark.svg?v=2" alt="Engineering Ecosystem — Modular technology districts" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/engineering-ecosystem-dark.svg?v=3" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/engineering-ecosystem-light.svg?v=3" />
+  <img src="./assets/generated/engineering-ecosystem-dark.svg?v=3" alt="Engineering Ecosystem — Modular technology districts" width="100%" />
 </picture>
 
 <br />
@@ -61,17 +61,6 @@ Beyond writing code, I focus on software architecture, technical documentation, 
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/languages-light.svg?v=2" />
   <img src="./assets/generated/languages-dark.svg?v=2" alt="Language Intelligence — Byte distribution across public repositories" width="100%" />
 </picture>
-
-<img src="./assets/divider.svg" alt="" width="100%" />
-
-## Landmarks — Selected Engineering Work
-
-| Landmark | Focus &amp; Problem Solved | Core Technologies | Status |
-| --- | --- | --- | --- |
-| **Tourism &amp; Booking Platforms** | Administrative dashboards, complex forms, recurring schedules, media ordering, and real-time order/payment updates | `Vue.js` · `JavaScript` · `REST APIs` · `WebSockets` | Production Experience |
-| **Institutional Web Platforms** | Modernization of institutional portals and custom enterprise components: calendars, subsite search, directories, permissions, and CORS/CSS audits | `Microsoft SharePoint` · `SharePoint REST API` · `JavaScript` · `CSS3` | Production Experience |
-| **Developer Automation &amp; Audits** | PowerShell and Python scripts for repository auditing, backups, validation, and port diagnostics, plus browser DevTools audits | `PowerShell` · `Python` · `Browser DevTools` · `GitHub Actions` | Active Tooling |
-| **Internal &amp; AI Automation** | Planning internal collaboration platforms (data models, roles, architecture) and designing WhatsApp + AI workflow automation | `Software Architecture` · `Data Modeling` · `AI Agents` · `REST APIs` | Design &amp; Exploration |
 
 <img src="./assets/divider.svg" alt="" width="100%" />
 

@@ -49,9 +49,9 @@ Más allá del código, me enfoco en arquitectura de software, documentación t�
 ## Ecosistema de ingeniería
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/engineering-ecosystem-dark.svg?v=2" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/engineering-ecosystem-light.svg?v=2" />
-  <img src="./assets/generated/engineering-ecosystem-dark.svg?v=2" alt="Ecosistema de ingeniería — Distritos tecnológicos modulares" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/engineering-ecosystem-dark.svg?v=3" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/engineering-ecosystem-light.svg?v=3" />
+  <img src="./assets/generated/engineering-ecosystem-dark.svg?v=3" alt="Ecosistema de ingeniería — Distritos tecnológicos modulares" width="100%" />
 </picture>
 
 <br />
@@ -61,17 +61,6 @@ Más allá del código, me enfoco en arquitectura de software, documentación t�
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/languages-light.svg?v=2" />
   <img src="./assets/generated/languages-dark.svg?v=2" alt="Language Intelligence — Distribución de bytes en repositorios públicos" width="100%" />
 </picture>
-
-<img src="./assets/divider.svg" alt="" width="100%" />
-
-## Landmarks — Trabajo destacado
-
-| Landmark | Enfoque y problema resuelto | Tecnologías principales | Estado |
-| --- | --- | --- | --- |
-| **Plataformas de turismo y gestión** | Paneles administrativos, formularios complejos, horarios recurrentes, ordenamiento de medios y estados en tiempo real | `Vue.js` · `JavaScript` · `REST APIs` · `WebSockets` | Experiencia en producción |
-| **Portales web institucionales** | Modernización de portales y componentes empresariales: calendarios, buscadores, directorios, permisos y auditorías CORS/CSS | `Microsoft SharePoint` · `SharePoint REST API` · `JavaScript` · `CSS3` | Experiencia en producción |
-| **Automatización y diagnóstico** | Scripts en PowerShell y Python para auditoría de repositorios, respaldos, validación y diagnóstico de puertos, junto con DevTools | `PowerShell` · `Python` · `Browser DevTools` · `GitHub Actions` | Herramientas activas |
-| **Planificación y automatización con IA** | Planificación de plataforma interna colaborativa (modelos de datos, roles, arquitectura) y diseño de flujos con WhatsApp e IA | `Arquitectura de Software` · `Modelado de Datos` · `Agentes de IA` · `REST APIs` | Diseño y exploración |
 
 <img src="./assets/divider.svg" alt="" width="100%" />
 
