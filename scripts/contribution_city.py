@@ -311,24 +311,70 @@ def render_contribution_city(
                     )
                 )
 
-        # Population / Metrics Footer HUD
+        # Animated Telemetry HUD Cards
         peak = calendar.get("peak_day", {})
-        peak_str = f"{peak.get('count', 0)} ({peak.get('date', 'N/A')})"
+        peak_count = peak.get("count", 0)
+        peak_date = peak.get("date", "N/A")
         hud_items = [
-            ("TOTAL CONTRIBUTIONS", format_number(calendar["total_contributions"])),
-            ("ACTIVE DAYS", str(calendar["active_days"])),
-            ("LONGEST STREAK", f"{calendar['longest_streak']}d"),
-            ("CURRENT STREAK", f"{calendar['current_streak']}d"),
-            ("MOST ACTIVE DAY", peak_str),
+            (
+                "TOTAL CONTRIBUTIONS",
+                format_number(calendar["total_contributions"]),
+                "past 12 months",
+                t["accent"],
+                '<path d="M2 10 L5 6 L8 8 L12 3" fill="none" stroke="COLOR" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><circle cx="12" cy="3" r="1.6" fill="COLOR" />',
+            ),
+            (
+                "ACTIVE DAYS",
+                str(calendar["active_days"]),
+                "days with activity",
+                t["secondary"],
+                '<rect x="2" y="3" width="10" height="9" rx="2" fill="none" stroke="COLOR" stroke-width="1.4" /><line x1="2" y1="6" x2="12" y2="6" stroke="COLOR" stroke-width="1.2" /><circle cx="5.5" cy="9" r="1" fill="COLOR" /><circle cx="8.5" cy="9" r="1" fill="COLOR" />',
+            ),
+            (
+                "LONGEST STREAK",
+                f"{calendar['longest_streak']}d",
+                "consecutive days",
+                t["purple"],
+                '<polygon points="7,1 9,5.5 13,6 10,9 11,13 7,11 3,13 4,9 1,6 5,5.5" fill="none" stroke="COLOR" stroke-width="1.3" stroke-linejoin="round" />',
+            ),
+            (
+                "CURRENT STREAK",
+                f"{calendar['current_streak']}d",
+                "active momentum",
+                t["success"],
+                '<circle cx="7" cy="7" r="4.5" fill="none" stroke="COLOR" stroke-width="1.4" /><circle cx="7" cy="7" r="2" fill="COLOR"><animate attributeName="opacity" values="0.35;1;0.35" dur="2s" repeatCount="indefinite" /></circle>',
+            ),
+            (
+                "MOST ACTIVE DAY",
+                f"{peak_count} contribs",
+                peak_date,
+                t["primary"],
+                '<path d="M7 1.5 L8.4 5.6 L12.5 7 L8.4 8.4 L7 12.5 L5.6 8.4 L1.5 7 L5.6 5.6 Z" fill="COLOR" />',
+            ),
         ]
-        card_w = 210
-        start_x = 48
-        for idx, (label, val) in enumerate(hud_items):
-            cx = start_x + idx * (card_w + 13)
+        card_w = 212
+        card_h = 74
+        card_y = 504
+        start_x = 46
+        for idx, (label, val, sub, color, icon_raw) in enumerate(hud_items):
+            cx = start_x + idx * (card_w + 12)
+            icon_svg = icon_raw.replace("COLOR", color)
+            clip_id = f"hud-clip-{idx}"
+            delay = idx * 0.45
             parts.extend([
-                f'  <rect x="{cx}" y="508" width="{card_w}" height="64" rx="10" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.2" />',
-                f'  <text x="{cx + 14}" y="530" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600">{esc(label)}</text>',
-                f'  <text x="{cx + 14}" y="556" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="17" font-weight="700">{esc(val)}</text>',
+                f'  <clipPath id="{clip_id}"><rect x="{cx}" y="{card_y}" width="{card_w}" height="{card_h}" rx="12" /></clipPath>',
+                f'  <rect x="{cx}" y="{card_y}" width="{card_w}" height="{card_h}" rx="12" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.3" />',
+                f'  <rect x="{cx}" y="{card_y}" width="{card_w}" height="3.5" rx="2" fill="{color}" opacity="0.85" />',
+                f'  <g clip-path="url(#{clip_id})">',
+                f'    <rect x="{cx - 50}" y="{card_y}" width="44" height="{card_h}" fill="{color}" opacity="0.06">',
+                f'      <animate attributeName="x" values="{cx - 50};{cx + card_w + 20};{cx + card_w + 20}" keyTimes="0;0.45;1" dur="6s" begin="{delay:.2f}s" repeatCount="indefinite" />',
+                "    </rect>",
+                "  </g>",
+                f'  <rect x="{cx + card_w - 30}" y="{card_y + 11}" width="20" height="20" rx="6" fill="{t["surface_elevated"]}" stroke="{t["border"]}" stroke-width="0.9" />',
+                f'  <g transform="translate({cx + card_w - 27}, {card_y + 14})">{icon_svg}</g>',
+                f'  <text x="{cx + 14}" y="{card_y + 24}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="0.4">{esc(label)}</text>',
+                f'  <text x="{cx + 14}" y="{card_y + 49}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="19" font-weight="700">{esc(val)}</text>',
+                f'  <text x="{cx + 14}" y="{card_y + 65}" fill="{color}" font-family="{FONT_MONO}" font-size="10" opacity="0.9">{esc(sub)}</text>',
             ])
 
         period = f"{calendar.get('start_date', '')} → {calendar.get('end_date', '')}"
