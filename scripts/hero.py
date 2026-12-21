@@ -9,68 +9,81 @@ from svg_utils import FONT_MONO, FONT_SANS, esc, format_number, svg_open
 
 
 def _build_linux_grid() -> list[list[str]]:
-    """44x28 crisp hand-crafted Tux (Linux) pixel-art centered in grid."""
-    sprite = [
-        "........oooooo........",
-        "......oobbbbbbbo......",
-        ".....obbbbbbbbbbbo....",
-        "....obbb**bbbb**bbo...",
-        "....obbb*#bbbb#*bbo...",
-        "....obbb**yyyy**bbo...",
-        "....obbbbyyyyyybbbo...",
-        "....obbbbbyyyybbbbo...",
-        "...oobbbb******bbbbo..",
-        "..oobbb**********bboo.",
-        "..obbb************bbo.",
-        ".oobbb************bboo",
-        ".obbbb************bbbo",
-        ".obbbb************bbbo",
-        ".oobbb************bboo",
-        "..obbb************bbo.",
-        "..obbbb**********bbbo.",
-        "...obbbb********bbbbo.",
-        "...ooyybb******bbyyoo.",
-        "..yyyyyybbbbbbbbyyyyyy",
-        ".yyyyyyyy......yyyyyyy",
-        "..yyyyyy........yyyyyy",
-    ]
-    w, h = 44, 28
+    """88x56 sitting Tux (Linux) penguin with outstretched flippers, beak, and webbed feet."""
+    w, h = 88, 56
     g = [["." for _ in range(w)] for _ in range(h)]
-    ox, oy = 11, 3
-    for r_idx, row in enumerate(sprite):
-        for c_idx, ch in enumerate(row):
-            if ch != ".":
-                g[oy + r_idx][ox + c_idx] = ch
+
+    def paint_ellipse(cx: float, cy: float, rx: float, ry: float, ch: str) -> None:
+        for y in range(h):
+            for x in range(w):
+                if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1.0:
+                    g[y][x] = ch
+
+    def paint_tilted_ellipse(cx: float, cy: float, rx: float, ry: float, angle_deg: float, ch: str) -> None:
+        rad = math.radians(angle_deg)
+        ca, sa = math.cos(rad), math.sin(rad)
+        for y in range(h):
+            for x in range(w):
+                dx, dy = x - cx, y - cy
+                u = dx * ca + dy * sa
+                v = -dx * sa + dy * ca
+                if (u / rx) ** 2 + (v / ry) ** 2 <= 1.0:
+                    g[y][x] = ch
+
+    # 1. Outer silhouette rim (electric blue 'o') + dark body ('b')
+    paint_tilted_ellipse(24.0, 32.0, 5.5, 13.0, 28.0, "o")
+    paint_tilted_ellipse(64.0, 32.0, 5.5, 13.0, -28.0, "o")
+    paint_ellipse(44.0, 34.0, 18.5, 16.5, "o")
+    paint_ellipse(44.0, 15.0, 13.5, 11.5, "o")
+
+    paint_tilted_ellipse(24.0, 32.0, 4.0, 11.2, 28.0, "b")
+    paint_tilted_ellipse(64.0, 32.0, 4.0, 11.2, -28.0, "b")
+    paint_ellipse(44.0, 34.0, 16.5, 14.5, "b")
+    paint_ellipse(44.0, 15.0, 11.8, 9.8, "b")
+
+    # 2. Classic pear-shaped white belly ('*')
+    paint_ellipse(44.0, 35.5, 12.2, 12.0, "*")
+    paint_ellipse(44.0, 26.0, 8.5, 6.0, "*")
+
+    # 3. Expressive Tux eyes (white ovals + dark/cyan pupils)
+    paint_ellipse(38.5, 12.5, 3.2, 4.2, "*")
+    paint_ellipse(49.5, 12.5, 3.2, 4.2, "*")
+    paint_ellipse(39.5, 13.2, 1.5, 2.0, "#")
+    paint_ellipse(48.5, 13.2, 1.5, 2.0, "#")
+
+    # 4. Golden-amber beak (wide upper, tapered lower tip)
+    for y in range(16, 24):
+        half_w = 8.5 * (1.0 - (y - 16) / 9.5)
+        for x in range(int(44 - half_w), int(44 + half_w) + 1):
+            g[y][x] = "y"
+
+    # 5. Classic wide webbed penguin feet ('y')
+    paint_tilted_ellipse(30.0, 49.5, 9.5, 4.2, -10.0, "y")
+    paint_tilted_ellipse(58.0, 49.5, 9.5, 4.2, 10.0, "y")
     return g
 
 
 def _build_dev_grid() -> list[list[str]]:
-    """44x28 crisp DEV </> emblem."""
+    """44x28 clean DEV </> symbol without outer frame."""
     w, h = 44, 28
     g = [["." for _ in range(w)] for _ in range(h)]
 
-    # Rounded badge frame
-    for y in range(3, 25):
-        for x in range(4, 40):
-            on_border = y in (3, 4, 23, 24) or x in (4, 5, 38, 39)
-            corner = (y in (3, 4) or y in (23, 24)) and (x in (4, 5) or x in (38, 39))
-            if on_border and not corner:
-                g[y][x] = "o"
-
-    # Crisp '<'
-    for i in range(6):
-        for t in (0, 1):
-            g[14 - i][9 + i + t] = "#"
-            g[14 + i][9 + i + t] = "#"
-    # Crisp '/'
-    for i in range(12):
-        g[19 - i][19 + (i // 2)] = "*"
-        g[19 - i][20 + (i // 2)] = "*"
-    # Crisp '>'
-    for i in range(6):
-        for t in (0, 1):
-            g[14 - i][34 - i - t] = "#"
-            g[14 + i][34 - i - t] = "#"
+    # Bold '<'
+    for i in range(8):
+        for t in (0, 1, 2):
+            g[14 - i][5 + i + t] = "#"
+            g[14 + i][5 + i + t] = "#"
+    # Bold '/'
+    for i in range(18):
+        px = 18 + int(i * 0.45)
+        g[22 - i][px] = "*"
+        g[22 - i][px + 1] = "*"
+        g[22 - i][px + 2] = "*"
+    # Bold '>'
+    for i in range(8):
+        for t in (0, 1, 2):
+            g[14 - i][38 - i - t] = "#"
+            g[14 + i][38 - i - t] = "#"
     return g
 
 
@@ -153,15 +166,24 @@ def _render_clustered_morph_scene(
         op_vals = "0;0;1;1;0"
         tr_mode = "2_end"
 
-    cell = 6.2
     sub_step = 3.1
     size = 2.3
-    cx_grid, cy_grid = 21.5, 13.5
+    cx_grid, cy_grid = 43.5, 27.5
     num_sectors = 12
+
+    # Normalize 44x28 grids up to 88x56 so all scenes share the same 88x56 micro-bit canvas
+    if len(grid) == 28:
+        hi_grid: list[list[str]] = []
+        for row in grid:
+            expanded = [ch for ch in row for _ in range(2)]
+            hi_grid.append(expanded)
+            hi_grid.append(list(expanded))
+    else:
+        hi_grid = grid
 
     # Group micro-bit path commands by (color, sector)
     clusters: dict[tuple[str, int], list[str]] = {}
-    for r_idx, row in enumerate(grid):
+    for r_idx, row in enumerate(hi_grid):
         for c_idx, ch in enumerate(row):
             if ch not in color_map:
                 continue
@@ -170,16 +192,11 @@ def _render_clustered_morph_scene(
             dy_raw = r_idx - cy_grid
             ang = (math.atan2(dy_raw, dx_raw) + math.pi) / (2.0 * math.pi)
             sector = min(num_sectors - 1, int(ang * num_sectors))
-
-            base_x = origin_x + c_idx * cell
-            base_y = origin_y + r_idx * cell
-            for s_idx, (ox, oy) in enumerate(((0.0, 0.0), (sub_step, 0.0), (0.0, sub_step), (sub_step, sub_step))):
-                vx = base_x + ox
-                vy = base_y + oy
-                sub_sector = (sector + (s_idx % 2)) % num_sectors
-                clusters.setdefault((fill, sub_sector), []).append(
-                    f"M{vx:.1f},{vy:.1f}h{size}v{size}h-{size}z"
-                )
+            vx = origin_x + c_idx * sub_step
+            vy = origin_y + r_idx * sub_step
+            clusters.setdefault((fill, sector), []).append(
+                f"M{vx:.1f},{vy:.1f}h{size}v{size}h-{size}z"
+            )
 
     lines: list[str] = []
     for (fill, sector), cmds in clusters.items():
