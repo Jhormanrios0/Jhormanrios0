@@ -71,6 +71,8 @@ Beyond writing code, I focus on software architecture, technical documentation, 
 - **Automation &amp; Data** — PowerShell, Python (data analysis &amp; reporting), Google Apps Script, backups, and browser DevTools audits.
 - **Systems, APIs &amp; Data** — REST APIs, WebSockets, PostgreSQL, SQL, Cloudflare deployments, and reliable client-server synchronization.
 - **Enterprise &amp; Infrastructure** — Microsoft SharePoint portals, .NET, IIS hosting, virtual machines, permissions, and institutional modernization.
+- **Software Architecture &amp; Scalability** — Designing maintainable, scalable web applications with clean separation of concerns and solid data models.
+- **Application &amp; Repository Security** — Hardening GitHub Actions, SHA pinning, least-privilege permissions, Dependabot, and secure coding practices.
 - **AI-Assisted Engineering** — Leveraging AI agents, prompt engineering, and automated analysis to improve engineering workflows.
 
 <img src="./assets/divider.svg" alt="" width="100%" />
@@ -91,12 +93,22 @@ Beyond writing code, I focus on software architecture, technical documentation, 
 
 ## Currently Exploring
 
-`Software Architecture` · `AI-Assisted Engineering` · `Business Process Automation` · `Scalable Web Applications` · `Application Security`
+`AI-Assisted Engineering` · `AI Agents &amp; MCP` · `Business Process Automation` · `Edge &amp; Distributed Systems`
 
 <img src="./assets/divider.svg" alt="" width="100%" />
 
 ## Connect With Me
 
-*Building software with purpose, precision and curiosity.*
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/connect-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/connect-light.svg" />
+  <img src="./assets/generated/connect-dark.svg" alt="Connect with Jhorman Rios — Building software with purpose, precision and curiosity." width="100%" />
+</picture>
+
+<br /><br />
 
 [GitHub](https://github.com/jhormanrios0) · [Repositories](https://github.com/jhormanrios0?tab=repositories) · [LinkedIn](https://www.linkedin.com/in/jhorman-rios-47b585224/)
+
+</div>

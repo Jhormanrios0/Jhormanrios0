@@ -22,6 +22,8 @@ EXPECTED_FILES = [
     "languages-light.svg",
     "workflow-dark.svg",
     "workflow-light.svg",
+    "connect-dark.svg",
+    "connect-light.svg",
 ]
 
 DISALLOWED_PATTERNS = [
