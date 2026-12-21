@@ -36,14 +36,6 @@ Más allá del código, me enfoco en arquitectura de software, documentación t�
   <img src="./assets/generated/contribution-city-dark.svg?v=10" alt="Contribution City — Visualización isométrica 3D de contribuciones en GitHub" width="100%" />
 </picture>
 
-<br />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/developer-signals-dark.svg?v=2" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/developer-signals-light.svg?v=2" />
-  <img src="./assets/generated/developer-signals-dark.svg?v=2" alt="Developer Signals — Métricas verificadas de actividad y repositorios en GitHub" width="100%" />
-</picture>
-
 <img src="./assets/divider.svg" alt="" width="100%" />
 
 ## Ecosistema de ingeniería
