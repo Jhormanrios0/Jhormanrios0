@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 176" width="1200" height="176" role="img" aria-labelledby="svg-title svg-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 152" width="1200" height="152" role="img" aria-labelledby="svg-title svg-desc">
   <title id="svg-title">Connect with Jhorman Rios</title>
-  <desc id="svg-desc">Developer Universe contact footer card with GitHub and LinkedIn channels.</desc>
+  <desc id="svg-desc">Developer Universe contact footer card.</desc>
 
   <defs>
     <linearGradient id="con-bg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -16,29 +16,25 @@
       <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#E2E8F0" stroke-width="0.9" stroke-opacity="0.4" />
     </pattern>
   </defs>
-  <rect x="2" y="2" width="1196" height="172" rx="18" fill="url(#con-bg)" stroke="#CBD5E1" stroke-width="1.5" />
-  <rect x="2" y="2" width="1196" height="172" rx="18" fill="url(#con-grid)" />
+  <rect x="2" y="2" width="1196" height="148" rx="18" fill="url(#con-bg)" stroke="#CBD5E1" stroke-width="1.5" />
+  <rect x="2" y="2" width="1196" height="148" rx="18" fill="url(#con-grid)" />
   <path d="M 18 36 V 18 H 36" fill="none" stroke="#0891B2" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
   <path d="M 1164 18 H 1182 V 36" fill="none" stroke="#0891B2" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
-  <path d="M 18 140 V 158 H 36" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
-  <path d="M 1164 158 H 1182 V 140" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+  <path d="M 18 116 V 134 H 36" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+  <path d="M 1164 134 H 1182 V 116" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
 
-  <!-- Left Identity & Quote -->
-  <rect x="44" y="42" width="3.5" height="92" rx="1.5" fill="url(#con-line)" />
-  <text x="64" y="60" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" letter-spacing="1.4">CONNECT · @jhormanrios0</text>
-  <text x="64" y="92" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Building software with purpose, precision and curiosity.</text>
-  <text x="64" y="122" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14">Software Engineering · Automation · Systems Integration · Colombia</text>
+  <rect x="44" y="34" width="3.5" height="84" rx="1.5" fill="url(#con-line)" />
+  <text x="64" y="52" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" letter-spacing="1.4">CONNECT · @jhormanrios0</text>
+  <text x="64" y="84" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Building software with purpose, precision and curiosity.</text>
+  <text x="64" y="112" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14">Software Engineering · Automation · Systems Integration · Colombia</text>
 
-  <!-- Right Chamfered Channel Badges -->
-  <g transform="translate(810, 44)">
-    <polygon points="10,0 336,0 346,10 346,78 336,88 10,88 0,78 0,10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3" />
-    <line x1="24" y1="0" x2="120" y2="0" stroke="#0891B2" stroke-width="2.2" />
-    <line x1="226" y1="88" x2="322" y2="88" stroke="#0284C7" stroke-width="2.2" />
-    <circle cx="24" cy="28" r="4" fill="#0891B2">
+  <g transform="translate(888, 44)">
+    <polygon points="8,0 260,0 268,8 268,56 260,64 8,64 0,56 0,8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2" />
+    <line x1="20" y1="0" x2="100" y2="0" stroke="#0891B2" stroke-width="2" />
+    <circle cx="24" cy="24" r="4" fill="#0891B2">
       <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" />
     </circle>
-    <text x="38" y="32" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700">github.com/jhormanrios0</text>
-    <circle cx="24" cy="60" r="4" fill="#0284C7" />
-    <text x="38" y="64" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13">linkedin.com/in/jhorman-rios</text>
+    <text x="38" y="28" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">CHANNELS ONLINE</text>
+    <text x="24" y="48" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">select a link below ↓</text>
   </g>
 </svg>
