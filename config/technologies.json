@@ -1,0 +1,41 @@
+{
+  "districts": [
+    {
+      "id": "frontend",
+      "title": "Frontend Engineering",
+      "accent_key": "accent",
+      "items": ["JavaScript", "TypeScript", "Vue.js", "React", "Astro", "HTML5", "CSS3", "Tailwind CSS"]
+    },
+    {
+      "id": "automation",
+      "title": "Automation & Scripting",
+      "accent_key": "success",
+      "items": ["PowerShell", "Python", "Browser Audits", "File Processing", "Automated Backups"]
+    },
+    {
+      "id": "integration",
+      "title": "Systems Integration",
+      "accent_key": "secondary",
+      "items": ["REST APIs", "WebSockets", "JSON / HTTP", "Hono", "Cloudflare Workers", "Supabase"]
+    },
+    {
+      "id": "enterprise",
+      "title": "Enterprise Platforms",
+      "accent_key": "primary",
+      "items": ["Microsoft SharePoint", "SharePoint REST API", "Microsoft 365", "Institutional Portals"]
+    },
+    {
+      "id": "devops",
+      "title": "DevOps & Security",
+      "accent_key": "purple",
+      "items": ["Git", "GitHub", "GitHub Actions", "Dependabot", "SHA Pinning", "Docker"]
+    },
+    {
+      "id": "design_ai",
+      "title": "UI/UX & AI Engineering",
+      "accent_key": "accent",
+      "items": ["Figma", "Design Systems", "AI-Assisted Dev", "AI Agents & MCP", "Prompt Engineering"]
+    }
+  ],
+  "complementary": ["C#", "Bash", "PostgreSQL", "SQL"]
+}

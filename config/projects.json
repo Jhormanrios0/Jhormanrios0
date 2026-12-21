@@ -1,0 +1,36 @@
+{
+  "landmarks": [
+    {
+      "id": "tourism-platforms",
+      "category": "Tourism Management Systems",
+      "title": "Administrative & Booking Web Platforms",
+      "status": "Production Experience",
+      "problem": "Managing complex schedules, recurring dates, media ordering, and real-time order/payment states across administrative views.",
+      "tech": ["Vue.js", "JavaScript", "REST APIs", "WebSockets", "Tailwind CSS"]
+    },
+    {
+      "id": "institutional-portals",
+      "category": "Institutional Digital Solutions",
+      "title": "SharePoint Portal Modernization & Components",
+      "status": "Production Experience",
+      "problem": "Modernizing legacy institutional portals with custom calendars, subsite search, directories, CORS diagnostics, and accessible responsive UI.",
+      "tech": ["Microsoft SharePoint", "SharePoint REST API", "JavaScript", "CSS3", "PowerShell"]
+    },
+    {
+      "id": "developer-automation",
+      "category": "Developer Automation",
+      "title": "Repository Auditing & Diagnostics Tooling",
+      "status": "Active Tooling",
+      "problem": "Ensuring safe, repeatable changes with automated backups, syntax/build checks, port/process diagnostics, and browser DevTools audits.",
+      "tech": ["PowerShell", "Python", "Browser DevTools", "Git", "GitHub Actions"]
+    },
+    {
+      "id": "business-automation",
+      "category": "Software Planning & AI Automation",
+      "title": "Internal Collaboration & WhatsApp AI Architecture",
+      "status": "Design & Exploration",
+      "problem": "Designing internal team workflows, data models, and cost-sustainable AI-assisted customer automation before implementation.",
+      "tech": ["Software Architecture", "Data Modeling", "AI Agents", "REST APIs"]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "dark": {
+    "name": "dark",
+    "bg": "#080D15",
+    "surface": "#101E30",
+    "surface_elevated": "#14263D",
+    "primary": "#2563EB",
+    "secondary": "#38BDF8",
+    "accent": "#22D3EE",
+    "purple": "#8B5CF6",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#94A3B8",
+    "border": "#243B55",
+    "success": "#34D399",
+    "grid": "#162438",
+    "city_empty": "#111D2E",
+    "city_levels": [
+      ["#1E3A5F", "#162B47", "#112238"],
+      ["#1D4ED8", "#1E40AF", "#172554"],
+      ["#0284C7", "#0369A1", "#0C4A6E"],
+      ["#22D3EE", "#06B6D4", "#0E7490"],
+      ["#67E8F9", "#22D3EE", "#0891B2"]
+    ]
+  },
+  "light": {
+    "name": "light",
+    "bg": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "surface_elevated": "#F1F5F9",
+    "primary": "#1D4ED8",
+    "secondary": "#0284C7",
+    "accent": "#0891B2",
+    "purple": "#7C3AED",
+    "text_primary": "#0F172A",
+    "text_secondary": "#475569",
+    "border": "#CBD5E1",
+    "success": "#059669",
+    "grid": "#E2E8F0",
+    "city_empty": "#E2E8F0",
+    "city_levels": [
+      ["#BFDBFE", "#93C5FD", "#60A5FA"],
+      ["#60A5FA", "#3B82F6", "#2563EB"],
+      ["#38BDF8", "#0EA5E9", "#0284C7"],
+      ["#22D3EE", "#06B6D4", "#0891B2"],
+      ["#0891B2", "#0E7490", "#155E75"]
+    ]
+  }
+}

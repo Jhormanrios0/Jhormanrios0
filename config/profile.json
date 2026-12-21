@@ -1,0 +1,26 @@
+{
+  "name": "Jhorman Ríos",
+  "username": "jhormanrios0",
+  "monogram": "JR",
+  "location": "Colombia",
+  "title": "Software Engineer",
+  "specialties": [
+    "Frontend Engineering",
+    "Automation",
+    "Systems Integration"
+  ],
+  "tagline": "Building digital solutions. Automating complexity. Connecting systems.",
+  "links": {
+    "github": "https://github.com/jhormanrios0",
+    "repositories": "https://github.com/jhormanrios0?tab=repositories",
+    "linkedin": "https://www.linkedin.com/in/jhorman-rios-47b585224/"
+  },
+  "workflow_steps": [
+    { "id": "01", "label": "ANALYZE", "desc": "Problem & dependencies" },
+    { "id": "02", "label": "DESIGN", "desc": "Architecture & data" },
+    { "id": "03", "label": "BUILD", "desc": "Clean & modular" },
+    { "id": "04", "label": "AUTOMATE", "desc": "Scripts & workflows" },
+    { "id": "05", "label": "VALIDATE", "desc": "Checks & security" },
+    { "id": "06", "label": "IMPROVE", "desc": "Iterate & document" }
+  ]
+}

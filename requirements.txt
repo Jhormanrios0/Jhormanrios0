@@ -1,0 +1,2 @@
+# Zero third-party Python dependencies required.
+# All generators use Python 3.11+ standard library modules (json, math, urllib, xml.etree).

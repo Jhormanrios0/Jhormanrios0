@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Jhorman Ríos — Software Engineer</title>
+  <desc id="svg-desc">Developer Universe identity card for Jhorman Ríos.</desc>
+
+  <defs>
+    <linearGradient id="hero-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080D15" />
+      <stop offset="55%" stop-color="#101E30" />
+      <stop offset="100%" stop-color="#080D15" />
+    </linearGradient>
+    <linearGradient id="hero-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="50%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <radialGradient id="hero-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.16" />
+      <stop offset="65%" stop-color="#2563EB" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#080D15" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="hero-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#162438" stroke-width="1" stroke-opacity="0.7" />
+    </pattern>
+  </defs>
+  <rect x="2" y="2" width="1196" height="336" rx="18" fill="url(#hero-bg)" stroke="#243B55" stroke-width="2" />
+  <rect x="2" y="2" width="1196" height="336" rx="18" fill="url(#hero-grid)" />
+  <circle cx="960" cy="170" r="230" fill="url(#hero-glow)"><animate attributeName="r" values="210;245;210" dur="6s" repeatCount="indefinite" /></circle>
+  <g transform="translate(54, 48)">
+    <rect x="0" y="0" width="56" height="56" rx="14" fill="#14263D" stroke="url(#hero-accent)" stroke-width="2" />
+    <text x="28" y="36" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" font-weight="700">JR</text>
+  </g>
+  <text x="128" y="72" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600" letter-spacing="1.2">DEVELOPER UNIVERSE · @jhormanrios0</text>
+  <text x="128" y="102" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14">Colombia</text>
+  <text x="54" y="164" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-0.8">Jhorman Ríos</text>
+  <text x="54" y="204" fill="#38BDF8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Software Engineer  ·  Frontend Engineering · Automation · Systems Integration</text>
+  <text x="54" y="238" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16">Building digital solutions. Automating complexity. Connecting systems.</text>
+  <g transform="translate(54, 268)">
+    <rect x="0" y="0" width="460" height="34" rx="17" fill="#14263D" stroke="#243B55" stroke-width="1.2" />
+    <circle cx="18" cy="17" r="4.5" fill="#34D399"><animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite" /></circle>
+    <text x="32" y="21" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5">colombia · web engineering · automation</text>
+  </g>
+  <g transform="translate(744, 48)">
+    <rect x="0" y="0" width="402" height="244" rx="14" fill="#101E30" stroke="#243B55" stroke-width="1.5" />
+    <circle cx="20" cy="19" r="4.5" fill="#2563EB" />
+    <circle cx="35" cy="19" r="4.5" fill="#22D3EE" />
+    <circle cx="50" cy="19" r="4.5" fill="#8B5CF6" />
+    <text x="382" y="23" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">workspace.config.json</text>
+    <line x1="0" y1="38" x2="402" y2="38" stroke="#243B55" stroke-width="1" />
+    <text x="20" y="68" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13">$ whoami</text>
+    <text x="20" y="92" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13"><tspan fill="#22D3EE">&gt;</tspan> Software Engineer · Web &amp; Systems</text>
+    <text x="20" y="126" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13">$ core --domains</text>
+    <text x="20" y="150" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13"><tspan fill="#2563EB">&gt;</tspan> Frontend · SharePoint · APIs · PowerShell</text>
+    <text x="20" y="184" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13">$ engineering --mode</text>
+    <text x="20" y="208" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13">&gt; Analyze · Automate · Validate · Ship</text>
+    <rect x="342" y="196" width="8" height="14" rx="1.5" fill="#22D3EE"><animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite" /></rect>
+  </g>
+</svg>
