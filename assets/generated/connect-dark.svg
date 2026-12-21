@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 176" width="1200" height="176" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Connect with Jhorman Rios</title>
+  <desc id="svg-desc">Developer Universe contact footer card with GitHub and LinkedIn channels.</desc>
+
+  <defs>
+    <linearGradient id="con-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080D15" />
+      <stop offset="100%" stop-color="#101E30" />
+    </linearGradient>
+    <linearGradient id="con-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="50%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <pattern id="con-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#162438" stroke-width="0.9" stroke-opacity="0.4" />
+    </pattern>
+  </defs>
+  <rect x="2" y="2" width="1196" height="172" rx="18" fill="url(#con-bg)" stroke="#243B55" stroke-width="1.5" />
+  <rect x="2" y="2" width="1196" height="172" rx="18" fill="url(#con-grid)" />
+  <path d="M 18 36 V 18 H 36" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+  <path d="M 1164 18 H 1182 V 36" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+  <path d="M 18 140 V 158 H 36" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+  <path d="M 1164 158 H 1182 V 140" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+
+  <!-- Left Identity & Quote -->
+  <rect x="44" y="42" width="3.5" height="92" rx="1.5" fill="url(#con-line)" />
+  <text x="64" y="60" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" letter-spacing="1.4">CONNECT · @jhormanrios0</text>
+  <text x="64" y="92" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Building software with purpose, precision and curiosity.</text>
+  <text x="64" y="122" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14">Software Engineering · Automation · Systems Integration · Colombia</text>
+
+  <!-- Right Chamfered Channel Badges -->
+  <g transform="translate(810, 44)">
+    <polygon points="10,0 336,0 346,10 346,78 336,88 10,88 0,78 0,10" fill="#14263D" stroke="#243B55" stroke-width="1.3" />
+    <line x1="24" y1="0" x2="120" y2="0" stroke="#22D3EE" stroke-width="2.2" />
+    <line x1="226" y1="88" x2="322" y2="88" stroke="#38BDF8" stroke-width="2.2" />
+    <circle cx="24" cy="28" r="4" fill="#22D3EE">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+    <text x="38" y="32" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700">github.com/jhormanrios0</text>
+    <circle cx="24" cy="60" r="4" fill="#38BDF8" />
+    <text x="38" y="64" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13">linkedin.com/in/jhorman-rios</text>
+  </g>
+</svg>
