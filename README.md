@@ -78,10 +78,10 @@ Beyond writing code, I focus on software architecture, technical documentation, 
 ## Engineering Experience
 
 - **Software Development** — Web applications, administrative platforms, reusable components, and maintainable codebases.
-- **Frontend Engineering** — Responsive, accessible interfaces, complex forms, dashboards, and component-based UI/UX.
-- **Automation** — PowerShell and Python scripting for audits, backups, diagnostics, and repeatable development workflows.
-- **Systems Integration** — REST APIs, WebSockets, real-time events, and reliable client-server synchronization.
-- **Enterprise Solutions** — Microsoft SharePoint portals, custom web components, permissions, and institutional modernization.
+- **Frontend Engineering** — Responsive, accessible interfaces, complex forms, dashboards, SEO, and component-based UI/UX.
+- **Automation &amp; Data** — PowerShell, Python (data analysis &amp; reporting), Google Apps Script, backups, and browser DevTools audits.
+- **Systems, APIs &amp; Data** — REST APIs, WebSockets, PostgreSQL, SQL, Cloudflare deployments, and reliable client-server synchronization.
+- **Enterprise &amp; Infrastructure** — Microsoft SharePoint portals, .NET, IIS hosting, virtual machines, permissions, and institutional modernization.
 - **AI-Assisted Engineering** — Leveraging AI agents, prompt engineering, and automated analysis to improve engineering workflows.
 
 <img src="./assets/divider.svg" alt="" width="100%" />

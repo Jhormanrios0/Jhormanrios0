@@ -42,15 +42,44 @@ def _tech_icon(name: str, fallback_color: str) -> str:
             '<path d="M8 1.5 L13 13.5 L10.2 13.5 L8 8 L5.8 13.5 L3 13.5 Z" fill="#FF5D01" />'
             '<circle cx="8" cy="13.5" r="1.6" fill="#FF5D01" />'
         )
-    if key == "html5":
+    if "html5" in key or "css3" in key:
         return (
             '<polygon points="2,1 14,1 13,13 8,15 3,13" fill="#E34F26" />'
             '<path d="M5 4.5 H11 L10.7 6.5 H6.8 L7 8.5 H10.5 L10 11.5 L8 12.2 L6 11.5 L5.8 9.8" fill="none" stroke="#FFFFFF" stroke-width="1.2" />'
         )
-    if key == "css3":
+    if key == "seo":
         return (
-            '<polygon points="2,1 14,1 13,13 8,15 3,13" fill="#1572B6" />'
-            '<path d="M5 4.5 H11 L10.5 8 H6.2 L10.3 8 L10 11.5 L8 12.2 L6 11.5" fill="none" stroke="#FFFFFF" stroke-width="1.2" />'
+            '<circle cx="7" cy="7" r="4.5" fill="none" stroke="#22D3EE" stroke-width="1.5" />'
+            '<line x1="10.5" y1="10.5" x2="14" y2="14" stroke="#22D3EE" stroke-width="1.6" stroke-linecap="round" />'
+        )
+    if key == "data analysis":
+        return (
+            '<rect x="2" y="9" width="2.8" height="5" rx="0.8" fill="#38BDF8" />'
+            '<rect x="6.6" y="5.5" width="2.8" height="8.5" rx="0.8" fill="#22D3EE" />'
+            '<rect x="11.2" y="2.5" width="2.8" height="11.5" rx="0.8" fill="#3B82F6" />'
+        )
+    if key == "apps script":
+        return (
+            '<path d="M4 3 L12 8 L4 13 Z" fill="#4285F4" />'
+            '<circle cx="12" cy="8" r="2.2" fill="#34A853" />'
+        )
+    if key == "postgresql" or key == "sql":
+        return (
+            '<ellipse cx="8" cy="4" rx="5.5" ry="2.2" fill="none" stroke="#38BDF8" stroke-width="1.3" />'
+            '<path d="M2.5 4 V12 C2.5 13.2 5 14.2 8 14.2 C11 14.2 13.5 13.2 13.5 12 V4" fill="none" stroke="#38BDF8" stroke-width="1.3" />'
+            '<path d="M2.5 8 C2.5 9.2 5 10.2 8 10.2 C11 10.2 13.5 9.2 13.5 8" fill="none" stroke="#22D3EE" stroke-width="1.1" />'
+        )
+    if key == ".net":
+        return (
+            '<rect x="0.5" y="2" width="15" height="12" rx="3" fill="#512BD4" />'
+            '<text x="8" y="10.5" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="7" font-weight="800">.NET</text>'
+        )
+    if key == "iis" or key == "virtual machines":
+        return (
+            '<rect x="2" y="2.5" width="12" height="4.5" rx="1.2" fill="none" stroke="#38BDF8" stroke-width="1.3" />'
+            '<rect x="2" y="9" width="12" height="4.5" rx="1.2" fill="none" stroke="#22D3EE" stroke-width="1.3" />'
+            '<circle cx="4.5" cy="4.7" r="0.9" fill="#38BDF8" />'
+            '<circle cx="4.5" cy="11.2" r="0.9" fill="#22D3EE" />'
         )
     if key == "tailwind css":
         return (

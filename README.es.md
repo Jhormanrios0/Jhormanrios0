@@ -78,10 +78,10 @@ Más allá del código, me enfoco en arquitectura de software, documentación t�
 ## Experiencia de ingeniería
 
 - **Desarrollo de Software** — Aplicaciones web, plataformas administrativas, componentes reutilizables y bases de código mantenibles.
-- **Ingeniería Frontend** — Interfaces responsivas y accesibles, formularios complejos, dashboards y diseño UI/UX por componentes.
-- **Automatización** — Scripting en PowerShell y Python para auditorías, respaldos, diagnósticos y flujos repetibles.
-- **Integración de Sistemas** — APIs REST, WebSockets, eventos en tiempo real y sincronización confiable cliente-servidor.
-- **Soluciones Empresariales** — Portales Microsoft SharePoint, componentes web a medida, permisos y modernización institucional.
+- **Ingeniería Frontend** — Interfaces responsivas y accesibles, formularios complejos, dashboards, SEO y diseño UI/UX por componentes.
+- **Automatización y Datos** — PowerShell, Python (análisis de datos y reportes), Google Apps Script, respaldos y auditorías en DevTools.
+- **Sistemas, APIs y Datos** — APIs REST, WebSockets, PostgreSQL, SQL, despliegues en Cloudflare y sincronización cliente-servidor.
+- **Entornos Empresariales e Infraestructura** — Portales Microsoft SharePoint, .NET, publicación en IIS, máquinas virtuales y modernización institucional.
 - **Ingeniería Asistida por IA** — Uso de agentes de IA, prompt engineering y análisis automatizado para mejorar flujos de trabajo.
 
 <img src="./assets/divider.svg" alt="" width="100%" />
