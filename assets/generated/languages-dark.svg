@@ -1,41 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="svg-title svg-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 326" width="1200" height="326" role="img" aria-labelledby="svg-title svg-desc">
   <title id="svg-title">Language Intelligence — Public Repository Distribution</title>
-  <desc id="svg-desc">Byte-share distribution across own non-fork, non-archived public GitHub repositories.</desc>
+  <desc id="svg-desc">Byte-share distribution across own non-fork, non-archived public GitHub repositories with animated loading bars.</desc>
 
-  <rect x="2" y="2" width="1196" height="296" rx="16" fill="#101E30" stroke="#243B55" stroke-width="1.5" />
-  <text x="40" y="44" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Language Intelligence</text>
-  <text x="1160" y="44" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">filter: own · non-fork · non-archived public repos</text>
-  <text x="40" y="92" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">JavaScript</text>
-  <text x="580" y="92" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">85.2% · 10.9 MB</text>
-  <rect x="40" y="100" width="540" height="10" rx="5" fill="#14263D" />
-  <rect x="40" y="100" width="443.2" height="10" rx="5" fill="#22D3EE" />
-  <text x="40" y="140" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Jupyter Notebook</text>
-  <text x="580" y="140" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">5.6% · 717.4 KB</text>
-  <rect x="40" y="148" width="540" height="10" rx="5" fill="#14263D" />
-  <rect x="40" y="148" width="29.1" height="10" rx="5" fill="#2563EB" />
-  <text x="40" y="188" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Vue</text>
-  <text x="580" y="188" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">3.6% · 467.0 KB</text>
-  <rect x="40" y="196" width="540" height="10" rx="5" fill="#14263D" />
-  <rect x="40" y="196" width="18.9" height="10" rx="5" fill="#38BDF8" />
-  <text x="40" y="236" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">CSS</text>
-  <text x="580" y="236" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">2.2% · 276.1 KB</text>
-  <rect x="40" y="244" width="540" height="10" rx="5" fill="#14263D" />
-  <rect x="40" y="244" width="11.2" height="10" rx="5" fill="#8B5CF6" />
-  <text x="620" y="92" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">HTML</text>
-  <text x="1160" y="92" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">1.8% · 236.0 KB</text>
-  <rect x="620" y="100" width="540" height="10" rx="5" fill="#14263D" />
-  <rect x="620" y="100" width="9.6" height="10" rx="5" fill="#34D399" />
-  <text x="620" y="140" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">Python</text>
-  <text x="1160" y="140" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">1.2% · 150.1 KB</text>
-  <rect x="620" y="148" width="540" height="10" rx="5" fill="#14263D" />
-  <rect x="620" y="148" width="6.1" height="10" rx="5" fill="#2563EB" />
-  <text x="620" y="188" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">TypeScript</text>
-  <text x="1160" y="188" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">0.2% · 29.5 KB</text>
-  <rect x="620" y="196" width="540" height="10" rx="5" fill="#14263D" />
-  <rect x="620" y="196" width="6.0" height="10" rx="5" fill="#38BDF8" />
-  <text x="620" y="236" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">PLpgSQL</text>
-  <text x="1160" y="236" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">0.1% · 16.1 KB</text>
-  <rect x="620" y="244" width="540" height="10" rx="5" fill="#14263D" />
-  <rect x="620" y="244" width="6.0" height="10" rx="5" fill="#22D3EE" />
-  <text x="40" y="278" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">Analyzed 31 repositories (12.8 MB total). Byte share reflects repo volume, not skill level.</text>
+  <defs>
+    <linearGradient id="lang-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080D15" />
+      <stop offset="100%" stop-color="#101E30" />
+    </linearGradient>
+    <pattern id="lang-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#162438" stroke-width="0.9" stroke-opacity="0.4" />
+    </pattern>
+  </defs>
+  <rect x="2" y="2" width="1196" height="322" rx="18" fill="url(#lang-bg)" stroke="#243B55" stroke-width="1.5" />
+  <rect x="2" y="2" width="1196" height="322" rx="18" fill="url(#lang-grid)" />
+  <path d="M 18 38 V 18 H 38" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+  <path d="M 1162 18 H 1182 V 38" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+  <text x="44" y="46" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700">Language Intelligence</text>
+  <text x="1156" y="45" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">filter: own · non-fork · non-archived public repos</text>
+  <clipPath id="comp-clip"><rect x="44" y="66" width="1112" height="10" rx="5" /></clipPath>
+  <rect x="44" y="66" width="1112" height="10" rx="5" fill="#14263D" />
+  <g clip-path="url(#comp-clip)">
+    <rect x="44.0" y="66" width="947.8" height="10" fill="#22D3EE" />
+    <rect x="991.8" y="66" width="62.2" height="10" fill="#38BDF8" />
+    <rect x="1054.0" y="66" width="40.5" height="10" fill="#2563EB" />
+    <rect x="1094.5" y="66" width="23.9" height="10" fill="#0EA5E9" />
+    <rect x="1118.5" y="66" width="20.5" height="10" fill="#60A5FA" />
+    <rect x="1138.9" y="66" width="13.0" height="10" fill="#0284C7" />
+    <rect x="1151.9" y="66" width="3.0" height="10" fill="#93C5FD" />
+    <rect x="1154.9" y="66" width="3.0" height="10" fill="#94A3B8" />
+  </g>
+  <rect x="44" y="94" width="540" height="40" rx="8" fill="#101E30" stroke="#243B55" stroke-width="1" />
+  <circle cx="60" cy="109" r="3.5" fill="#22D3EE" />
+  <text x="72" y="113" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">JavaScript</text>
+  <text x="566" y="113" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">85.2% · 10.9 MB</text>
+  <rect x="62" y="121" width="504" height="6" rx="3" fill="#14263D" />
+  <rect x="62" y="121" width="0" height="6" rx="3" fill="#22D3EE">
+    <animate attributeName="width" from="0" to="429.6" dur="0.95s" begin="0.00s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+  </rect>
+  <rect x="44" y="144" width="540" height="40" rx="8" fill="#101E30" stroke="#243B55" stroke-width="1" />
+  <circle cx="60" cy="159" r="3.5" fill="#38BDF8" />
+  <text x="72" y="163" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Jupyter Notebook</text>
+  <text x="566" y="163" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">5.6% · 717.4 KB</text>
+  <rect x="62" y="171" width="504" height="6" rx="3" fill="#14263D" />
+  <rect x="62" y="171" width="0" height="6" rx="3" fill="#38BDF8">
+    <animate attributeName="width" from="0" to="28.2" dur="0.95s" begin="0.12s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+  </rect>
+  <rect x="44" y="194" width="540" height="40" rx="8" fill="#101E30" stroke="#243B55" stroke-width="1" />
+  <circle cx="60" cy="209" r="3.5" fill="#2563EB" />
+  <text x="72" y="213" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Vue</text>
+  <text x="566" y="213" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">3.6% · 467.0 KB</text>
+  <rect x="62" y="221" width="504" height="6" rx="3" fill="#14263D" />
+  <rect x="62" y="221" width="0" height="6" rx="3" fill="#2563EB">
+    <animate attributeName="width" from="0" to="18.4" dur="0.95s" begin="0.24s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+  </rect>
+  <rect x="44" y="244" width="540" height="40" rx="8" fill="#101E30" stroke="#243B55" stroke-width="1" />
+  <circle cx="60" cy="259" r="3.5" fill="#0EA5E9" />
+  <text x="72" y="263" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">CSS</text>
+  <text x="566" y="263" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">2.2% · 276.1 KB</text>
+  <rect x="62" y="271" width="504" height="6" rx="3" fill="#14263D" />
+  <rect x="62" y="271" width="0" height="6" rx="3" fill="#0EA5E9">
+    <animate attributeName="width" from="0" to="10.8" dur="0.95s" begin="0.36s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+  </rect>
+  <rect x="616" y="94" width="540" height="40" rx="8" fill="#101E30" stroke="#243B55" stroke-width="1" />
+  <circle cx="632" cy="109" r="3.5" fill="#60A5FA" />
+  <text x="644" y="113" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">HTML</text>
+  <text x="1138" y="113" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">1.8% · 236.0 KB</text>
+  <rect x="634" y="121" width="504" height="6" rx="3" fill="#14263D" />
+  <rect x="634" y="121" width="0" height="6" rx="3" fill="#60A5FA">
+    <animate attributeName="width" from="0" to="9.3" dur="0.95s" begin="0.48s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+  </rect>
+  <rect x="616" y="144" width="540" height="40" rx="8" fill="#101E30" stroke="#243B55" stroke-width="1" />
+  <circle cx="632" cy="159" r="3.5" fill="#0284C7" />
+  <text x="644" y="163" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Python</text>
+  <text x="1138" y="163" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">1.2% · 150.1 KB</text>
+  <rect x="634" y="171" width="504" height="6" rx="3" fill="#14263D" />
+  <rect x="634" y="171" width="0" height="6" rx="3" fill="#0284C7">
+    <animate attributeName="width" from="0" to="6.0" dur="0.95s" begin="0.60s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+  </rect>
+  <rect x="616" y="194" width="540" height="40" rx="8" fill="#101E30" stroke="#243B55" stroke-width="1" />
+  <circle cx="632" cy="209" r="3.5" fill="#93C5FD" />
+  <text x="644" y="213" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">TypeScript</text>
+  <text x="1138" y="213" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">0.2% · 29.5 KB</text>
+  <rect x="634" y="221" width="504" height="6" rx="3" fill="#14263D" />
+  <rect x="634" y="221" width="0" height="6" rx="3" fill="#93C5FD">
+    <animate attributeName="width" from="0" to="6.0" dur="0.95s" begin="0.72s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+  </rect>
+  <rect x="616" y="244" width="540" height="40" rx="8" fill="#101E30" stroke="#243B55" stroke-width="1" />
+  <circle cx="632" cy="259" r="3.5" fill="#94A3B8" />
+  <text x="644" y="263" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">PLpgSQL</text>
+  <text x="1138" y="263" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">0.1% · 16.1 KB</text>
+  <rect x="634" y="271" width="504" height="6" rx="3" fill="#14263D" />
+  <rect x="634" y="271" width="0" height="6" rx="3" fill="#94A3B8">
+    <animate attributeName="width" from="0" to="6.0" dur="0.95s" begin="0.84s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+  </rect>
+  <text x="44" y="308" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">Analyzed 31 repositories (12.8 MB total). Byte share reflects repo volume, not skill level.</text>
 </svg>
