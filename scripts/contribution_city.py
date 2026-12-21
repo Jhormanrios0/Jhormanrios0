@@ -153,7 +153,7 @@ def render_contribution_city(
     github_data: dict[str, Any] | None = None,
 ) -> str:
     """Render Contribution City SVG with 3D rise-in extrusion and 3D camera sway."""
-    w, h = 1200, 626
+    w, h = 1200, 670
     t = theme
     calendar = (github_data or {}).get("calendar")
     fetched_at = (github_data or {}).get("fetched_at", "Awaiting GitHub API sync")
@@ -348,28 +348,28 @@ def render_contribution_city(
         active_days = int(calendar["active_days"])
         year_pct = min(100, round((active_days / 365.0) * 100))
 
-        dx, dy, dw, dh = 46, 504, 1108, 100
-        ch = 14
+        dx, dy, dw, dh = 40, 506, 1120, 140
+        ch = 16
         dock_pts = (
             f"{dx + ch},{dy} {dx + dw - ch},{dy} {dx + dw},{dy + ch} "
             f"{dx + dw},{dy + dh - ch} {dx + dw - ch},{dy + dh} {dx + ch},{dy + dh} "
             f"{dx},{dy + dh - ch} {dx},{dy + ch}"
         )
         parts.extend([
-            f'  <polygon points="{dock_pts}" fill="url(#hud-bg)" stroke="{t["border"]}" stroke-width="1.5" />',
-            f'  <path d="M {dx - 8} {dy + 22} V {dy + 78}" stroke="{t["border"]}" stroke-width="1.5" />',
-            f'  <path d="M {dx + dw + 8} {dy + 22} V {dy + 78}" stroke="{t["border"]}" stroke-width="1.5" />',
-            f'  <line x1="{dx + 32}" y1="{dy}" x2="{dx + 160}" y2="{dy}" stroke="{t["accent"]}" stroke-width="2.5" />',
-            f'  <line x1="{dx + dw - 160}" y1="{dy}" x2="{dx + dw - 32}" y2="{dy}" stroke="{t["accent"]}" stroke-width="2.5" />',
-            f'  <line x1="{dx + 32}" y1="{dy + dh}" x2="{dx + 160}" y2="{dy + dh}" stroke="{t["accent"]}" stroke-width="2.5" />',
-            f'  <line x1="{dx + dw - 160}" y1="{dy + dh}" x2="{dx + dw - 32}" y2="{dy + dh}" stroke="{t["accent"]}" stroke-width="2.5" />',
+            f'  <polygon points="{dock_pts}" fill="url(#hud-bg)" stroke="{t["border"]}" stroke-width="1.6" />',
+            f'  <path d="M {dx - 9} {dy + 26} V {dy + 114}" stroke="{t["border"]}" stroke-width="1.6" />',
+            f'  <path d="M {dx + dw + 9} {dy + 26} V {dy + 114}" stroke="{t["border"]}" stroke-width="1.6" />',
+            f'  <line x1="{dx + 36}" y1="{dy}" x2="{dx + 176}" y2="{dy}" stroke="{t["accent"]}" stroke-width="3" />',
+            f'  <line x1="{dx + dw - 176}" y1="{dy}" x2="{dx + dw - 36}" y2="{dy}" stroke="{t["accent"]}" stroke-width="3" />',
+            f'  <line x1="{dx + 36}" y1="{dy + dh}" x2="{dx + 176}" y2="{dy + dh}" stroke="{t["accent"]}" stroke-width="3" />',
+            f'  <line x1="{dx + dw - 176}" y1="{dy + dh}" x2="{dx + dw - 36}" y2="{dy + dh}" stroke="{t["accent"]}" stroke-width="3" />',
         ])
 
         col_w = dw / 5.0
         for sep_idx in range(1, 5):
             sx = dx + sep_idx * col_w
             parts.append(
-                f'  <line x1="{sx:.1f}" y1="{dy + 14}" x2="{sx:.1f}" y2="{dy + dh - 14}" stroke="{t["text_secondary"]}" stroke-width="1" stroke-opacity="0.18" />'
+                f'  <line x1="{sx:.1f}" y1="{dy + 18}" x2="{sx:.1f}" y2="{dy + dh - 18}" stroke="{t["text_secondary"]}" stroke-width="1" stroke-opacity="0.20" />'
             )
 
         recent_weeks = weeks[-12:]
@@ -379,60 +379,60 @@ def render_contribution_city(
         ]
         max_wk = max(wk_totals) if wk_totals and max(wk_totals) > 0 else 1
 
-        # Col 1: Total Contributions (cyan 28px) + larger sparkline
-        c1x = dx + 20
+        # Col 1: Total Contributions (38px cyan) + larger sparkline
+        c1x = dx + 22
         parts.extend([
-            f'  <rect x="{dx}" y="{dy + 20}" width="3" height="{dh - 40}" fill="{t["accent"]}" />',
-            f'  <text x="{c1x}" y="{dy + 26}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.0">TOTAL CONTRIBUTIONS</text>',
-            f'  <text x="{c1x}" y="{dy + 60}" fill="{t["accent"]}" font-family="{FONT_SANS}" font-size="28" font-weight="700">{esc(format_number(calendar["total_contributions"]))}</text>',
-            f'  <text x="{c1x}" y="{dy + 82}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10.5">past 12 months · annual volume</text>',
-            f'  <path d="M{c1x + 174} {dy + 25} L{c1x + 178} {dy + 21} L{c1x + 181} {dy + 23} L{c1x + 186} {dy + 17}" fill="none" stroke="{t["accent"]}" stroke-width="1.6" stroke-linecap="round" />',
+            f'  <rect x="{dx}" y="{dy + 26}" width="3.5" height="{dh - 52}" fill="{t["accent"]}" />',
+            f'  <text x="{c1x}" y="{dy + 34}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="12" font-weight="600" letter-spacing="1.0">TOTAL CONTRIBUTIONS</text>',
+            f'  <text x="{c1x}" y="{dy + 82}" fill="{t["accent"]}" font-family="{FONT_SANS}" font-size="38" font-weight="700">{esc(format_number(calendar["total_contributions"]))}</text>',
+            f'  <text x="{c1x}" y="{dy + 114}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="11.5">past 12 months · volume</text>',
+            f'  <path d="M{c1x + 172} {dy + 32} L{c1x + 177} {dy + 27} L{c1x + 181} {dy + 29} L{c1x + 187} {dy + 22}" fill="none" stroke="{t["accent"]}" stroke-width="1.8" stroke-linecap="round" />',
         ])
         for b_idx, w_val in enumerate(wk_totals):
-            bh = max(4.0, (w_val / max_wk) * 26.0)
-            bx = c1x + 110 + b_idx * 6.5
-            by = dy + 62 - bh
-            parts.append(f'  <rect x="{bx:.1f}" y="{by:.1f}" width="4" height="{bh:.1f}" rx="1" fill="{t["accent"]}" opacity="0.88" />')
+            bh = max(5.0, (w_val / max_wk) * 36.0)
+            bx = c1x + 106 + b_idx * 7.2
+            by = dy + 84 - bh
+            parts.append(f'  <rect x="{bx:.1f}" y="{by:.1f}" width="4.8" height="{bh:.1f}" rx="1.2" fill="{t["accent"]}" opacity="0.88" />')
 
-        # Col 2: Active Days (28px) + larger progress bar + calendar icon
-        c2x = dx + col_w + 20
-        bar_fill_w = max(4.0, (year_pct / 100.0) * 72.0)
+        # Col 2: Active Days (38px) + larger progress bar + calendar icon
+        c2x = dx + col_w + 22
+        bar_fill_w = max(6.0, (year_pct / 100.0) * 86.0)
         parts.extend([
-            f'  <text x="{c2x:.1f}" y="{dy + 26}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.0">ACTIVE DAYS</text>',
-            f'  <text x="{c2x:.1f}" y="{dy + 60}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="28" font-weight="700">{active_days}</text>',
-            f'  <text x="{c2x:.1f}" y="{dy + 82}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10.5">days with activity</text>',
-            f'  <rect x="{c2x + 104:.1f}" y="{dy + 50}" width="72" height="6" rx="3" fill="{t["surface_elevated"]}" />',
-            f'  <rect x="{c2x + 104:.1f}" y="{dy + 50}" width="{bar_fill_w:.1f}" height="6" rx="3" fill="{t["secondary"]}" />',
-            f'  <text x="{c2x + 176:.1f}" y="{dy + 82}" text-anchor="end" fill="{t["secondary"]}" font-family="{FONT_MONO}" font-size="10.5">{year_pct}% year</text>',
-            f'  <g transform="translate({c2x + 174:.1f}, {dy + 15})"><rect x="0" y="1" width="12" height="11" rx="2" fill="none" stroke="{t["secondary"]}" stroke-width="1.3" opacity="0.8" /><line x1="0" y1="5" x2="12" y2="5" stroke="{t["secondary"]}" stroke-width="1" opacity="0.8" /></g>',
+            f'  <text x="{c2x:.1f}" y="{dy + 34}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="12" font-weight="600" letter-spacing="1.0">ACTIVE DAYS</text>',
+            f'  <text x="{c2x:.1f}" y="{dy + 82}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="38" font-weight="700">{active_days}</text>',
+            f'  <text x="{c2x:.1f}" y="{dy + 114}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="11.5">days active</text>',
+            f'  <rect x="{c2x + 94:.1f}" y="{dy + 68}" width="86" height="8" rx="4" fill="{t["surface_elevated"]}" />',
+            f'  <rect x="{c2x + 94:.1f}" y="{dy + 68}" width="{bar_fill_w:.1f}" height="8" rx="4" fill="{t["secondary"]}" />',
+            f'  <text x="{c2x + 180:.1f}" y="{dy + 114}" text-anchor="end" fill="{t["secondary"]}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600">{year_pct}% year</text>',
+            f'  <g transform="translate({c2x + 170:.1f}, {dy + 20}) scale(1.25)"><rect x="0" y="1" width="12" height="11" rx="2" fill="none" stroke="{t["secondary"]}" stroke-width="1.3" opacity="0.85" /><line x1="0" y1="5" x2="12" y2="5" stroke="{t["secondary"]}" stroke-width="1" opacity="0.85" /></g>',
         ])
 
-        # Col 3: Longest Streak (28px) + star icon
-        c3x = dx + col_w * 2 + 20
+        # Col 3: Longest Streak (38px) + star icon
+        c3x = dx + col_w * 2 + 22
         parts.extend([
-            f'  <text x="{c3x:.1f}" y="{dy + 26}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.0">LONGEST STREAK</text>',
-            f'  <text x="{c3x:.1f}" y="{dy + 60}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="28" font-weight="700">{calendar["longest_streak"]}d</text>',
-            f'  <text x="{c3x:.1f}" y="{dy + 82}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10.5">consecutive days</text>',
-            f'  <polygon points="{c3x + 178:.1f},{dy + 15} {c3x + 180:.1f},{dy + 19.5} {c3x + 184:.1f},{dy + 20} {c3x + 181:.1f},{dy + 23} {c3x + 182:.1f},{dy + 27} {c3x + 178:.1f},{dy + 25} {c3x + 174:.1f},{dy + 27} {c3x + 175:.1f},{dy + 23} {c3x + 172:.1f},{dy + 20} {c3x + 176:.1f},{dy + 19.5}" fill="none" stroke="{t["secondary"]}" stroke-width="1.3" opacity="0.8" />',
+            f'  <text x="{c3x:.1f}" y="{dy + 34}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="12" font-weight="600" letter-spacing="1.0">LONGEST STREAK</text>',
+            f'  <text x="{c3x:.1f}" y="{dy + 82}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="38" font-weight="700">{calendar["longest_streak"]}d</text>',
+            f'  <text x="{c3x:.1f}" y="{dy + 114}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="11.5">consecutive days</text>',
+            f'  <g transform="translate({c3x + 168:.1f}, {dy + 18}) scale(1.25)"><polygon points="8,1 10,5.5 14,6 11,9 12,13 8,11 4,13 5,9 2,6 6,5.5" fill="none" stroke="{t["secondary"]}" stroke-width="1.3" opacity="0.85" /></g>',
         ])
 
-        # Col 4: Current Streak (28px) + pulsing cyan target
-        c4x = dx + col_w * 3 + 20
+        # Col 4: Current Streak (38px) + pulsing cyan target
+        c4x = dx + col_w * 3 + 22
         parts.extend([
-            f'  <text x="{c4x:.1f}" y="{dy + 26}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.0">CURRENT STREAK</text>',
-            f'  <text x="{c4x:.1f}" y="{dy + 60}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="28" font-weight="700">{calendar["current_streak"]}d</text>',
-            f'  <text x="{c4x:.1f}" y="{dy + 82}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10.5">active momentum</text>',
-            f'  <circle cx="{c4x + 178:.1f}" cy="{dy + 21}" r="5.5" fill="none" stroke="{t["accent"]}" stroke-width="1.4" />',
-            f'  <circle cx="{c4x + 178:.1f}" cy="{dy + 21}" r="2.4" fill="{t["accent"]}"><animate attributeName="opacity" values="0.35;1;0.35" dur="2s" repeatCount="indefinite" /></circle>',
+            f'  <text x="{c4x:.1f}" y="{dy + 34}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="12" font-weight="600" letter-spacing="1.0">CURRENT STREAK</text>',
+            f'  <text x="{c4x:.1f}" y="{dy + 82}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="38" font-weight="700">{calendar["current_streak"]}d</text>',
+            f'  <text x="{c4x:.1f}" y="{dy + 114}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="11.5">active momentum</text>',
+            f'  <circle cx="{c4x + 178:.1f}" cy="{dy + 28}" r="7" fill="none" stroke="{t["accent"]}" stroke-width="1.5" />',
+            f'  <circle cx="{c4x + 178:.1f}" cy="{dy + 28}" r="3" fill="{t["accent"]}"><animate attributeName="opacity" values="0.35;1;0.35" dur="2s" repeatCount="indefinite" /></circle>',
         ])
 
-        # Col 5: Most Active Day (26px) + cyan trend sparkline
-        c5x = dx + col_w * 4 + 20
+        # Col 5: Most Active Day (32px) + cyan trend sparkline
+        c5x = dx + col_w * 4 + 22
         parts.extend([
-            f'  <text x="{c5x:.1f}" y="{dy + 26}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" letter-spacing="1.0">MOST ACTIVE DAY</text>',
-            f'  <text x="{c5x:.1f}" y="{dy + 60}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="26" font-weight="700">{peak_count} contribs</text>',
-            f'  <text x="{c5x:.1f}" y="{dy + 82}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10.5">peak on {esc(peak_date)}</text>',
-            f'  <path d="M{c5x + 172:.1f} {dy + 25} L{c5x + 176:.1f} {dy + 21} L{c5x + 179:.1f} {dy + 23} L{c5x + 184:.1f} {dy + 17}" fill="none" stroke="{t["accent"]}" stroke-width="1.6" stroke-linecap="round" />',
+            f'  <text x="{c5x:.1f}" y="{dy + 34}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="12" font-weight="600" letter-spacing="1.0">MOST ACTIVE DAY</text>',
+            f'  <text x="{c5x:.1f}" y="{dy + 82}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="30" font-weight="700">{peak_count} contribs</text>',
+            f'  <text x="{c5x:.1f}" y="{dy + 114}" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="11.5">peak on {esc(peak_date)}</text>',
+            f'  <path d="M{c5x + 170:.1f} {dy + 32} L{c5x + 175:.1f} {dy + 27} L{c5x + 179:.1f} {dy + 29} L{c5x + 185:.1f} {dy + 22}" fill="none" stroke="{t["accent"]}" stroke-width="1.8" stroke-linecap="round" />',
         ])
 
         period = f"{calendar.get('start_date', '')} → {calendar.get('end_date', '')}"
