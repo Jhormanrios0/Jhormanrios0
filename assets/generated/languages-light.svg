@@ -20,12 +20,12 @@
   <clipPath id="comp-clip"><rect x="44" y="66" width="1112" height="10" rx="5" /></clipPath>
   <rect x="44" y="66" width="1112" height="10" rx="5" fill="#F1F5F9" />
   <g clip-path="url(#comp-clip)">
-    <rect x="44.0" y="66" width="946.2" height="10" fill="#0891B2" />
-    <rect x="990.2" y="66" width="62.1" height="10" fill="#0284C7" />
-    <rect x="1052.3" y="66" width="40.4" height="10" fill="#1D4ED8" />
-    <rect x="1092.7" y="66" width="23.9" height="10" fill="#0EA5E9" />
-    <rect x="1116.6" y="66" width="20.4" height="10" fill="#60A5FA" />
-    <rect x="1137.1" y="66" width="14.9" height="10" fill="#0284C7" />
+    <rect x="44.0" y="66" width="946.0" height="10" fill="#0891B2" />
+    <rect x="990.0" y="66" width="62.1" height="10" fill="#0284C7" />
+    <rect x="1052.0" y="66" width="40.4" height="10" fill="#1D4ED8" />
+    <rect x="1092.4" y="66" width="23.9" height="10" fill="#0EA5E9" />
+    <rect x="1116.3" y="66" width="20.4" height="10" fill="#60A5FA" />
+    <rect x="1136.8" y="66" width="15.2" height="10" fill="#0284C7" />
     <rect x="1151.9" y="66" width="3.0" height="10" fill="#93C5FD" />
     <rect x="1154.9" y="66" width="3.0" height="10" fill="#475569" />
   </g>
@@ -35,7 +35,7 @@
   <text x="566" y="113" text-anchor="end" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">85.1% · 10.9 MB</text>
   <rect x="62" y="121" width="504" height="6" rx="3" fill="#F1F5F9" />
   <rect x="62" y="121" width="0" height="6" rx="3" fill="#0891B2">
-    <animate attributeName="width" from="0" to="428.9" dur="0.95s" begin="0.00s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+    <animate attributeName="width" from="0" to="428.7" dur="0.95s" begin="0.00s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
   </rect>
   <rect x="44" y="144" width="540" height="40" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
   <circle cx="60" cy="159" r="3.5" fill="#0284C7" />
@@ -72,10 +72,10 @@
   <rect x="616" y="144" width="540" height="40" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
   <circle cx="632" cy="159" r="3.5" fill="#0284C7" />
   <text x="644" y="163" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Python</text>
-  <text x="1138" y="163" text-anchor="end" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">1.3% · 171.9 KB</text>
+  <text x="1138" y="163" text-anchor="end" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">1.4% · 175.5 KB</text>
   <rect x="634" y="171" width="504" height="6" rx="3" fill="#F1F5F9" />
   <rect x="634" y="171" width="0" height="6" rx="3" fill="#0284C7">
-    <animate attributeName="width" from="0" to="6.7" dur="0.95s" begin="0.60s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+    <animate attributeName="width" from="0" to="6.9" dur="0.95s" begin="0.60s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
   </rect>
   <rect x="616" y="194" width="540" height="40" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
   <circle cx="632" cy="209" r="3.5" fill="#93C5FD" />
@@ -93,5 +93,5 @@
   <rect x="634" y="271" width="0" height="6" rx="3" fill="#475569">
     <animate attributeName="width" from="0" to="6.0" dur="0.95s" begin="0.84s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
   </rect>
-  <text x="44" y="308" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">Analyzed 31 repositories (12.8 MB total). Byte share reflects repo volume, not skill level.</text>
+  <text x="44" y="308" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">Analyzed 31 repositories (12.9 MB total). Byte share reflects repo volume, not skill level.</text>
 </svg>
