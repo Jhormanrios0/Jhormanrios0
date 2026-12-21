@@ -104,39 +104,38 @@ def _draw_animated_iso_prism(
     beacon_color: str = "#22D3EE",
 ) -> list[str]:
     """Emit 3D prism polygons with 3D rise-in extrusion + continuous 3D camera sway."""
-    # Flat base (height = 0) and full height at angle 0
     l_flat, r_flat, t_flat, _ = _prism_faces_at_angle(u, v, half_size, 0.0, 0.0, cx_screen, cy_screen, tile_w, tile_h)
     l_0, r_0, t_0, c_0 = _prism_faces_at_angle(u, v, half_size, height, 0.0, cx_screen, cy_screen, tile_w, tile_h)
-    l_p, r_p, t_p, c_p = _prism_faces_at_angle(u, v, half_size, height, 12.0, cx_screen, cy_screen, tile_w, tile_h)
-    l_n, r_n, t_n, c_n = _prism_faces_at_angle(u, v, half_size, height, -12.0, cx_screen, cy_screen, tile_w, tile_h)
+    l_p, r_p, t_p, c_p = _prism_faces_at_angle(u, v, half_size, height, 15.0, cx_screen, cy_screen, tile_w, tile_h)
+    l_n, r_n, t_n, c_n = _prism_faces_at_angle(u, v, half_size, height, -15.0, cx_screen, cy_screen, tile_w, tile_h)
 
-    sway_begin = f"{rise_delay + 0.85:.2f}s"
-    rise_dur = "0.75s"
-    sway_dur = "14s"
+    cycle_dur = "10s"
+    key_times = "0;0.12;0.34;0.56;0.78;1"
 
-    def poly(initial_pts: str, flat_pts: str, p0: str, pp: str, pn: str, fill: str) -> str:
-        sway_vals = f"{p0}; {pp}; {p0}; {pn}; {p0}"
+    def poly(flat_pts: str, p0: str, pp: str, pn: str, fill: str) -> str:
+        # Single SMIL <animate> per polygon avoids Chrome freeze conflicts:
+        # rises from flat -> full 3D height, then sways -15/+15 deg smoothly.
+        vals = f"{flat_pts}; {p0}; {pp}; {p0}; {pn}; {p0}"
         return (
-            f'  <polygon points="{initial_pts}" fill="{fill}" stroke="{stroke_color}" stroke-width="0.4">'
-            f'<animate attributeName="points" from="{flat_pts}" to="{p0}" dur="{rise_dur}" begin="{rise_delay:.2f}s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />'
-            f'<animate attributeName="points" values="{sway_vals}" keyTimes="0;0.25;0.5;0.75;1" dur="{sway_dur}" begin="{sway_begin}" repeatCount="indefinite" />'
+            f'  <polygon points="{p0}" fill="{fill}" stroke="{stroke_color}" stroke-width="0.4">'
+            f'<animate attributeName="points" values="{vals}" keyTimes="{key_times}" dur="{cycle_dur}" begin="0s" repeatCount="indefinite" />'
             f"</polygon>"
         )
 
     lines = [
-        poly(l_flat, l_flat, l_0, l_p, l_n, left_color),
-        poly(r_flat, r_flat, r_0, r_p, r_n, right_color),
-        poly(t_flat, t_flat, t_0, t_p, t_n, top_color),
+        poly(l_flat, l_0, l_p, l_n, left_color),
+        poly(r_flat, r_0, r_p, r_n, right_color),
+        poly(t_flat, t_0, t_p, t_n, top_color),
     ]
 
     if animate_beacon:
-        cx_vals = f"{c_0[0]:.1f};{c_p[0]:.1f};{c_0[0]:.1f};{c_n[0]:.1f};{c_0[0]:.1f}"
-        cy_vals = f"{c_0[1]:.1f};{c_p[1]:.1f};{c_0[1]:.1f};{c_n[1]:.1f};{c_0[1]:.1f}"
+        cx_vals = f"{c_0[0]:.1f};{c_0[0]:.1f};{c_p[0]:.1f};{c_0[0]:.1f};{c_n[0]:.1f};{c_0[0]:.1f}"
+        cy_vals = f"{c_0[1]:.1f};{c_0[1]:.1f};{c_p[1]:.1f};{c_0[1]:.1f};{c_n[1]:.1f};{c_0[1]:.1f}"
         lines.append(
-            f'  <circle cx="{c_0[0]:.1f}" cy="{c_0[1]:.1f}" r="2.2" fill="{beacon_color}" opacity="0">'
-            f'<animate attributeName="opacity" values="0.3;1;0.3" dur="2.6s" begin="{sway_begin}" repeatCount="indefinite" />'
-            f'<animate attributeName="cx" values="{cx_vals}" keyTimes="0;0.25;0.5;0.75;1" dur="{sway_dur}" begin="{sway_begin}" repeatCount="indefinite" />'
-            f'<animate attributeName="cy" values="{cy_vals}" keyTimes="0;0.25;0.5;0.75;1" dur="{sway_dur}" begin="{sway_begin}" repeatCount="indefinite" />'
+            f'  <circle cx="{c_0[0]:.1f}" cy="{c_0[1]:.1f}" r="2.2" fill="{beacon_color}">'
+            f'<animate attributeName="opacity" values="0.3;1;0.3" dur="2.6s" begin="{rise_delay:.2f}s" repeatCount="indefinite" />'
+            f'<animate attributeName="cx" values="{cx_vals}" keyTimes="{key_times}" dur="{cycle_dur}" begin="0s" repeatCount="indefinite" />'
+            f'<animate attributeName="cy" values="{cy_vals}" keyTimes="{key_times}" dur="{cycle_dur}" begin="0s" repeatCount="indefinite" />'
             f"</circle>"
         )
     return lines
@@ -173,9 +172,9 @@ def render_contribution_city(
         return f"{p1[0]:.1f},{p1[1]:.1f} {p2[0]:.1f},{p2[1]:.1f} {p3[0]:.1f},{p3[1]:.1f} {p4[0]:.1f},{p4[1]:.1f}"
 
     slab_0 = slab_pts_at(0.0)
-    slab_p = slab_pts_at(12.0)
-    slab_n = slab_pts_at(-12.0)
-    slab_vals = f"{slab_0}; {slab_p}; {slab_0}; {slab_n}; {slab_0}"
+    slab_p = slab_pts_at(15.0)
+    slab_n = slab_pts_at(-15.0)
+    slab_vals = f"{slab_0}; {slab_0}; {slab_p}; {slab_0}; {slab_n}; {slab_0}"
 
     parts = [
         svg_open(
@@ -214,7 +213,7 @@ def render_contribution_city(
         "",
         "  <!-- Animated Isometric Base Platform -->",
         f'  <polygon points="{slab_0}" fill="{t["surface"]}" stroke="{t["accent"]}" stroke-width="1.2" stroke-opacity="0.55">',
-        f'    <animate attributeName="points" values="{slab_vals}" keyTimes="0;0.25;0.5;0.75;1" dur="14s" begin="2.1s" repeatCount="indefinite" />',
+        f'    <animate attributeName="points" values="{slab_vals}" keyTimes="0;0.12;0.34;0.56;0.78;1" dur="10s" begin="0s" repeatCount="indefinite" />',
         "  </polygon>",
     ])
 
