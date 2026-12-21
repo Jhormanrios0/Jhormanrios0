@@ -102,9 +102,9 @@ Más allá del código, me enfoco en arquitectura de software, documentación t�
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/connect-dark.svg?v=2" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/connect-light.svg?v=2" />
-  <img src="./assets/generated/connect-dark.svg?v=2" alt="Contacto — Jhorman Rios: Construyendo software con propósito, precisión y curiosidad." width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/connect-dark.svg?v=3" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/connect-light.svg?v=3" />
+  <img src="./assets/generated/connect-dark.svg?v=3" alt="Contacto — Jhorman Rios: Construyendo software con propósito, precisión y curiosidad." width="100%" />
 </picture>
 
 <br /><br />
