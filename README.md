@@ -7,7 +7,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/hero-light.svg" />
-  <img src="./assets/generated/hero-dark.svg" alt="Jhorman Ríos — Software Engineer: Frontend Engineering, Automation, Systems Integration" width="100%" />
+  <img src="./assets/generated/hero-dark.svg" alt="Jhorman Rios — Software Engineer: Frontend Engineering, Automation, Systems Integration" width="100%" />
 </picture>
 
 <br /><br />
