@@ -5,9 +5,9 @@
 <br />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/hero-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/hero-light.svg" />
-  <img src="./assets/generated/hero-dark.svg" alt="Jhorman Rios — Ingeniero de Software: Ingeniería Frontend, Automatización e Integración de Sistemas" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/hero-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/hero-light.svg?v=2" />
+  <img src="./assets/generated/hero-dark.svg?v=2" alt="Jhorman Rios — Ingeniero de Software: Ingeniería Frontend, Automatización e Integración de Sistemas" width="100%" />
 </picture>
 
 <br /><br />
