@@ -3,13 +3,22 @@
   <desc id="svg-desc">Animated 3D isometric visualization of GitHub contributions with rise-in extrusion and gentle 3D camera sway.</desc>
 
   <defs>
+    <linearGradient id="outer-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080D15" />
+      <stop offset="100%" stop-color="#101E30" />
+    </linearGradient>
+    <linearGradient id="hud-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#101E30" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#080D15" stop-opacity="0.98" />
+    </linearGradient>
+    <clipPath id="card-clip"><rect x="2" y="2" width="1196" height="596" rx="18" /></clipPath>
     <radialGradient id="city-glow" cx="50%" cy="52%" r="50%">
       <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.16" />
       <stop offset="70%" stop-color="#2563EB" stop-opacity="0.04" />
       <stop offset="100%" stop-color="#080D15" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect x="2" y="2" width="1196" height="596" rx="18" fill="#080D15" stroke="#243B55" stroke-width="2" />
+  <rect x="2" y="2" width="1196" height="596" rx="18" fill="url(#outer-bg)" stroke="#243B55" stroke-width="1.5" />
   <ellipse cx="600" cy="315" rx="520" ry="185" fill="url(#city-glow)">
     <animate attributeName="opacity" values="0.7;1;0.7" dur="5s" repeatCount="indefinite" />
   </ellipse>
@@ -30,7 +39,7 @@
   <text x="1090" y="45" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">More</text>
 
   <!-- Subtle Isometric Blueprint Floor Grid -->
-  <g opacity="0.22">
+  <g opacity="0.14">
     <line x1="432.0" y1="102.0" x2="180.0" y2="228.0" stroke="#243B55" stroke-width="0.8" />
     <line x1="474.0" y1="123.0" x2="222.0" y2="249.0" stroke="#243B55" stroke-width="0.8" />
     <line x1="516.0" y1="144.0" x2="264.0" y2="270.0" stroke="#243B55" stroke-width="0.8" />
@@ -708,10 +717,10 @@
   <polygon points="831.0,433.5 840.0,438.0 831.0,442.5 822.0,438.0" fill="#111D2E" stroke="#243B55" stroke-width="0.35" opacity="0.45" />
   <polygon points="852.0,433.5 861.0,438.0 852.0,442.5 843.0,438.0" fill="#111D2E" stroke="#243B55" stroke-width="0.35" opacity="0.45" />
   <polygon points="873.0,433.5 882.0,438.0 873.0,442.5 864.0,438.0" fill="#111D2E" stroke="#243B55" stroke-width="0.35" opacity="0.45" />
-  <polygon points="885.0,365.8 894.0,370.3 894.0,442.5 885.0,438.0" fill="#22D3EE"><animate attributeName="points" values="885.0,438.0 894.0,442.5 894.0,442.5 885.0,438.0; 885.0,365.8 894.0,370.3 894.0,442.5 885.0,438.0; 836.9,388.6 844.2,393.9 844.2,466.1 836.9,460.8; 885.0,365.8 894.0,370.3 894.0,442.5 885.0,438.0; 924.4,339.2 934.9,342.8 934.9,415.0 924.4,411.3; 885.0,365.8 894.0,370.3 894.0,442.5 885.0,438.0; 885.0,438.0 894.0,442.5 894.0,442.5 885.0,438.0" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" /></polygon>
-  <polygon points="894.0,370.3 903.0,365.8 903.0,438.0 894.0,442.5" fill="#0891B2"><animate attributeName="points" values="894.0,442.5 903.0,438.0 903.0,438.0 894.0,442.5; 894.0,370.3 903.0,365.8 903.0,438.0 894.0,442.5; 844.2,393.9 854.7,390.2 854.7,462.4 844.2,466.1; 894.0,370.3 903.0,365.8 903.0,438.0 894.0,442.5; 934.9,342.8 942.2,337.6 942.2,409.8 934.9,415.0; 894.0,370.3 903.0,365.8 903.0,438.0 894.0,442.5; 894.0,442.5 903.0,438.0 903.0,438.0 894.0,442.5" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" /></polygon>
-  <polygon points="894.0,361.3 903.0,365.8 894.0,370.3 885.0,365.8" fill="#67E8F9"><animate attributeName="points" values="894.0,433.5 903.0,438.0 894.0,442.5 885.0,438.0; 894.0,361.3 903.0,365.8 894.0,370.3 885.0,365.8; 847.3,385.0 854.7,390.2 844.2,393.9 836.9,388.6; 894.0,361.3 903.0,365.8 894.0,370.3 885.0,365.8; 931.7,333.9 942.2,337.6 934.9,342.8 924.4,339.2; 894.0,361.3 903.0,365.8 894.0,370.3 885.0,365.8; 894.0,433.5 903.0,438.0 894.0,442.5 885.0,438.0" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" /></polygon>
-  <circle cx="894.0" cy="365.8" r="2.2" fill="#22D3EE"><animate attributeName="opacity" values="0;0.9;1;0.9;1;0.9;0" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" /><animate attributeName="cx" values="894.0;894.0;845.8;894.0;933.3;894.0;894.0" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" /><animate attributeName="cy" values="365.8;365.8;389.4;365.8;338.4;365.8;365.8" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" /></circle>
+  <polygon points="885.0,361.8 894.0,366.3 894.0,442.5 885.0,438.0" fill="#22D3EE"><animate attributeName="points" values="885.0,438.0 894.0,442.5 894.0,442.5 885.0,438.0; 885.0,361.8 894.0,366.3 894.0,442.5 885.0,438.0; 836.9,384.6 844.2,389.9 844.2,466.1 836.9,460.8; 885.0,361.8 894.0,366.3 894.0,442.5 885.0,438.0; 924.4,335.1 934.9,338.8 934.9,415.0 924.4,411.3; 885.0,361.8 894.0,366.3 894.0,442.5 885.0,438.0; 885.0,438.0 894.0,442.5 894.0,442.5 885.0,438.0" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" /></polygon>
+  <polygon points="894.0,366.3 903.0,361.8 903.0,438.0 894.0,442.5" fill="#0891B2"><animate attributeName="points" values="894.0,442.5 903.0,438.0 903.0,438.0 894.0,442.5; 894.0,366.3 903.0,361.8 903.0,438.0 894.0,442.5; 844.2,389.9 854.7,386.2 854.7,462.4 844.2,466.1; 894.0,366.3 903.0,361.8 903.0,438.0 894.0,442.5; 934.9,338.8 942.2,333.6 942.2,409.8 934.9,415.0; 894.0,366.3 903.0,361.8 903.0,438.0 894.0,442.5; 894.0,442.5 903.0,438.0 903.0,438.0 894.0,442.5" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" /></polygon>
+  <polygon points="894.0,357.3 903.0,361.8 894.0,366.3 885.0,361.8" fill="#67E8F9"><animate attributeName="points" values="894.0,433.5 903.0,438.0 894.0,442.5 885.0,438.0; 894.0,357.3 903.0,361.8 894.0,366.3 885.0,361.8; 847.3,381.0 854.7,386.2 844.2,389.9 836.9,384.6; 894.0,357.3 903.0,361.8 894.0,366.3 885.0,361.8; 931.7,329.9 942.2,333.6 934.9,338.8 924.4,335.1; 894.0,357.3 903.0,361.8 894.0,366.3 885.0,361.8; 894.0,433.5 903.0,438.0 894.0,442.5 885.0,438.0" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" /></polygon>
+  <circle cx="894.0" cy="361.8" r="2.2" fill="#22D3EE"><animate attributeName="opacity" values="0;0.9;1;0.9;1;0.9;0" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" /><animate attributeName="cx" values="894.0;894.0;845.8;894.0;933.3;894.0;894.0" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" /><animate attributeName="cy" values="361.8;361.8;385.4;361.8;334.4;361.8;361.8" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" /></circle>
   <polygon points="799.5,438.7 808.5,443.2 799.5,447.8 790.5,443.2" fill="#111D2E" stroke="#243B55" stroke-width="0.35" opacity="0.45" />
   <polygon points="820.5,438.7 829.5,443.2 820.5,447.8 811.5,443.2" fill="#111D2E" stroke="#243B55" stroke-width="0.35" opacity="0.45" />
   <polygon points="841.5,438.7 850.5,443.2 841.5,447.8 832.5,443.2" fill="#111D2E" stroke="#243B55" stroke-width="0.35" opacity="0.45" />
@@ -728,50 +737,54 @@
   <polygon points="841.5,399.5 850.5,404.0 841.5,408.5 832.5,404.0" fill="#22D3EE"><animate attributeName="points" values="841.5,449.2 850.5,453.8 841.5,458.3 832.5,453.8; 841.5,399.5 850.5,404.0 841.5,408.5 832.5,404.0; 790.2,418.3 797.5,423.6 787.0,427.2 779.7,422.0; 841.5,399.5 850.5,404.0 841.5,408.5 832.5,404.0; 885.5,376.4 896.0,380.1 888.6,385.3 878.2,381.6; 841.5,399.5 850.5,404.0 841.5,408.5 832.5,404.0; 841.5,449.2 850.5,453.8 841.5,458.3 832.5,453.8" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" /></polygon>
   <circle cx="841.5" cy="404.0" r="2.2" fill="#22D3EE"><animate attributeName="opacity" values="0;0.9;1;0.9;1;0.9;0" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" /><animate attributeName="cx" values="841.5;841.5;788.6;841.5;887.1;841.5;841.5" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" /><animate attributeName="cy" values="404.0;404.0;422.8;404.0;380.8;404.0;404.0" keyTimes="0;0.10;0.30;0.50;0.70;0.88;1" dur="13s" begin="0s" repeatCount="indefinite" /></circle>
   <polygon points="831.0,454.5 840.0,459.0 831.0,463.5 822.0,459.0" fill="#111D2E" stroke="#243B55" stroke-width="0.35" opacity="0.45" />
-  <polygon points="58,502 1142,502 1154,514 1154,568 1142,580 58,580 46,568 46,514" fill="#101E30" stroke="#243B55" stroke-width="1.4" />
-  <line x1="78" y1="502" x2="194" y2="502" stroke="#22D3EE" stroke-width="2.5" />
-  <line x1="1006" y1="502" x2="1122" y2="502" stroke="#22D3EE" stroke-width="2.5" />
-  <line x1="78" y1="580" x2="194" y2="580" stroke="#2563EB" stroke-width="2.5" />
-  <line x1="1006" y1="580" x2="1122" y2="580" stroke="#2563EB" stroke-width="2.5" />
-  <line x1="267.6" y1="514" x2="267.6" y2="568" stroke="#243B55" stroke-width="1" />
-  <line x1="489.2" y1="514" x2="489.2" y2="568" stroke="#243B55" stroke-width="1" />
-  <line x1="710.8" y1="514" x2="710.8" y2="568" stroke="#243B55" stroke-width="1" />
-  <line x1="932.4" y1="514" x2="932.4" y2="568" stroke="#243B55" stroke-width="1" />
-  <text x="64" y="524" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600">TOTAL CONTRIBUTIONS</text>
-  <text x="64" y="550" fill="#22D3EE" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">577</text>
-  <text x="64" y="567" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5">past 12 months · annual volume</text>
-  <path d="M242 524 L246 520 L249 522 L254 516" fill="none" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round" />
-  <rect x="178.0" y="549.0" width="4" height="3.0" rx="1" fill="#22D3EE" opacity="0.85" />
-  <rect x="184.5" y="549.0" width="4" height="3.0" rx="1" fill="#22D3EE" opacity="0.85" />
-  <rect x="191.0" y="547.8" width="4" height="4.2" rx="1" fill="#22D3EE" opacity="0.85" />
-  <rect x="197.5" y="542.8" width="4" height="9.2" rx="1" fill="#22D3EE" opacity="0.85" />
-  <rect x="204.0" y="548.7" width="4" height="3.3" rx="1" fill="#22D3EE" opacity="0.85" />
-  <rect x="210.5" y="546.2" width="4" height="5.8" rx="1" fill="#22D3EE" opacity="0.85" />
-  <rect x="217.0" y="542.0" width="4" height="10.0" rx="1" fill="#22D3EE" opacity="0.85" />
-  <rect x="223.5" y="548.7" width="4" height="3.3" rx="1" fill="#22D3EE" opacity="0.85" />
-  <rect x="230.0" y="544.5" width="4" height="7.5" rx="1" fill="#22D3EE" opacity="0.85" />
-  <rect x="236.5" y="549.0" width="4" height="3.0" rx="1" fill="#22D3EE" opacity="0.85" />
-  <rect x="243.0" y="532.0" width="4" height="20.0" rx="1" fill="#22D3EE" opacity="0.85" />
-  <rect x="249.5" y="538.7" width="4" height="13.3" rx="1" fill="#22D3EE" opacity="0.85" />
-  <text x="285.6" y="524" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600">ACTIVE DAYS</text>
-  <text x="285.6" y="550" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">120</text>
-  <text x="285.6" y="567" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5">days with activity</text>
-  <rect x="391.6" y="542" width="64" height="5" rx="2.5" fill="#14263D" />
-  <rect x="391.6" y="542" width="21.1" height="5" rx="2.5" fill="#38BDF8" />
-  <text x="455.6" y="567" text-anchor="end" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5">33% year</text>
-  <g transform="translate(461.6, 514)"><rect x="0" y="1" width="11" height="10" rx="2" fill="none" stroke="#38BDF8" stroke-width="1.3" /><line x1="0" y1="4.5" x2="11" y2="4.5" stroke="#38BDF8" stroke-width="1" /></g>
-  <text x="507.2" y="524" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600">LONGEST STREAK</text>
-  <text x="507.2" y="550" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">6d</text>
-  <text x="507.2" y="567" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5">consecutive days</text>
-  <polygon points="689.2,514 691.2,518.5 695.2,519 692.2,522 693.2,526 689.2,524 685.2,526 686.2,522 683.2,519 687.2,518.5" fill="none" stroke="#8B5CF6" stroke-width="1.2" />
-  <text x="728.8" y="524" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600">CURRENT STREAK</text>
-  <text x="728.8" y="550" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">1d</text>
-  <text x="728.8" y="567" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5">active momentum</text>
-  <circle cx="910.8" cy="520" r="5" fill="none" stroke="#22D3EE" stroke-width="1.3" />
-  <circle cx="910.8" cy="520" r="2.2" fill="#22D3EE"><animate attributeName="opacity" values="0.35;1;0.35" dur="2s" repeatCount="indefinite" /></circle>
-  <text x="950.4" y="524" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600">MOST ACTIVE DAY</text>
-  <text x="950.4" y="550" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">20 contribs</text>
-  <text x="950.4" y="567" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5">peak on 2026-02-08</text>
-  <path d="M1126.4 524 L1130.4 520 L1133.4 522 L1138.4 516" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" />
-  <text x="1152" y="72" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">2025-12-21 → 2026-12-21 · updated 2026-12-21 16:00 UTC</text>
+  <g clip-path="url(#card-clip)">
+    <rect x="2" y="506" width="1196" height="92" fill="url(#hud-bg)" />
+    <line x1="2" y1="506" x2="1198" y2="506" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.24" />
+    <path d="M 18 518 V 510 H 34" fill="none" stroke="#22D3EE" stroke-width="1.5" opacity="0.65" />
+    <path d="M 1166 510 H 1182 V 518" fill="none" stroke="#22D3EE" stroke-width="1.5" opacity="0.65" />
+    <line x1="36" y1="597" x2="132" y2="597" stroke="#22D3EE" stroke-width="2" opacity="0.7" />
+    <line x1="1068" y1="597" x2="1164" y2="597" stroke="#38BDF8" stroke-width="2" opacity="0.7" />
+    <line x1="241.2" y1="520" x2="241.2" y2="584" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.16" />
+    <line x1="480.4" y1="520" x2="480.4" y2="584" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.16" />
+    <line x1="719.6" y1="520" x2="719.6" y2="584" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.16" />
+    <line x1="958.8" y1="520" x2="958.8" y2="584" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.16" />
+    <rect x="2" y="522" width="3" height="60" fill="#22D3EE" />
+    <text x="24" y="532" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" letter-spacing="1.1">TOTAL CONTRIBUTIONS</text>
+    <text x="24" y="560" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">579</text>
+    <text x="24" y="580" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">past 12 months · annual volume</text>
+    <path d="M210 531 L214 527 L217 529 L222 523" fill="none" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round" />
+    <rect x="144.0" y="559.0" width="4" height="3.0" rx="1" fill="#22D3EE" opacity="0.88" />
+    <rect x="150.5" y="559.0" width="4" height="3.0" rx="1" fill="#22D3EE" opacity="0.88" />
+    <rect x="157.0" y="557.8" width="4" height="4.2" rx="1" fill="#22D3EE" opacity="0.88" />
+    <rect x="163.5" y="552.8" width="4" height="9.2" rx="1" fill="#22D3EE" opacity="0.88" />
+    <rect x="170.0" y="558.7" width="4" height="3.3" rx="1" fill="#22D3EE" opacity="0.88" />
+    <rect x="176.5" y="556.2" width="4" height="5.8" rx="1" fill="#22D3EE" opacity="0.88" />
+    <rect x="183.0" y="552.0" width="4" height="10.0" rx="1" fill="#22D3EE" opacity="0.88" />
+    <rect x="189.5" y="558.7" width="4" height="3.3" rx="1" fill="#22D3EE" opacity="0.88" />
+    <rect x="196.0" y="554.5" width="4" height="7.5" rx="1" fill="#22D3EE" opacity="0.88" />
+    <rect x="202.5" y="559.0" width="4" height="3.0" rx="1" fill="#22D3EE" opacity="0.88" />
+    <rect x="209.0" y="542.0" width="4" height="20.0" rx="1" fill="#22D3EE" opacity="0.88" />
+    <rect x="215.5" y="547.0" width="4" height="15.0" rx="1" fill="#22D3EE" opacity="0.88" />
+    <text x="263.2" y="532" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" letter-spacing="1.1">ACTIVE DAYS</text>
+    <text x="263.2" y="560" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">120</text>
+    <text x="263.2" y="580" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">days with activity</text>
+    <rect x="377.2" y="551" width="66" height="5" rx="2.5" fill="#14263D" />
+    <rect x="377.2" y="551" width="21.8" height="5" rx="2.5" fill="#38BDF8" />
+    <text x="443.2" y="580" text-anchor="end" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">33% year</text>
+    <g transform="translate(449.2, 521)"><rect x="0" y="1" width="11" height="10" rx="2" fill="none" stroke="#38BDF8" stroke-width="1.2" opacity="0.75" /><line x1="0" y1="4.5" x2="11" y2="4.5" stroke="#38BDF8" stroke-width="1" opacity="0.75" /></g>
+    <text x="502.4" y="532" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" letter-spacing="1.1">LONGEST STREAK</text>
+    <text x="502.4" y="560" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">6d</text>
+    <text x="502.4" y="580" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">consecutive days</text>
+    <polygon points="694.4,521 696.4,525.5 700.4,526 697.4,529 698.4,533 694.4,531 690.4,533 691.4,529 688.4,526 692.4,525.5" fill="none" stroke="#38BDF8" stroke-width="1.2" opacity="0.75" />
+    <text x="741.6" y="532" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" letter-spacing="1.1">CURRENT STREAK</text>
+    <text x="741.6" y="560" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">1d</text>
+    <text x="741.6" y="580" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">active momentum</text>
+    <circle cx="933.6" cy="527" r="5" fill="none" stroke="#22D3EE" stroke-width="1.3" />
+    <circle cx="933.6" cy="527" r="2.2" fill="#22D3EE"><animate attributeName="opacity" values="0.35;1;0.35" dur="2s" repeatCount="indefinite" /></circle>
+    <text x="980.8" y="532" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="600" letter-spacing="1.1">MOST ACTIVE DAY</text>
+    <text x="980.8" y="560" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">20 contribs</text>
+    <text x="980.8" y="580" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">peak on 2026-02-08</text>
+    <path d="M1164.8 531 L1168.8 527 L1171.8 529 L1176.8 523" fill="none" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round" />
+  </g>
+  <text x="1152" y="72" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">2025-12-21 → 2026-12-21 · updated 2026-12-21 16:09 UTC</text>
 </svg>
