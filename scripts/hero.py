@@ -3,272 +3,502 @@
 from __future__ import annotations
 
 import math
+import re
+from functools import lru_cache
 from typing import Any
 
 from svg_utils import FONT_MONO, FONT_SANS, esc, format_number, svg_open
 
+_GW = 260
+_GH = 240
+_TARGET_PTS = 1120
+_STAGE_ORIGIN_X = 78
+_STAGE_ORIGIN_Y = 50
+_PARTICLE_D = "M-.65-.65h1.3v1.3h-1.3z"
+_ANIM_DUR = "13.5s"
+_ANIM_KEYTIMES = "0;0.23;0.33;0.56;0.66;0.89;1"
+
+_TOKEN_RE = re.compile(r"[MmLlHhVvCcSsQqTtZz]|[-+]?(?:\d*\.\d+|\d+)(?:[eE][-+]?\d+)?")
+_CMD_CHARS = set("MmLlHhVvCcSsQqTtZz")
+
+# Authentic vector compound paths (Font Awesome 6: FaLinux, FaCode, FaPython)
+_FA_LINUX_VB = (0.0, 0.0, 448.0, 512.0)
+_FA_LINUX_D = (
+    "M220.8 123.3c1 .5 1.8 1.7 3 1.7 1.1 0 2.8-.4 2.9-1.5.2-1.4-1.9-2.3-3.2-2.9"
+    "-1.7-.7-3.9-1-5.5-.1-.4.2-.8.7-.6 1.1.3 1.3 2.3 1.1 3.4 1.7zm-21.9 1.7"
+    "c1.2 0 2-1.2 3-1.7 1.1-.6 3.1-.4 3.5-1.6.2-.4-.2-.9-.6-1.1-1.6-.9-3.8-.6"
+    "-5.5.1-1.3.6-3.4 1.5-3.2 2.9.1 1 1.8 1.5 2.8 1.4zM420 403.8c-3.6-4-5.3"
+    "-11.6-7.2-19.7-1.8-8.1-3.9-16.8-10.5-22.4-1.3-1.1-2.6-2.1-4-2.9-1.3-.8"
+    "-2.7-1.5-4.1-2 9.2-27.3 5.6-54.5-3.7-79.1-11.4-30.1-31.3-56.4-46.5-74.4"
+    "-17.1-21.5-33.7-41.9-33.4-72C311.1 85.4 315.7.1 234.8 0 132.4-.2 158 "
+    "103.4 156.9 135.2c-1.7 23.4-6.4 41.8-22.5 64.7-18.9 22.5-45.5 58.8-58.1 "
+    "96.7-6 17.9-8.8 36.1-6.2 53.3-6.5 5.8-11.4 14.7-16.6 20.2-4.2 4.3-10.3 "
+    "5.9-17 8.3s-14 6-18.5 14.5c-2.1 3.9-2.8 8.1-2.8 12.4 0 3.9.6 7.9 1.2 "
+    "11.8 1.2 8.1 2.5 15.7.8 20.8-5.2 14.4-5.9 24.4-2.2 31.7 3.8 7.3 11.4 "
+    "10.5 20.1 12.3 17.3 3.6 40.8 2.7 59.3 12.5 19.8 10.4 39.9 14.1 55.9 "
+    "10.4 11.6-2.6 21.1-9.6 25.9-20.2 12.5-.1 26.3-5.4 48.3-6.6 14.9-1.2 "
+    "33.6 5.3 55.1 4.1.6 2.3 1.4 4.6 2.5 6.7v.1c8.3 16.7 23.8 24.3 40.3 23 "
+    "16.6-1.3 34.1-11 48.3-27.9 13.6-16.4 36-23.2 50.9-32.2 7.4-4.5 13.4-10.1 "
+    "13.9-18.3.4-8.2-4.4-17.3-15.5-29.7zM223.7 87.3c9.8-22.2 34.2-21.8 44-.4 "
+    "6.5 14.2 3.6 30.9-4.3 40.4-1.6-.8-5.9-2.6-12.6-4.9 1.1-1.2 3.1-2.7 "
+    "3.9-4.6 4.8-11.8-.2-27-9.1-27.3-7.3-.5-13.9 10.8-11.8 23-4.1-2-9.4-3.5"
+    "-13-4.4-1-6.9-.3-14.6 2.9-21.8zM183 75.8c10.1 0 20.8 14.2 19.1 33.5-3.5 "
+    "1-7.1 2.5-10.2 4.6 1.2-8.9-3.3-20.1-9.6-19.6-8.4.7-9.8 21.2-1.8 28.1 1 "
+    ".8 1.9-.2-5.9 5.5-15.6-14.6-10.5-52.1 8.4-52.1zm-13.6 60.7c6.2-4.6 13.6"
+    "-10 14.1-10.5 4.7-4.4 13.5-14.2 27.9-14.2 7.1 0 15.6 2.3 25.9 8.9 6.3 "
+    "4.1 11.3 4.4 22.6 9.3 8.4 3.5 13.7 9.7 10.5 18.2-2.6 7.1-11 14.4-22.7 "
+    "18.1-11.1 3.6-19.8 16-38.2 14.9-3.9-.2-7-1-9.6-2.1-8-3.5-12.2-10.4-20"
+    "-15-8.6-4.8-13.2-10.4-14.7-15.3-1.4-4.9 0-9 4.2-12.3zm3.3 334c-2.7 35.1"
+    "-43.9 34.4-75.3 18-29.9-15.8-68.6-6.5-76.5-21.9-2.4-4.7-2.4-12.7 2.6"
+    "-26.4v-.2c2.4-7.6.6-16-.6-23.9-1.2-7.8-1.8-15 .9-20 3.5-6.7 8.5-9.1 "
+    "14.8-11.3 10.3-3.7 11.8-3.4 19.6-9.9 5.5-5.7 9.5-12.9 14.3-18 5.1-5.5 "
+    "10-8.1 17.7-6.9 8.1 1.2 15.1 6.8 21.9 16l19.6 35.6c9.5 19.9 43.1 48.4 "
+    "41 68.9zm-1.4-25.9c-4.1-6.6-9.6-13.6-14.4-19.6 7.1 0 14.2-2.2 16.7-8.9 "
+    "2.3-6.2 0-14.9-7.4-24.9-13.5-18.2-38.3-32.5-38.3-32.5-13.5-8.4-21.1"
+    "-18.7-24.6-29.9s-3-23.3-.3-35.2c5.2-22.9 18.6-45.2 27.2-59.2 2.3-1.7.8 "
+    "3.2-8.7 20.8-8.5 16.1-24.4 53.3-2.6 82.4.6-20.7 5.5-41.8 13.8-61.5 "
+    "12-27.4 37.3-74.9 39.3-112.7 1.1.8 4.6 3.2 6.2 4.1 4.6 2.7 8.1 6.7 "
+    "12.6 10.3 12.4 10 28.5 9.2 42.4 1.2 6.2-3.5 11.2-7.5 15.9-9 9.9-3.1 "
+    "17.8-8.6 22.3-15 7.7 30.4 25.7 74.3 37.2 95.7 6.1 11.4 18.3 35.5 23.6 "
+    "64.6 3.3-.1 7 .4 10.9 1.4 13.8-35.7-11.7-74.2-23.3-84.9-4.7-4.6-4.9"
+    "-6.6-2.6-6.5 12.6 11.2 29.2 33.7 35.2 59 2.8 11.6 3.3 23.7.4 35.7 16.4 "
+    "6.8 35.9 17.9 30.7 34.8-2.2-.1-3.2 0-4.2 0 3.2-10.1-3.9-17.6-22.8-26.1"
+    "-19.6-8.6-36-8.6-38.3 12.5-12.1 4.2-18.3 14.7-21.4 27.3-2.8 11.2-3.6 "
+    "24.7-4.4 39.9-.5 7.7-3.6 18-6.8 29-32.1 22.9-76.7 32.9-114.3 7.2zm257.4"
+    "-11.5c-.9 16.8-41.2 19.9-63.2 46.5-13.2 15.7-29.4 24.4-43.6 25.5s-26.5"
+    "-4.8-33.7-19.3c-4.7-11.1-2.4-23.1 1.1-36.3 3.7-14.2 9.2-28.8 9.9-40.6.8"
+    "-15.2 1.7-28.5 4.2-38.7 2.6-10.3 6.6-17.2 13.7-21.1.3-.2.7-.3 1-.5.8 "
+    "13.2 7.3 26.6 18.8 29.5 12.6 3.3 30.7-7.5 38.4-16.3 9-.3 15.7-.9 22.6 "
+    "5.1 9.9 8.5 7.1 30.3 17.1 41.6 10.6 11.6 14 19.5 13.7 24.6zM173.3 148.7"
+    "c2 1.9 4.7 4.5 8 7.1 6.6 5.2 15.8 10.6 27.3 10.6 11.6 0 22.5-5.9 31.8"
+    "-10.8 4.9-2.6 10.9-7 14.8-10.4s5.9-6.3 3.1-6.6-2.6 2.6-6 5.1c-4.4 3.2"
+    "-9.7 7.4-13.9 9.8-7.4 4.2-19.5 10.2-29.9 10.2s-18.7-4.8-24.9-9.7c-3.1"
+    "-2.5-5.7-5-7.7-6.9-1.5-1.4-1.9-4.6-4.3-4.9-1.4-.1-1.8 3.7 1.7 6.5z"
+)
+
+_FA_CODE_VB = (0.0, 0.0, 640.0, 512.0)
+_FA_CODE_D = (
+    "M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 "
+    "39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 "
+    "45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0"
+    "l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 "
+    "0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 "
+    "45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4"
+    "-89.4c12.5-12.5 12.5-32.8 0-45.3z"
+)
+
+_FA_PYTHON_VB = (0.0, 0.0, 448.0, 512.0)
+_FA_PYTHON_D = (
+    "M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8"
+    "-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 "
+    "33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2"
+    "v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6z"
+    "M286.2 404c11.1 0 20.1 9.1 20.1 20.3 0 11.3-9 20.4-20.1 20.4-11 0-20.1"
+    "-9.2-20.1-20.4.1-11.3 9.1-20.3 20.1-20.3zM167.8 248.1h106.8c29.7 0 53.4"
+    "-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1"
+    "-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 "
+    "54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8"
+    "c0-35.3 30.5-66.4 66.8-66.4zm-6.7-142.6c-11.1 0-20.1-9.1-20.1-20.3.1"
+    "-11.3 9-20.4 20.1-20.4 11 0 20.1 9.2 20.1 20.4s-9 20.3-20.1 20.3z"
+)
+
+
+def _parse_svg_path_to_polygons(d: str, bezier_steps: int = 16) -> list[list[tuple[float, float]]]:
+    """Flatten an SVG path string (M/L/H/V/C/S/Q/T/Z) into closed polygon rings."""
+    tokens = _TOKEN_RE.findall(d)
+    polys: list[list[tuple[float, float]]] = []
+    cur_poly: list[tuple[float, float]] | None = None
+    i = 0
+    cmd = ""
+    cx = cy = 0.0
+    sx = sy = 0.0
+    prev_cmd = ""
+    prev_x2 = prev_y2 = 0.0
+
+    def next_num() -> float:
+        nonlocal i
+        val = float(tokens[i])
+        i += 1
+        return val
+
+    def close_current() -> None:
+        nonlocal cur_poly
+        if cur_poly is not None and len(cur_poly) >= 3:
+            polys.append(cur_poly)
+        cur_poly = None
+
+    while i < len(tokens):
+        tok = tokens[i]
+        if len(tok) == 1 and tok in _CMD_CHARS:
+            cmd = tok
+            i += 1
+        elif not cmd:
+            raise ValueError(f"Unexpected token before command: {tok}")
+
+        if cmd in ("M", "m"):
+            close_current()
+            x, y = next_num(), next_num()
+            if cmd == "m":
+                cx += x
+                cy += y
+            else:
+                cx, cy = x, y
+            sx, sy = cx, cy
+            cur_poly = [(cx, cy)]
+            prev_cmd = cmd
+            cmd = "l" if cmd == "m" else "L"
+        elif cmd in ("L", "l"):
+            x, y = next_num(), next_num()
+            if cmd == "l":
+                cx += x
+                cy += y
+            else:
+                cx, cy = x, y
+            if cur_poly is None:
+                cur_poly = [(sx, sy)]
+            cur_poly.append((cx, cy))
+            prev_cmd = cmd
+        elif cmd in ("H", "h"):
+            x = next_num()
+            cx = cx + x if cmd == "h" else x
+            if cur_poly is None:
+                cur_poly = [(sx, sy)]
+            cur_poly.append((cx, cy))
+            prev_cmd = cmd
+        elif cmd in ("V", "v"):
+            y = next_num()
+            cy = cy + y if cmd == "v" else y
+            if cur_poly is None:
+                cur_poly = [(sx, sy)]
+            cur_poly.append((cx, cy))
+            prev_cmd = cmd
+        elif cmd in ("C", "c"):
+            x1a, y1a = next_num(), next_num()
+            x2a, y2a = next_num(), next_num()
+            xa, ya = next_num(), next_num()
+            x0, y0 = cx, cy
+            if cmd == "c":
+                x1, y1 = x0 + x1a, y0 + y1a
+                x2, y2 = x0 + x2a, y0 + y2a
+                x3, y3 = x0 + xa, y0 + ya
+            else:
+                x1, y1 = x1a, y1a
+                x2, y2 = x2a, y2a
+                x3, y3 = xa, ya
+            if cur_poly is None:
+                cur_poly = [(x0, y0)]
+            for s in range(1, bezier_steps + 1):
+                t = s / bezier_steps
+                mt = 1.0 - t
+                bx = mt * mt * mt * x0 + 3.0 * mt * mt * t * x1 + 3.0 * mt * t * t * x2 + t * t * t * x3
+                by = mt * mt * mt * y0 + 3.0 * mt * mt * t * y1 + 3.0 * mt * t * t * y2 + t * t * t * y3
+                cur_poly.append((bx, by))
+            prev_x2, prev_y2 = x2, y2
+            cx, cy = x3, y3
+            prev_cmd = cmd
+        elif cmd in ("S", "s"):
+            x2a, y2a = next_num(), next_num()
+            xa, ya = next_num(), next_num()
+            x0, y0 = cx, cy
+            if prev_cmd in ("C", "c", "S", "s"):
+                x1, y1 = 2.0 * x0 - prev_x2, 2.0 * y0 - prev_y2
+            else:
+                x1, y1 = x0, y0
+            if cmd == "s":
+                x2, y2 = x0 + x2a, y0 + y2a
+                x3, y3 = x0 + xa, y0 + ya
+            else:
+                x2, y2 = x2a, y2a
+                x3, y3 = xa, ya
+            if cur_poly is None:
+                cur_poly = [(x0, y0)]
+            for s in range(1, bezier_steps + 1):
+                t = s / bezier_steps
+                mt = 1.0 - t
+                bx = mt * mt * mt * x0 + 3.0 * mt * mt * t * x1 + 3.0 * mt * t * t * x2 + t * t * t * x3
+                by = mt * mt * mt * y0 + 3.0 * mt * mt * t * y1 + 3.0 * mt * t * t * y2 + t * t * t * y3
+                cur_poly.append((bx, by))
+            prev_x2, prev_y2 = x2, y2
+            cx, cy = x3, y3
+            prev_cmd = cmd
+        elif cmd in ("Q", "q"):
+            x1a, y1a = next_num(), next_num()
+            xa, ya = next_num(), next_num()
+            x0, y0 = cx, cy
+            if cmd == "q":
+                x1, y1 = x0 + x1a, y0 + y1a
+                x2, y2 = x0 + xa, y0 + ya
+            else:
+                x1, y1 = x1a, y1a
+                x2, y2 = xa, ya
+            if cur_poly is None:
+                cur_poly = [(x0, y0)]
+            for s in range(1, bezier_steps + 1):
+                t = s / bezier_steps
+                mt = 1.0 - t
+                bx = mt * mt * x0 + 2.0 * mt * t * x1 + t * t * x2
+                by = mt * mt * y0 + 2.0 * mt * t * y1 + t * t * y2
+                cur_poly.append((bx, by))
+            prev_x2, prev_y2 = x1, y1
+            cx, cy = x2, y2
+            prev_cmd = cmd
+        elif cmd in ("T", "t"):
+            xa, ya = next_num(), next_num()
+            x0, y0 = cx, cy
+            if prev_cmd in ("Q", "q", "T", "t"):
+                x1, y1 = 2.0 * x0 - prev_x2, 2.0 * y0 - prev_y2
+            else:
+                x1, y1 = x0, y0
+            if cmd == "t":
+                x2, y2 = x0 + xa, y0 + ya
+            else:
+                x2, y2 = xa, ya
+            if cur_poly is None:
+                cur_poly = [(x0, y0)]
+            for s in range(1, bezier_steps + 1):
+                t = s / bezier_steps
+                mt = 1.0 - t
+                bx = mt * mt * x0 + 2.0 * mt * t * x1 + t * t * x2
+                by = mt * mt * y0 + 2.0 * mt * t * y1 + t * t * y2
+                cur_poly.append((bx, by))
+            prev_x2, prev_y2 = x1, y1
+            cx, cy = x2, y2
+            prev_cmd = cmd
+        elif cmd in ("Z", "z"):
+            close_current()
+            cx, cy = sx, sy
+            prev_cmd = cmd
+            cmd = ""
+        else:
+            raise ValueError(f"Unsupported SVG path command: {cmd}")
+
+    close_current()
+    return polys
+
+
+def _rasterize_even_odd(
+    polys: list[list[tuple[float, float]]],
+    vb: tuple[float, float, float, float],
+    gw: int,
+    gh: int,
+    target_w: float,
+    target_h: float,
+) -> list[list[bool]]:
+    """Scanline-rasterize polygons onto a gw x gh boolean mask using the even-odd rule."""
+    vx, vy, vw, vh = vb
+    scale = min(target_w / vw, target_h / vh)
+    off_x = (gw - vw * scale) * 0.5 - vx * scale
+    off_y = (gh - vh * scale) * 0.5 - vy * scale
+
+    edges: list[tuple[float, float, float, float]] = []
+    for poly in polys:
+        n = len(poly)
+        for idx in range(n):
+            p0 = poly[idx]
+            p1 = poly[(idx + 1) % n]
+            y0 = p0[1] * scale + off_y
+            y1 = p1[1] * scale + off_y
+            if y0 == y1:
+                continue
+            x0 = p0[0] * scale + off_x
+            x1 = p1[0] * scale + off_x
+            if y0 < y1:
+                edges.append((x0, y0, x1, y1))
+            else:
+                edges.append((x1, y1, x0, y0))
+
+    mask = [[False] * gw for _ in range(gh)]
+    for y in range(gh):
+        py = y + 0.5
+        xs: list[float] = []
+        for x0, y0, x1, y1 in edges:
+            if y0 <= py < y1:
+                t = (py - y0) / (y1 - y0)
+                xs.append(x0 + t * (x1 - x0))
+        xs.sort()
+        row = mask[y]
+        for k in range(0, len(xs) - 1, 2):
+            start = max(0, math.ceil(xs[k] - 0.5))
+            end = min(gw - 1, math.floor(xs[k + 1] - 0.5))
+            for x in range(start, end + 1):
+                row[x] = True
+    return mask
+
+
+def _build_intensity(
+    mask: list[list[bool]],
+    edge_val: float,
+    near_val: float,
+    base_min: float,
+    base_span: float,
+) -> tuple[list[list[float]], list[list[bool]]]:
+    """Compute a contour-preserving grayscale intensity buffer from a boolean mask."""
+    gh = len(mask)
+    gw = len(mask[0])
+    is_edge = [[False] * gw for _ in range(gh)]
+    is_near = [[False] * gw for _ in range(gh)]
+
+    for y in range(gh):
+        for x in range(gw):
+            if not mask[y][x]:
+                continue
+            edge = False
+            for dy in (-1, 0, 1):
+                if edge:
+                    break
+                for dx in (-1, 0, 1):
+                    if dx == 0 and dy == 0:
+                        continue
+                    ny, nx = y + dy, x + dx
+                    if ny < 0 or ny >= gh or nx < 0 or nx >= gw or not mask[ny][nx]:
+                        edge = True
+                        break
+            if edge:
+                is_edge[y][x] = True
+
+    for y in range(gh):
+        for x in range(gw):
+            if not mask[y][x] or is_edge[y][x]:
+                continue
+            if (
+                (y > 0 and is_edge[y - 1][x])
+                or (y + 1 < gh and is_edge[y + 1][x])
+                or (x > 0 and is_edge[y][x - 1])
+                or (x + 1 < gw and is_edge[y][x + 1])
+            ):
+                is_near[y][x] = True
+
+    raw = [[0.0] * gw for _ in range(gh)]
+    for y in range(gh):
+        for x in range(gw):
+            if not mask[y][x]:
+                continue
+            if is_edge[y][x]:
+                raw[y][x] = edge_val
+            elif is_near[y][x]:
+                raw[y][x] = near_val
+            else:
+                raw[y][x] = base_min + base_span * ((1.0 - y / gh) * 0.6 + (x / gw) * 0.4)
+
+    return raw, is_edge
+
 
 def _floyd_steinberg_serpentine(buf: list[list[float]]) -> list[tuple[int, int]]:
     """Convert a 2D [0..1] intensity buffer into 1-bit stipple points using serpentine Floyd-Steinberg."""
-    h = len(buf)
-    w = len(buf[0])
+    gh = len(buf)
+    gw = len(buf[0])
     work = [row[:] for row in buf]
     pts: list[tuple[int, int]] = []
 
-    for y in range(h):
-        xs = range(w) if y % 2 == 0 else range(w - 1, -1, -1)
-        step = 1 if y % 2 == 0 else -1
+    for y in range(gh):
+        even = y % 2 == 0
+        xs = range(gw) if even else range(gw - 1, -1, -1)
+        step = 1 if even else -1
         for x in xs:
             old = work[y][x]
             new = 1.0 if old >= 0.5 else 0.0
             if new > 0.5:
                 pts.append((x, y))
             err = old - new
-            if 0 <= x + step < w:
-                work[y][x + step] += err * (7.0 / 16.0)
-            if y + 1 < h:
-                if 0 <= x - step < w:
-                    work[y + 1][x - step] += err * (3.0 / 16.0)
+            nx = x + step
+            if 0 <= nx < gw:
+                work[y][nx] += err * (7.0 / 16.0)
+            if y + 1 < gh:
+                px = x - step
+                if 0 <= px < gw:
+                    work[y + 1][px] += err * (3.0 / 16.0)
                 work[y + 1][x] += err * (5.0 / 16.0)
-                if 0 <= x + step < w:
-                    work[y + 1][x + step] += err * (1.0 / 16.0)
+                if 0 <= nx < gw:
+                    work[y + 1][nx] += err * (1.0 / 16.0)
     return pts
 
 
-def _edge_ring(mask: list[list[bool]], thickness: float = 1.8) -> list[list[float]]:
-    """Return high-intensity contour lines around a boolean mask."""
-    h, w = len(mask), len(mask[0])
-    out = [[0.0 for _ in range(w)] for _ in range(h)]
-    r = int(math.ceil(thickness))
-    for y in range(h):
-        for x in range(w):
-            if not mask[y][x]:
-                continue
-            is_edge = False
-            for dy in range(-r, r + 1):
-                for dx in range(-r, r + 1):
-                    ny, nx = y + dy, x + dx
-                    if ny < 0 or ny >= h or nx < 0 or nx >= w or not mask[ny][nx]:
-                        if dx * dx + dy * dy <= thickness * thickness:
-                            is_edge = True
-                            break
-                if is_edge:
-                    break
-            if is_edge:
-                out[y][x] = 0.95
+def _dither_normalized(
+    raw: list[list[float]],
+    is_edge: list[list[bool]],
+    target_pts: int = _TARGET_PTS,
+    edge_floor: float = 0.30,
+) -> list[tuple[int, int]]:
+    """Binary-search gain so serpentine Floyd-Steinberg hits target_pts with crisp edges."""
+    gh = len(raw)
+    gw = len(raw[0])
+    lo, hi = 0.15, 3.5
+    best: list[tuple[int, int]] | None = None
+
+    for _ in range(14):
+        mid = (lo + hi) * 0.5
+        buf = [[0.0] * gw for _ in range(gh)]
+        for y in range(gh):
+            r_row = raw[y]
+            e_row = is_edge[y]
+            b_row = buf[y]
+            for x in range(gw):
+                val = r_row[x]
+                if val <= 0.0:
+                    continue
+                scaled = min(1.0, val * mid)
+                if e_row[x] and scaled < edge_floor:
+                    scaled = edge_floor
+                b_row[x] = scaled
+
+        pts = _floyd_steinberg_serpentine(buf)
+        if best is None or abs(len(pts) - target_pts) < abs(len(best) - target_pts):
+            best = pts
+        if len(pts) > target_pts:
+            hi = mid
+        else:
+            lo = mid
+
+    out = best or []
+    if len(out) > target_pts:
+        n = len(out)
+        out = [out[(i * n) // target_pts] for i in range(target_pts)]
+    elif len(out) < target_pts and out:
+        padded = list(out)
+        n = len(out)
+        k = 0
+        while len(padded) < target_pts:
+            padded.append(out[(k * 7) % n])
+            k += 1
+        out = padded
     return out
 
 
-def _stipple_linux() -> list[tuple[int, int]]:
-    """120x120 1-bit stippled Tux penguin (contours + shaded flippers/head, open belly)."""
-    n = 120
-    body = [[False for _ in range(n)] for _ in range(n)]
-    belly = [[False for _ in range(n)] for _ in range(n)]
-    eye_w = [[False for _ in range(n)] for _ in range(n)]
-    beak = [[False for _ in range(n)] for _ in range(n)]
-    feet = [[False for _ in range(n)] for _ in range(n)]
+def _serpentine_sort(pts: list[tuple[int, int]], bands: int = 20) -> list[tuple[int, int]]:
+    """Sort 2D points into serpentine horizontal bands to minimize particle crossing."""
+    if not pts:
+        return []
+    min_x = min(p[0] for p in pts)
+    max_x = max(p[0] for p in pts)
+    min_y = min(p[1] for p in pts)
+    max_y = max(p[1] for p in pts)
+    rx = max(1, max_x - min_x)
+    ry = max(1, max_y - min_y)
 
-    def mark_ellipse(m: list[list[bool]], cx: float, cy: float, rx: float, ry: float, deg: float = 0.0) -> None:
-        rad = math.radians(deg)
-        ca, sa = math.cos(rad), math.sin(rad)
-        for y in range(n):
-            for x in range(n):
-                dx, dy = x - cx, y - cy
-                u = dx * ca + dy * sa
-                v = -dx * sa + dy * ca
-                if (u / rx) ** 2 + (v / ry) ** 2 <= 1.0:
-                    m[y][x] = True
+    def sort_key(p: tuple[int, int]) -> tuple[int, float]:
+        band = min(bands - 1, int(((p[1] - min_y) / ry) * bands))
+        nx = (p[0] - min_x) / rx
+        return (band, nx if band % 2 == 0 else -nx)
 
-    # Sitting Tux anatomy
-    mark_ellipse(body, 30.0, 68.0, 7.5, 22.0, 26.0)
-    mark_ellipse(body, 90.0, 68.0, 7.5, 22.0, -26.0)
-    mark_ellipse(body, 60.0, 72.0, 26.0, 26.0)
-    mark_ellipse(body, 60.0, 32.0, 18.0, 17.0)
-
-    mark_ellipse(belly, 60.0, 74.0, 18.5, 21.0)
-    mark_ellipse(belly, 60.0, 56.0, 13.0, 10.0)
-
-    mark_ellipse(eye_w, 52.0, 29.0, 4.5, 6.0, -8.0)
-    mark_ellipse(eye_w, 68.0, 29.0, 4.5, 6.0, 8.0)
-
-    for y in range(34, 46):
-        hw = 11.0 * (1.0 - (y - 34) / 13.0)
-        for x in range(int(60 - hw), int(60 + hw) + 1):
-            beak[y][x] = True
-
-    mark_ellipse(feet, 39.0, 101.0, 14.0, 6.5, -10.0)
-    mark_ellipse(feet, 81.0, 101.0, 14.0, 6.5, 10.0)
-
-    # Combine contours + shaded dark regions into grayscale buffer
-    buf = [[0.0 for _ in range(n)] for _ in range(n)]
-    e_body = _edge_ring(body, 2.0)
-    e_belly = _edge_ring(belly, 1.8)
-    e_eye = _edge_ring(eye_w, 1.5)
-    e_beak = _edge_ring(beak, 1.6)
-    e_feet = _edge_ring(feet, 1.8)
-
-    for y in range(n):
-        for x in range(n):
-            val = 0.0
-            if body[y][x] and not belly[y][x]:
-                # Stipple shading on head and flippers
-                val = 0.34 + 0.14 * math.sin(x * 0.25) * math.cos(y * 0.25)
-            if beak[y][x] or feet[y][x]:
-                val = max(val, 0.22)
-            val = max(val, e_body[y][x], e_belly[y][x], e_eye[y][x], e_beak[y][x], e_feet[y][x])
-            # Pupils
-            if (x - 53) ** 2 + (y - 30) ** 2 <= 4.5 or (x - 67) ** 2 + (y - 30) ** 2 <= 4.5:
-                val = 0.95
-            buf[y][x] = min(1.0, val)
-
-    return _floyd_steinberg_serpentine(buf)
+    return sorted(pts, key=sort_key)
 
 
-def _stipple_dev() -> list[tuple[int, int]]:
-    """120x120 1-bit stippled </> developer emblem."""
-    n = 120
-    mask = [[False for _ in range(n)] for _ in range(n)]
-
-    def draw_thick_seg(x0: float, y0: float, x1: float, y1: float, radius: float) -> None:
-        steps = 80
-        for s in range(steps + 1):
-            t = s / steps
-            cx = x0 + (x1 - x0) * t
-            cy = y0 + (y1 - y0) * t
-            for y in range(max(0, int(cy - radius - 1)), min(n, int(cy + radius + 2))):
-                for x in range(max(0, int(cx - radius - 1)), min(n, int(cx + radius + 2))):
-                    if (x - cx) ** 2 + (y - cy) ** 2 <= radius * radius:
-                        mask[y][x] = True
-
-    draw_thick_seg(42, 32, 16, 60, 4.5)
-    draw_thick_seg(16, 60, 42, 88, 4.5)
-    draw_thick_seg(70, 24, 50, 96, 4.2)
-    draw_thick_seg(78, 32, 104, 60, 4.5)
-    draw_thick_seg(104, 60, 78, 88, 4.5)
-
-    edges = _edge_ring(mask, 1.8)
-    buf = [[0.0 for _ in range(n)] for _ in range(n)]
-    for y in range(n):
-        for x in range(n):
-            if mask[y][x]:
-                buf[y][x] = max(0.42, edges[y][x])
-    return _floyd_steinberg_serpentine(buf)
-
-
-def _stipple_python() -> list[tuple[int, int]]:
-    """120x120 1-bit stippled Python dual-snake logo."""
-    n = 120
-    s1 = [[False for _ in range(n)] for _ in range(n)]
-    s2 = [[False for _ in range(n)] for _ in range(n)]
-
-    for y in range(16, 36):
-        for x in range(38, 82):
-            if y < 20 and (x < 44 or x > 76):
-                continue
-            s1[y][x] = True
-    for y in range(36, 58):
-        for x in range(20, 82):
-            if y >= 50 and x >= 60:
-                continue
-            s1[y][x] = True
-    for y in range(58, 76):
-        for x in range(20, 38):
-            s1[y][x] = True
-
-    for y in range(44, 62):
-        for x in range(82, 100):
-            s2[y][x] = True
-    for y in range(62, 84):
-        for x in range(38, 100):
-            if y <= 70 and x <= 58:
-                continue
-            s2[y][x] = True
-    for y in range(84, 104):
-        for x in range(38, 82):
-            if y > 100 and (x < 44 or x > 76):
-                continue
-            s2[y][x] = True
-
-    # Cut eyes
-    for m, ex, ey in ((s1, 48, 26), (s2, 72, 94)):
-        for y in range(ey - 4, ey + 5):
-            for x in range(ex - 4, ex + 5):
-                if (x - ex) ** 2 + (y - ey) ** 2 <= 12:
-                    m[y][x] = False
-
-    e1 = _edge_ring(s1, 1.8)
-    e2 = _edge_ring(s2, 1.8)
-    buf = [[0.0 for _ in range(n)] for _ in range(n)]
-    for y in range(n):
-        for x in range(n):
-            if s1[y][x]:
-                buf[y][x] = max(0.32, e1[y][x])
-            if s2[y][x]:
-                buf[y][x] = max(buf[y][x], 0.44, e2[y][x])
-    return _floyd_steinberg_serpentine(buf)
-
-
-def _render_stipple_morph_scene(
-    pts: list[tuple[int, int]],
-    scene_idx: int,
-    t: dict[str, Any],
-    origin_x: float,
-    origin_y: float,
-) -> list[str]:
-    """Cluster 1-bit stipple dots into 24 angular-sector <path> nodes for 60fps morphing."""
-    dur = "12s"
-    if scene_idx == 0:
-        kt = "0;0.22;0.33;0.89;1"
-        op_vals = "1;1;0;0;1"
-        tr_mode = "0_in_out"
-    elif scene_idx == 1:
-        kt = "0;0.22;0.33;0.55;0.66;1"
-        op_vals = "0;0;1;1;0;0"
-        tr_mode = "1_mid"
-    else:
-        kt = "0;0.55;0.66;0.89;1"
-        op_vals = "0;0;1;1;0"
-        tr_mode = "2_end"
-
-    scale = 1.5
-    dot = 1.25
-    cx, cy = 60.0, 60.0
-    num_sectors = 24
-    clusters: dict[int, list[str]] = {}
-
-    for px, py in pts:
-        ang = (math.atan2(py - cy, px - cx) + math.pi) / (2.0 * math.pi)
-        sector = min(num_sectors - 1, int(ang * num_sectors))
-        vx = origin_x + px * scale
-        vy = origin_y + py * scale
-        clusters.setdefault(sector, []).append(f"M{vx:.1f},{vy:.1f}h{dot}v{dot}h-{dot}z")
-
-    lines: list[str] = []
-    for sector, cmds in clusters.items():
-        mid_angle = ((sector + 0.5) / num_sectors) * 2.0 * math.pi - math.pi
-        scatter = 32.0 + (sector % 4) * 12.0
-        dx = math.cos(mid_angle) * scatter
-        dy = math.sin(mid_angle) * scatter
-        fill = t["accent"] if sector % 2 == 0 else t["secondary"]
-
-        if tr_mode == "0_in_out":
-            tr_vals = f"0 0; 0 0; {dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}; 0 0"
-            init_op = "1"
-        elif tr_mode == "1_mid":
-            tr_vals = f"{dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}; 0 0; 0 0; {dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}"
-            init_op = "0"
-        else:
-            tr_vals = f"{dx:.1f} {dy:.1f}; {dx:.1f} {dy:.1f}; 0 0; 0 0; {dx:.1f} {dy:.1f}"
-            init_op = "0"
-
-        d_attr = "".join(cmds)
-        lines.append(
-            f'    <path d="{d_attr}" fill="{fill}" opacity="{init_op}">'
-            f'<animateTransform attributeName="transform" type="translate" values="{tr_vals}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite" />'
-            f'<animate attributeName="opacity" values="{op_vals}" keyTimes="{kt}" dur="{dur}" repeatCount="indefinite" />'
-            f"</path>"
-        )
-    return lines
+@lru_cache(maxsize=1)
+def _get_scenes() -> tuple[list[tuple[int, int]], list[tuple[int, int]], list[tuple[int, int]]]:
+    """Generate and cache the 3 normalized 1-bit stipple scenes (Linux, DEV, Python)."""
+    specs = (
+        (_FA_LINUX_D, _FA_LINUX_VB, float(_GW), 214.0, 0.85, 0.42, 0.22, 0.14),
+        (_FA_CODE_D, _FA_CODE_VB, 212.0, float(_GH), 0.85, 0.34, 0.14, 0.08),
+        (_FA_PYTHON_D, _FA_PYTHON_VB, float(_GW), 204.0, 0.85, 0.34, 0.14, 0.08),
+    )
+    scenes: list[list[tuple[int, int]]] = []
+    for d, vb, tw, th, edge_val, near_val, base_min, base_span in specs:
+        polys = _parse_svg_path_to_polygons(d, bezier_steps=16)
+        mask = _rasterize_even_odd(polys, vb, _GW, _GH, tw, th)
+        raw, is_edge = _build_intensity(mask, edge_val, near_val, base_min, base_span)
+        pts = _dither_normalized(raw, is_edge, target_pts=_TARGET_PTS, edge_floor=0.30)
+        scenes.append(_serpentine_sort(pts, bands=20))
+    return scenes[0], scenes[1], scenes[2]
 
 
 def render_hero(
@@ -276,8 +506,8 @@ def render_hero(
     theme: dict[str, Any],
     github_data: dict[str, Any] | None = None,
 ) -> str:
-    """Render Developer Universe Hero SVG with 1-bit stipple Linux/DEV/Python morph."""
-    w, h = 1200, 350
+    """Render Developer Universe Hero SVG with VISUAL.MAP 1-bit stipple morph."""
+    w, h = 1200, 380
     t = theme
     specialties = " · ".join(profile["specialties"])
 
@@ -289,6 +519,24 @@ def render_hero(
         )
     else:
         status_text = f"{profile['location'].lower()} · web engineering · automation"
+
+    s0, s1, s2 = _get_scenes()
+    particle_lines: list[str] = []
+    accent = t["accent"]
+    for i in range(_TARGET_PTS):
+        x0 = _STAGE_ORIGIN_X + s0[i][0]
+        y0 = _STAGE_ORIGIN_Y + s0[i][1]
+        x1 = _STAGE_ORIGIN_X + s1[i][0]
+        y1 = _STAGE_ORIGIN_Y + s1[i][1]
+        x2 = _STAGE_ORIGIN_X + s2[i][0]
+        y2 = _STAGE_ORIGIN_Y + s2[i][1]
+        vals = f"{x0} {y0};{x0} {y0};{x1} {y1};{x1} {y1};{x2} {y2};{x2} {y2};{x0} {y0}"
+        particle_lines.append(
+            f'      <path d="{_PARTICLE_D}" fill="{accent}" opacity=".92">'
+            f'<animateTransform attributeName="transform" type="translate" dur="{_ANIM_DUR}" '
+            f'repeatCount="indefinite" calcMode="linear" keyTimes="{_ANIM_KEYTIMES}" '
+            f'values="{vals}"/></path>'
+        )
 
     parts = [
         svg_open(
@@ -308,30 +556,33 @@ def render_hero(
         f'      <stop offset="100%" stop-color="{t["accent"]}" />',
         "    </linearGradient>",
         '    <linearGradient id="stage-bg" x1="0%" y1="0%" x2="0%" y2="100%">',
-        f'      <stop offset="0%" stop-color="{t["surface"]}" stop-opacity="0.90" />',
+        f'      <stop offset="0%" stop-color="{t["surface"]}" stop-opacity="0.92" />',
         f'      <stop offset="100%" stop-color="{t["bg"]}" stop-opacity="0.98" />',
         "    </linearGradient>",
         '    <radialGradient id="hero-glow" cx="50%" cy="50%" r="50%">',
-        f'      <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.18" />',
+        f'      <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.16" />',
         f'      <stop offset="65%" stop-color="{t["primary"]}" stop-opacity="0.05" />',
         f'      <stop offset="100%" stop-color="{t["bg"]}" stop-opacity="0" />',
         "    </radialGradient>",
         '    <pattern id="hero-grid" width="36" height="36" patternUnits="userSpaceOnUse">',
         f'      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="{t["grid"]}" stroke-width="0.9" stroke-opacity="0.45" />',
         "    </pattern>",
+        '    <clipPath id="stage-clip">',
+        '      <rect x="16" y="44" width="384" height="260" rx="3" />',
+        "    </clipPath>",
         "  </defs>",
         "",
         f'  <rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18" fill="url(#hero-bg)" stroke="{t["border"]}" stroke-width="1.5" />',
         f'  <rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18" fill="url(#hero-grid)" />',
-        '  <circle cx="940" cy="175" r="240" fill="url(#hero-glow)">',
-        '    <animate attributeName="r" values="215;250;215" dur="6s" repeatCount="indefinite" />',
+        '  <circle cx="942" cy="190" r="245" fill="url(#hero-glow)">',
+        '    <animate attributeName="r" values="220;255;220" dur="6s" repeatCount="indefinite" />',
         "  </circle>",
         "",
         "  <!-- Subtle Circuit Traces -->",
-        f'  <path d="M 114 72 H 684 L 716 104 H 734" fill="none" stroke="{t["secondary"]}" stroke-width="1" opacity="0.28" />',
-        f'  <path d="M 526 296 H 684 L 716 264 H 734" fill="none" stroke="{t["secondary"]}" stroke-width="1" opacity="0.28" />',
-        f'  <circle cx="716" cy="104" r="2.5" fill="{t["accent"]}" opacity="0.85" />',
-        f'  <circle cx="716" cy="264" r="2.5" fill="{t["secondary"]}" opacity="0.85" />',
+        f'  <path d="M 114 86 H 684 L 716 118 H 734" fill="none" stroke="{t["secondary"]}" stroke-width="1" opacity="0.28" />',
+        f'  <path d="M 526 310 H 684 L 716 278 H 734" fill="none" stroke="{t["secondary"]}" stroke-width="1" opacity="0.28" />',
+        f'  <circle cx="716" cy="118" r="2.5" fill="{t["accent"]}" opacity="0.85" />',
+        f'  <circle cx="716" cy="278" r="2.5" fill="{t["secondary"]}" opacity="0.85" />',
         "",
         "  <!-- Unified Cyan/Blue HUD Corner Brackets -->",
         f'  <path d="M 18 42 V 18 H 42" fill="none" stroke="{t["accent"]}" stroke-width="1.8" stroke-linecap="round" opacity="0.75" />',
@@ -340,7 +591,7 @@ def render_hero(
         f'  <path d="M {w - 42} {h - 18} H {w - 18} V {h - 42}" fill="none" stroke="{t["secondary"]}" stroke-width="1.8" stroke-linecap="round" opacity="0.75" />',
         "",
         "  <!-- Monogram Emblem with Orbital Ring -->",
-        '  <g transform="translate(54, 44)">',
+        '  <g transform="translate(54, 58)">',
         f'    <circle cx="28" cy="28" r="31" fill="none" stroke="{t["accent"]}" stroke-width="1" stroke-dasharray="6 8" opacity="0.65">',
         '      <animateTransform attributeName="transform" type="rotate" from="0 28 28" to="360 28 28" dur="18s" repeatCount="indefinite" />',
         "    </circle>",
@@ -349,17 +600,17 @@ def render_hero(
         "  </g>",
         "",
         "  <!-- Identity -->",
-        f'  <text x="128" y="66" fill="{t["accent"]}" font-family="{FONT_MONO}" font-size="12" font-weight="600" letter-spacing="1.4">DEVELOPER UNIVERSE · @{esc(profile["username"])}</text>',
-        f'  <text x="128" y="92" fill="{t["text_secondary"]}" font-family="{FONT_SANS}" font-size="13.5">{esc(profile["location"])}</text>',
+        f'  <text x="128" y="80" fill="{t["accent"]}" font-family="{FONT_MONO}" font-size="12" font-weight="600" letter-spacing="1.4">DEVELOPER UNIVERSE · @{esc(profile["username"])}</text>',
+        f'  <text x="128" y="106" fill="{t["text_secondary"]}" font-family="{FONT_SANS}" font-size="13.5">{esc(profile["location"])}</text>',
         "",
-        f'  <text x="54" y="156" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="50" font-weight="700" letter-spacing="-0.8">{esc(profile["name"])}</text>',
-        f'  <rect x="54" y="168" width="128" height="3" rx="1.5" fill="url(#hero-accent)" />',
-        f'  <text x="54" y="202" fill="{t["secondary"]}" font-family="{FONT_SANS}" font-size="22" font-weight="600">{esc(profile["title"])}</text>',
-        f'  <text x="54" y="228" fill="{t["accent"]}" font-family="{FONT_SANS}" font-size="15.5" font-weight="500">{esc(specialties)}</text>',
-        f'  <text x="54" y="256" fill="{t["text_secondary"]}" font-family="{FONT_SANS}" font-size="14.5">{esc(profile["tagline"])}</text>',
+        f'  <text x="54" y="170" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="50" font-weight="700" letter-spacing="-0.8">{esc(profile["name"])}</text>',
+        f'  <rect x="54" y="182" width="128" height="3" rx="1.5" fill="url(#hero-accent)" />',
+        f'  <text x="54" y="216" fill="{t["secondary"]}" font-family="{FONT_SANS}" font-size="22" font-weight="600">{esc(profile["title"])}</text>',
+        f'  <text x="54" y="242" fill="{t["accent"]}" font-family="{FONT_SANS}" font-size="15.5" font-weight="500">{esc(specialties)}</text>',
+        f'  <text x="54" y="270" fill="{t["text_secondary"]}" font-family="{FONT_SANS}" font-size="14.5">{esc(profile["tagline"])}</text>',
         "",
         "  <!-- Chamfered HUD Status Bar -->",
-        '  <g transform="translate(54, 278)">',
+        '  <g transform="translate(54, 292)">',
         f'    <polygon points="8,0 462,0 470,8 470,26 462,34 8,34 0,26 0,8" fill="{t["surface_elevated"]}" stroke="{t["border"]}" stroke-width="1.2" />',
         f'    <rect x="0" y="7" width="3" height="20" fill="{t["accent"]}" />',
         f'    <circle cx="20" cy="17" r="4" fill="{t["accent"]}">',
@@ -368,33 +619,22 @@ def render_hero(
         f'    <text x="34" y="21" fill="{t["text_primary"]}" font-family="{FONT_MONO}" font-size="12.5">{esc(status_text)}</text>',
         "  </g>",
         "",
-        "  <!-- Right Holo-Stage: 1-BIT Floyd-Steinberg Stipple Morph -->",
-        '  <g transform="translate(734, 40)">',
-        f'    <polygon points="12,0 404,0 416,12 416,258 404,270 12,270 0,258 0,12" fill="url(#stage-bg)" stroke="{t["border"]}" stroke-width="1.4" />',
-        f'    <line x1="28" y1="0" x2="128" y2="0" stroke="{t["accent"]}" stroke-width="2.5" />',
-        f'    <line x1="288" y1="0" x2="388" y2="0" stroke="{t["accent"]}" stroke-width="2.5" />',
-        f'    <line x1="28" y1="270" x2="128" y2="270" stroke="{t["secondary"]}" stroke-width="2" />',
-        f'    <line x1="288" y1="270" x2="388" y2="270" stroke="{t["secondary"]}" stroke-width="2" />',
-        f'    <line x1="0" y1="36" x2="416" y2="36" stroke="{t["border"]}" stroke-width="1" />',
-        f'    <circle cx="22" cy="18" r="4" fill="{t["primary"]}" />',
-        f'    <circle cx="36" cy="18" r="4" fill="{t["secondary"]}" />',
-        f'    <circle cx="50" cy="18" r="4" fill="{t["accent"]}" />',
-        f'    <text x="70" y="22" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="11.5">VISUAL.MAP</text>',
-        f'    <rect x="314" y="9" width="84" height="18" rx="4" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1" />',
-        f'    <text x="356" y="21.5" text-anchor="middle" fill="{t["accent"]}" font-family="{FONT_MONO}" font-size="9.5">120x120 / 1-BIT</text>',
-        "",
-        "    <!-- 1-Bit Stippled Scenes: Linux -> DEV -> Python -->",
-    ]
-
-    parts.extend(_render_stipple_morph_scene(_stipple_linux(), 0, t, 118.0, 46.0))
-    parts.extend(_render_stipple_morph_scene(_stipple_dev(), 1, t, 118.0, 46.0))
-    parts.extend(_render_stipple_morph_scene(_stipple_python(), 2, t, 118.0, 46.0))
-
-    parts.extend([
-        "",
-        f'    <line x1="0" y1="236" x2="416" y2="236" stroke="{t["border"]}" stroke-width="1" />',
-        f'    <text x="208" y="256" text-anchor="middle" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10.5">FS/SERPENTINE · linux → dev &lt;/&gt; → python</text>',
+        "  <!-- Right Holo-Stage: VISUAL.MAP 1-BIT FS/SERPENTINE Morph -->",
+        '  <g transform="translate(734, 28)">',
+        f'    <rect x="0" y="0" width="416" height="324" rx="8" fill="url(#stage-bg)" stroke="{t["border"]}" stroke-width="1.4" />',
+        f'    <line x1="28" y1="0" x2="128" y2="0" stroke="{t["accent"]}" stroke-width="2" opacity="0.85" />',
+        f'    <line x1="288" y1="0" x2="388" y2="0" stroke="{t["accent"]}" stroke-width="2" opacity="0.85" />',
+        f'    <line x1="28" y1="324" x2="128" y2="324" stroke="{t["secondary"]}" stroke-width="1.8" opacity="0.75" />',
+        f'    <line x1="288" y1="324" x2="388" y2="324" stroke="{t["secondary"]}" stroke-width="1.8" opacity="0.75" />',
+        f'    <line x1="0" y1="34" x2="416" y2="34" stroke="{t["border"]}" stroke-width="1" />',
+        f'    <text x="16" y="22" fill="{t["accent"]}" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" letter-spacing="1.2">VISUAL.MAP</text>',
+        f'    <text x="400" y="22" text-anchor="end" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="10.5">{_GW}×{_GH} / 1-BIT</text>',
+        f'    <path d="M16 57V46h11M400 57V46h-11M16 289v11h11M400 289v11h-11" fill="none" stroke="{t["accent"]}" stroke-width="1.2" opacity="0.55" />',
+        '    <g clip-path="url(#stage-clip)" shape-rendering="crispEdges">',
+        *particle_lines,
+        "    </g>",
+        f'    <text x="24" y="314" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="9.5">PTS {_TARGET_PTS} · FS/SERPENTINE · LINUX → DEV → PYTHON</text>',
         "  </g>",
         "</svg>",
-    ])
+    ]
     return "\n".join(parts) + "\n"
