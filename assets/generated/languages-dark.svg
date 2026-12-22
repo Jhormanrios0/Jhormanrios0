@@ -1,97 +1,366 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 326" width="1200" height="326" role="img" aria-labelledby="svg-title svg-desc">
-  <title id="svg-title">Language Intelligence — Public Repository Distribution</title>
-  <desc id="svg-desc">Byte-share distribution across own non-fork, non-archived public GitHub repositories with animated loading bars.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Language Intelligence — Holographic Orbital Telemetry</title>
+  <desc id="svg-desc">Byte-share distribution across own non-fork, non-archived public GitHub repositories rendered as an animated orbital reactor and LED telemetry matrix.</desc>
 
   <defs>
     <linearGradient id="lang-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#080D15" />
       <stop offset="100%" stop-color="#101E30" />
     </linearGradient>
-    <pattern id="lang-grid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#162438" stroke-width="0.9" stroke-opacity="0.4" />
+    <linearGradient id="card-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#101E30" stop-opacity="0.94" />
+      <stop offset="100%" stop-color="#0B1625" stop-opacity="0.98" />
+    </linearGradient>
+    <radialGradient id="reactor-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.20" />
+      <stop offset="55%" stop-color="#2563EB" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#080D15" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="radar-sweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="bar-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="lang-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#162438" stroke-width="0.9" stroke-opacity="0.38" />
+    </pattern>
+    <pattern id="led-mask" width="14" height="8" patternUnits="userSpaceOnUse">
+      <rect x="12" y="0" width="2" height="8" fill="#14263D" opacity="0.88" />
     </pattern>
   </defs>
-  <rect x="2" y="2" width="1196" height="322" rx="18" fill="url(#lang-bg)" stroke="#243B55" stroke-width="1.5" />
-  <rect x="2" y="2" width="1196" height="322" rx="18" fill="url(#lang-grid)" />
-  <path d="M 18 38 V 18 H 38" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
-  <path d="M 1162 18 H 1182 V 38" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
-  <text x="44" y="46" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700">Language Intelligence</text>
-  <text x="1156" y="45" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">filter: own · non-fork · non-archived public repos</text>
-  <clipPath id="comp-clip"><rect x="44" y="66" width="1112" height="10" rx="5" /></clipPath>
-  <rect x="44" y="66" width="1112" height="10" rx="5" fill="#14263D" />
-  <g clip-path="url(#comp-clip)">
-    <rect x="44.0" y="66" width="945.0" height="10" fill="#22D3EE" />
-    <rect x="989.0" y="66" width="62.0" height="10" fill="#38BDF8" />
-    <rect x="1051.0" y="66" width="40.4" height="10" fill="#2563EB" />
-    <rect x="1091.3" y="66" width="23.9" height="10" fill="#0EA5E9" />
-    <rect x="1115.2" y="66" width="20.4" height="10" fill="#60A5FA" />
-    <rect x="1135.6" y="66" width="16.3" height="10" fill="#0284C7" />
-    <rect x="1152.0" y="66" width="3.0" height="10" fill="#93C5FD" />
-    <rect x="1155.0" y="66" width="3.0" height="10" fill="#94A3B8" />
+
+  <!-- Unified Outer Chassis -->
+  <rect x="2" y="2" width="1196" height="636" rx="18" fill="url(#lang-bg)" stroke="#243B55" stroke-width="1.5" />
+  <rect x="2" y="2" width="1196" height="636" rx="18" fill="url(#lang-grid)" />
+  <ellipse cx="265" cy="336" rx="290" ry="250" fill="url(#reactor-glow)">
+    <animate attributeName="opacity" values="0.65;1;0.65" dur="5.8s" repeatCount="indefinite" />
+  </ellipse>
+
+  <!-- 4-Corner HUD L-Brackets -->
+  <path d="M 18 44 V 18 H 44" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" opacity="0.78" />
+  <path d="M 1156 18 H 1182 V 44" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" opacity="0.78" />
+  <path d="M 18 596 V 622 H 44" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity="0.78" />
+  <path d="M 1156 622 H 1182 V 596" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity="0.78" />
+
+  <!-- Header -->
+  <text x="36" y="36" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="600" letter-spacing="1.4">CODEBASE TELEMETRY · PUBLIC REPOSITORY VOLUME</text>
+  <text x="36" y="70" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="-0.4">Language Intelligence</text>
+  <text x="36" y="92" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5">Verified byte distribution across own non-fork, non-archived repositories</text>
+
+  <!-- Header Live Telemetry Pill -->
+  <rect x="868" y="26" width="300" height="38" rx="9" fill="#101E30" stroke="#243B55" stroke-width="1.2" />
+  <circle cx="890" cy="45" r="4.2" fill="#22D3EE">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.1s" repeatCount="indefinite" />
+  </circle>
+  <text x="906" y="49.5" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" letter-spacing="0.4">31 REPOS · 12.9 MB TOTAL</text>
+
+  <!-- Left Zone: Holographic Orbital Reactor Chamber -->
+  <polygon points="46,112 484,112 498,126 498,546 484,560 46,560 32,546 32,126" fill="url(#card-bg)" stroke="#243B55" stroke-width="1.4" />
+  <line x1="54" y1="112" x2="476" y2="112" stroke="#22D3EE" stroke-width="1.4" opacity="0.35" />
+  <rect x="54" y="110.5" width="66" height="3" rx="1.5" fill="#22D3EE">
+    <animate attributeName="x" values="54;410;54" dur="5.6s" repeatCount="indefinite" />
+  </rect>
+  <text x="52" y="138" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" letter-spacing="1.2">ORBITAL SPECTRUM CORE</text>
+  <circle cx="368" cy="134" r="3" fill="#22D3EE"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" repeatCount="indefinite" /></circle>
+  <text x="478" y="138" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" letter-spacing="0.8">LIVE TELEMETRY</text>
+
+  <!-- Rotating Outer Dashed Halo (r=182) -->
+  <circle cx="265" cy="336" r="182" fill="none" stroke="#243B55" stroke-width="1.4" stroke-dasharray="10 14" opacity="0.85">
+    <animateTransform attributeName="transform" type="rotate" from="0 265 336" to="360 265 336" dur="48s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Calibration Compass Ring (r=174, 72 radial ticks) -->
+  <path d="M279.8,166.6L280.2,162.7 M294.5,168.6L295.2,164.6 M309.0,171.8L310.0,167.9 M323.1,176.3L324.5,172.5 M336.8,181.9L338.5,178.3 M362.5,196.7L364.8,193.5 M374.3,205.8L376.8,202.7 M385.2,215.8L388.0,213.0 M395.2,226.7L398.3,224.2 M404.3,238.5L407.5,236.2 M419.1,264.2L422.7,262.5 M424.7,277.9L428.5,276.5 M429.2,292.0L433.1,291.0 M432.4,306.5L436.4,305.8 M434.4,321.2L438.3,320.8 M434.4,350.8L438.3,351.2 M432.4,365.5L436.4,366.2 M429.2,380.0L433.1,381.0 M424.7,394.1L428.5,395.5 M419.1,407.8L422.7,409.5 M404.3,433.5L407.5,435.8 M395.2,445.3L398.3,447.8 M385.2,456.2L388.0,459.0 M374.3,466.2L376.8,469.3 M362.5,475.3L364.8,478.5 M336.8,490.1L338.5,493.7 M323.1,495.7L324.5,499.5 M309.0,500.2L310.0,504.1 M294.5,503.4L295.2,507.4 M279.8,505.4L280.2,509.3 M250.2,505.4L249.8,509.3 M235.5,503.4L234.8,507.4 M221.0,500.2L220.0,504.1 M206.9,495.7L205.5,499.5 M193.2,490.1L191.5,493.7 M167.5,475.3L165.2,478.5 M155.7,466.2L153.2,469.3 M144.8,456.2L142.0,459.0 M134.8,445.3L131.7,447.8 M125.7,433.5L122.5,435.8 M110.9,407.8L107.3,409.5 M105.3,394.1L101.5,395.5 M100.8,380.0L96.9,381.0 M97.6,365.5L93.6,366.2 M95.6,350.8L91.7,351.2 M95.6,321.2L91.7,320.8 M97.6,306.5L93.6,305.8 M100.8,292.0L96.9,291.0 M105.3,277.9L101.5,276.5 M110.9,264.2L107.3,262.5 M125.7,238.5L122.5,236.2 M134.8,226.7L131.7,224.2 M144.8,215.8L142.0,213.0 M155.7,205.8L153.2,202.7 M167.5,196.7L165.2,193.5 M193.2,181.9L191.5,178.3 M206.9,176.3L205.5,172.5 M221.0,171.8L220.0,167.9 M235.5,168.6L234.8,164.6 M250.2,166.6L249.8,162.7" fill="none" stroke="#243B55" stroke-width="1" opacity="0.8" />
+  <path d="M265.0,170.0L265.0,162.0 M348.0,192.2L352.0,185.3 M408.8,253.0L415.7,249.0 M431.0,336.0L439.0,336.0 M408.8,419.0L415.7,423.0 M348.0,479.8L352.0,486.7 M265.0,502.0L265.0,510.0 M182.0,479.8L178.0,486.7 M121.2,419.0L114.3,423.0 M99.0,336.0L91.0,336.0 M121.2,253.0L114.3,249.0 M182.0,192.2L178.0,185.3" fill="none" stroke="#22D3EE" stroke-width="1.5" opacity="0.72" />
+
+  <!-- Continuous Radar Sweep Sector -->
+  <g>
+    <path d="M 265 336 L 265 182 A 154 154 0 0 1 359.8 214.6 Z" fill="url(#radar-sweep)" />
+    <animateTransform attributeName="transform" type="rotate" from="0 265 336" to="360 265 336" dur="9s" repeatCount="indefinite" />
   </g>
-  <rect x="44" y="94" width="540" height="40" rx="8" fill="#101E30" stroke="#243B55" stroke-width="1" />
-  <circle cx="60" cy="109" r="3.5" fill="#22D3EE" />
-  <text x="72" y="113" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">JavaScript</text>
-  <text x="566" y="113" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">85.0% · 10.9 MB</text>
-  <rect x="62" y="121" width="504" height="6" rx="3" fill="#14263D" />
-  <rect x="62" y="121" width="0" height="6" rx="3" fill="#22D3EE">
-    <animate attributeName="width" from="0" to="428.3" dur="0.95s" begin="0.00s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+
+  <!-- Segmented Donut Track -->
+  <circle cx="265" cy="336" r="134" fill="none" stroke="#14263D" stroke-width="22" />
+  <!-- Segmented True-Proportion Data Donut -->
+  <g transform="rotate(-90 265 336)">
+    <circle cx="265" cy="336" r="134" fill="none" stroke="#22D3EE" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="0.00">
+      <animate attributeName="stroke-dasharray" from="0 841.95" to="701.53 140.41" dur="1.0s" begin="0s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+    </circle>
+    <circle cx="265" cy="336" r="134" fill="none" stroke="#38BDF8" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-704.53">
+      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;43.96 797.99" keyTimes="0;0.091;1" dur="1.10s" begin="0s" fill="freeze" />
+    </circle>
+    <circle cx="265" cy="336" r="134" fill="none" stroke="#34D399" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-751.49">
+      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;27.57 814.38" keyTimes="0;0.167;1" dur="1.20s" begin="0s" fill="freeze" />
+    </circle>
+    <circle cx="265" cy="336" r="134" fill="none" stroke="#A855F7" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-782.06">
+      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;15.07 826.87" keyTimes="0;0.231;1" dur="1.30s" begin="0s" fill="freeze" />
+    </circle>
+    <circle cx="265" cy="336" r="134" fill="none" stroke="#F59E0B" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-800.13">
+      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;12.45 829.50" keyTimes="0;0.286;1" dur="1.40s" begin="0s" fill="freeze" />
+    </circle>
+    <circle cx="265" cy="336" r="134" fill="none" stroke="#3B82F6" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-815.58">
+      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;9.37 832.58" keyTimes="0;0.333;1" dur="1.50s" begin="0s" fill="freeze" />
+    </circle>
+    <circle cx="265" cy="336" r="134" fill="none" stroke="#F472B6" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-827.95">
+      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;4.00 837.95" keyTimes="0;0.375;1" dur="1.60s" begin="0s" fill="freeze" />
+    </circle>
+    <circle cx="265" cy="336" r="134" fill="none" stroke="#94A3B8" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-834.95">
+      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;4.00 837.95" keyTimes="0;0.412;1" dur="1.70s" begin="0s" fill="freeze" />
+    </circle>
+  </g>
+
+  <!-- Counter-Rotating Inner Gimbal Ring -->
+  <circle cx="265" cy="336" r="102" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-dasharray="38 16 12 16" opacity="0.7">
+    <animateTransform attributeName="transform" type="rotate" from="360 265 336" to="0 265 336" dur="22s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Orbiting Language Satellite Beacons -->
+  <g>
+    <path d="M 241 173.8 A 164 164 0 0 1 265 172" fill="none" stroke="#22D3EE" stroke-width="1.6" stroke-linecap="round" opacity="0.55" />
+    <circle cx="265" cy="172" r="6.5" fill="none" stroke="#22D3EE" stroke-width="1" opacity="0.45" />
+    <circle cx="265" cy="172" r="3.6" fill="#22D3EE" />
+    <animateTransform attributeName="transform" type="rotate" from="0 265 336" to="360 265 336" dur="14s" repeatCount="indefinite" />
+  </g>
+  <g>
+    <path d="M 241 173.8 A 164 164 0 0 1 265 172" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" opacity="0.55" />
+    <circle cx="265" cy="172" r="6.5" fill="none" stroke="#38BDF8" stroke-width="1" opacity="0.45" />
+    <circle cx="265" cy="172" r="3.6" fill="#38BDF8" />
+    <animateTransform attributeName="transform" type="rotate" from="90 265 336" to="450 265 336" dur="19s" repeatCount="indefinite" />
+  </g>
+  <g>
+    <path d="M 241 173.8 A 164 164 0 0 1 265 172" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" opacity="0.55" />
+    <circle cx="265" cy="172" r="6.5" fill="none" stroke="#34D399" stroke-width="1" opacity="0.45" />
+    <circle cx="265" cy="172" r="3.6" fill="#34D399" />
+    <animateTransform attributeName="transform" type="rotate" from="180 265 336" to="540 265 336" dur="25s" repeatCount="indefinite" />
+  </g>
+  <g>
+    <path d="M 241 173.8 A 164 164 0 0 1 265 172" fill="none" stroke="#A855F7" stroke-width="1.6" stroke-linecap="round" opacity="0.55" />
+    <circle cx="265" cy="172" r="6.5" fill="none" stroke="#A855F7" stroke-width="1" opacity="0.45" />
+    <circle cx="265" cy="172" r="3.6" fill="#A855F7" />
+    <animateTransform attributeName="transform" type="rotate" from="270 265 336" to="630 265 336" dur="31s" repeatCount="indefinite" />
+  </g>
+
+  <!-- Center Core Readout Shield -->
+  <circle cx="265" cy="336" r="82" fill="#091220" stroke="#243B55" stroke-width="1.4" />
+  <circle cx="265" cy="336" r="74" fill="none" stroke="#22D3EE" stroke-width="1" stroke-dasharray="4 6" opacity="0.45" />
+  <text x="265" y="302" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.4">DOMINANT</text>
+  <text x="265" y="339" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="700">85.0%</text>
+  <text x="265" y="361" text-anchor="middle" fill="#22D3EE" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">JavaScript</text>
+  <text x="265" y="381" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">12.9 MB · 8 LANGS</text>
+  <text x="52" y="544" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">DONUT: LINEAR SHARE</text>
+  <text x="478" y="544" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">BARS: √ PERCEPTUAL SCALE</text>
+
+  <!-- Central PCB Data Conduit -->
+  <line x1="498" y1="216" x2="526" y2="216" stroke="#243B55" stroke-width="2.2" />
+  <line x1="498" y1="216" x2="526" y2="216" stroke="#22D3EE" stroke-width="1.4" opacity="0.55" />
+  <circle cx="498" cy="216" r="2.6" fill="#22D3EE"><animate attributeName="cx" values="498;526" dur="2.2s" begin="0.00s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.2s" begin="0.00s" repeatCount="indefinite" /></circle>
+  <line x1="498" y1="336" x2="526" y2="336" stroke="#243B55" stroke-width="2.2" />
+  <line x1="498" y1="336" x2="526" y2="336" stroke="#38BDF8" stroke-width="1.4" opacity="0.55" />
+  <circle cx="498" cy="336" r="2.6" fill="#38BDF8"><animate attributeName="cx" values="498;526" dur="2.5s" begin="0.45s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.5s" begin="0.45s" repeatCount="indefinite" /></circle>
+  <line x1="498" y1="456" x2="526" y2="456" stroke="#243B55" stroke-width="2.2" />
+  <line x1="498" y1="456" x2="526" y2="456" stroke="#22D3EE" stroke-width="1.4" opacity="0.55" />
+  <circle cx="498" cy="456" r="2.6" fill="#22D3EE"><animate attributeName="cx" values="498;526" dur="2.8s" begin="0.90s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.8s" begin="0.90s" repeatCount="indefinite" /></circle>
+
+  <!-- Right Zone: Animated Language Telemetry Matrix -->
+  <polygon points="540,112 1154,112 1168,126 1168,546 1154,560 540,560 526,546 526,126" fill="url(#card-bg)" stroke="#243B55" stroke-width="1.4" />
+  <line x1="548" y1="112" x2="1146" y2="112" stroke="#38BDF8" stroke-width="1.4" opacity="0.35" />
+  <rect x="548" y="110.5" width="66" height="3" rx="1.5" fill="#38BDF8">
+    <animate attributeName="x" values="548;1080;548" dur="6.2s" repeatCount="indefinite" />
   </rect>
-  <rect x="44" y="144" width="540" height="40" rx="8" fill="#101E30" stroke="#243B55" stroke-width="1" />
-  <circle cx="60" cy="159" r="3.5" fill="#38BDF8" />
-  <text x="72" y="163" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Jupyter Notebook</text>
-  <text x="566" y="163" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">5.6% · 717.4 KB</text>
-  <rect x="62" y="171" width="504" height="6" rx="3" fill="#14263D" />
-  <rect x="62" y="171" width="0" height="6" rx="3" fill="#38BDF8">
-    <animate attributeName="width" from="0" to="28.1" dur="0.95s" begin="0.12s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
-  </rect>
-  <rect x="44" y="194" width="540" height="40" rx="8" fill="#101E30" stroke="#243B55" stroke-width="1" />
-  <circle cx="60" cy="209" r="3.5" fill="#2563EB" />
-  <text x="72" y="213" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Vue</text>
-  <text x="566" y="213" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">3.6% · 467.0 KB</text>
-  <rect x="62" y="221" width="504" height="6" rx="3" fill="#14263D" />
-  <rect x="62" y="221" width="0" height="6" rx="3" fill="#2563EB">
-    <animate attributeName="width" from="0" to="18.3" dur="0.95s" begin="0.24s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
-  </rect>
-  <rect x="44" y="244" width="540" height="40" rx="8" fill="#101E30" stroke="#243B55" stroke-width="1" />
-  <circle cx="60" cy="259" r="3.5" fill="#0EA5E9" />
-  <text x="72" y="263" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">CSS</text>
-  <text x="566" y="263" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">2.1% · 276.1 KB</text>
-  <rect x="62" y="271" width="504" height="6" rx="3" fill="#14263D" />
-  <rect x="62" y="271" width="0" height="6" rx="3" fill="#0EA5E9">
-    <animate attributeName="width" from="0" to="10.8" dur="0.95s" begin="0.36s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
-  </rect>
-  <rect x="616" y="94" width="540" height="40" rx="8" fill="#101E30" stroke="#243B55" stroke-width="1" />
-  <circle cx="632" cy="109" r="3.5" fill="#60A5FA" />
-  <text x="644" y="113" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">HTML</text>
-  <text x="1138" y="113" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">1.8% · 236.0 KB</text>
-  <rect x="634" y="121" width="504" height="6" rx="3" fill="#14263D" />
-  <rect x="634" y="121" width="0" height="6" rx="3" fill="#60A5FA">
-    <animate attributeName="width" from="0" to="9.2" dur="0.95s" begin="0.48s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
-  </rect>
-  <rect x="616" y="144" width="540" height="40" rx="8" fill="#101E30" stroke="#243B55" stroke-width="1" />
-  <circle cx="632" cy="159" r="3.5" fill="#0284C7" />
-  <text x="644" y="163" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Python</text>
-  <text x="1138" y="163" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">1.5% · 189.0 KB</text>
-  <rect x="634" y="171" width="504" height="6" rx="3" fill="#14263D" />
-  <rect x="634" y="171" width="0" height="6" rx="3" fill="#0284C7">
-    <animate attributeName="width" from="0" to="7.4" dur="0.95s" begin="0.60s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
-  </rect>
-  <rect x="616" y="194" width="540" height="40" rx="8" fill="#101E30" stroke="#243B55" stroke-width="1" />
-  <circle cx="632" cy="209" r="3.5" fill="#93C5FD" />
-  <text x="644" y="213" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">TypeScript</text>
-  <text x="1138" y="213" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">0.2% · 29.5 KB</text>
-  <rect x="634" y="221" width="504" height="6" rx="3" fill="#14263D" />
-  <rect x="634" y="221" width="0" height="6" rx="3" fill="#93C5FD">
-    <animate attributeName="width" from="0" to="6.0" dur="0.95s" begin="0.72s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
-  </rect>
-  <rect x="616" y="244" width="540" height="40" rx="8" fill="#101E30" stroke="#243B55" stroke-width="1" />
-  <circle cx="632" cy="259" r="3.5" fill="#94A3B8" />
-  <text x="644" y="263" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">PLpgSQL</text>
-  <text x="1138" y="263" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5">0.1% · 16.1 KB</text>
-  <rect x="634" y="271" width="504" height="6" rx="3" fill="#14263D" />
-  <rect x="634" y="271" width="0" height="6" rx="3" fill="#94A3B8">
-    <animate attributeName="width" from="0" to="6.0" dur="0.95s" begin="0.84s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
-  </rect>
-  <text x="44" y="308" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">Analyzed 31 repositories (12.9 MB total). Byte share reflects repo volume, not skill level.</text>
+
+  <!-- Composite Linear Spectrum Ribbon -->
+  <clipPath id="ribbon-clip"><rect x="546" y="128" width="602" height="14" rx="7" /></clipPath>
+  <rect x="546" y="128" width="602" height="14" rx="7" fill="#0B1626" />
+  <g clip-path="url(#ribbon-clip)">
+    <rect x="546.0" y="128" width="505.8" height="14" fill="#22D3EE" />
+    <rect x="1051.8" y="128" width="33.6" height="14" fill="#38BDF8" />
+    <rect x="1085.3" y="128" width="21.9" height="14" fill="#34D399" />
+    <rect x="1107.2" y="128" width="12.9" height="14" fill="#A855F7" />
+    <rect x="1120.1" y="128" width="11.0" height="14" fill="#F59E0B" />
+    <rect x="1131.2" y="128" width="8.8" height="14" fill="#3B82F6" />
+    <rect x="1140.0" y="128" width="4.0" height="14" fill="#F472B6" />
+    <rect x="1144.0" y="128" width="4.0" height="14" fill="#94A3B8" />
+    <rect x="456" y="128" width="90" height="14" fill="url(#bar-shimmer)">
+      <animate attributeName="x" values="456;1150" dur="3.8s" repeatCount="indefinite" />
+    </rect>
+  </g>
+
+  <!-- Row 01: JavaScript -->
+  <clipPath id="bar-clip-0"><rect x="620" y="182" width="475.7" height="8" rx="4" /></clipPath>
+  <rect x="546" y="154" width="602" height="42" rx="8" fill="#14263D" stroke="#243B55" stroke-width="1" />
+  <rect x="546" y="162" width="3" height="26" rx="1.5" fill="#22D3EE" />
+  <rect x="556" y="164" width="26" height="22" rx="5" fill="#0B1626" stroke="#22D3EE" stroke-width="0.9" stroke-opacity="0.65" />
+  <text x="569" y="179" text-anchor="middle" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">01</text>
+  <rect x="589" y="164" width="22" height="22" rx="5" fill="#0B1626" stroke="#243B55" stroke-width="0.7" />
+  <g transform="translate(592, 167)"><rect x="0" y="0" width="16" height="16" rx="3" fill="#22D3EE" /><text x="8" y="11.5" text-anchor="middle" fill="#0F172A" font-family="ui-monospace, monospace" font-size="8.6" font-weight="800">JS</text></g>
+  <text x="620" y="174" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">JavaScript</text>
+  <text x="1136" y="174" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5"><tspan fill="#22D3EE" font-weight="700">85.0%</tspan> <tspan fill="#94A3B8">· 10.9 MB</tspan></text>
+  <rect x="620" y="182" width="516" height="8" rx="4" fill="#0B1626" />
+  <g clip-path="url(#bar-clip-0)">
+    <rect x="620" y="182" width="0" height="8" rx="4" fill="#22D3EE">
+      <animate attributeName="width" from="0" to="475.7" dur="1.05s" begin="0.00s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+    </rect>
+    <rect x="560" y="182" width="56" height="8" fill="url(#bar-shimmer)">
+      <animate attributeName="x" values="560;1140" dur="3.4s" begin="1.00s" repeatCount="indefinite" />
+    </rect>
+  </g>
+  <rect x="620" y="182" width="516" height="8" rx="4" fill="url(#led-mask)" />
+
+  <!-- Row 02: Jupyter Notebook -->
+  <clipPath id="bar-clip-1"><rect x="620" y="231" width="121.9" height="8" rx="4" /></clipPath>
+  <rect x="546" y="203" width="602" height="42" rx="8" fill="#14263D" stroke="#243B55" stroke-width="1" />
+  <rect x="546" y="211" width="3" height="26" rx="1.5" fill="#38BDF8" />
+  <rect x="556" y="213" width="26" height="22" rx="5" fill="#0B1626" stroke="#38BDF8" stroke-width="0.9" stroke-opacity="0.65" />
+  <text x="569" y="228" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">02</text>
+  <rect x="589" y="213" width="22" height="22" rx="5" fill="#0B1626" stroke="#243B55" stroke-width="0.7" />
+  <g transform="translate(592, 216)"><ellipse cx="8" cy="8" rx="6.2" ry="3.2" fill="none" stroke="#38BDF8" stroke-width="1.3" /><circle cx="8" cy="8" r="2" fill="#38BDF8" /><circle cx="3.2" cy="3.2" r="1.3" fill="#38BDF8" /><circle cx="12.8" cy="12.8" r="1.3" fill="#38BDF8" /></g>
+  <text x="620" y="223" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Jupyter Notebook</text>
+  <text x="1136" y="223" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5"><tspan fill="#38BDF8" font-weight="700">5.6%</tspan> <tspan fill="#94A3B8">· 717.4 KB</tspan></text>
+  <rect x="620" y="231" width="516" height="8" rx="4" fill="#0B1626" />
+  <g clip-path="url(#bar-clip-1)">
+    <rect x="620" y="231" width="0" height="8" rx="4" fill="#38BDF8">
+      <animate attributeName="width" from="0" to="121.9" dur="1.05s" begin="0.09s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+    </rect>
+    <rect x="560" y="231" width="56" height="8" fill="url(#bar-shimmer)">
+      <animate attributeName="x" values="560;1140" dur="3.4s" begin="1.35s" repeatCount="indefinite" />
+    </rect>
+  </g>
+  <rect x="620" y="231" width="516" height="8" rx="4" fill="url(#led-mask)" />
+
+  <!-- Row 03: Vue -->
+  <clipPath id="bar-clip-2"><rect x="620" y="280" width="98.3" height="8" rx="4" /></clipPath>
+  <rect x="546" y="252" width="602" height="42" rx="8" fill="#14263D" stroke="#243B55" stroke-width="1" />
+  <rect x="546" y="260" width="3" height="26" rx="1.5" fill="#34D399" />
+  <rect x="556" y="262" width="26" height="22" rx="5" fill="#0B1626" stroke="#34D399" stroke-width="0.9" stroke-opacity="0.65" />
+  <text x="569" y="277" text-anchor="middle" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">03</text>
+  <rect x="589" y="262" width="22" height="22" rx="5" fill="#0B1626" stroke="#243B55" stroke-width="0.7" />
+  <g transform="translate(592, 265)"><polygon points="1,2 8,14 15,2 12,2 8,9 4,2" fill="#34D399" /><polygon points="4.5,2 8,8 11.5,2 9.5,2 8,4.6 6.5,2" fill="#1E293B" opacity="0.7" /></g>
+  <text x="620" y="272" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Vue</text>
+  <text x="1136" y="272" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5"><tspan fill="#34D399" font-weight="700">3.6%</tspan> <tspan fill="#94A3B8">· 467.0 KB</tspan></text>
+  <rect x="620" y="280" width="516" height="8" rx="4" fill="#0B1626" />
+  <g clip-path="url(#bar-clip-2)">
+    <rect x="620" y="280" width="0" height="8" rx="4" fill="#34D399">
+      <animate attributeName="width" from="0" to="98.3" dur="1.05s" begin="0.18s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+    </rect>
+    <rect x="560" y="280" width="56" height="8" fill="url(#bar-shimmer)">
+      <animate attributeName="x" values="560;1140" dur="3.4s" begin="1.70s" repeatCount="indefinite" />
+    </rect>
+  </g>
+  <rect x="620" y="280" width="516" height="8" rx="4" fill="url(#led-mask)" />
+
+  <!-- Row 04: CSS -->
+  <clipPath id="bar-clip-3"><rect x="620" y="329" width="75.6" height="8" rx="4" /></clipPath>
+  <rect x="546" y="301" width="602" height="42" rx="8" fill="#14263D" stroke="#243B55" stroke-width="1" />
+  <rect x="546" y="309" width="3" height="26" rx="1.5" fill="#A855F7" />
+  <rect x="556" y="311" width="26" height="22" rx="5" fill="#0B1626" stroke="#A855F7" stroke-width="0.9" stroke-opacity="0.65" />
+  <text x="569" y="326" text-anchor="middle" fill="#A855F7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">04</text>
+  <rect x="589" y="311" width="22" height="22" rx="5" fill="#0B1626" stroke="#243B55" stroke-width="0.7" />
+  <g transform="translate(592, 314)"><polygon points="2,1 14,1 13,13 8,15 3,13" fill="#A855F7" /><path d="M11 4.5 H5.3 L5.6 6.5 H10.6 L10.2 10.6 L8 11.5 L5.8 10.6 L5.6 9" fill="none" stroke="#FFFFFF" stroke-width="1.2" /></g>
+  <text x="620" y="321" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">CSS</text>
+  <text x="1136" y="321" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5"><tspan fill="#A855F7" font-weight="700">2.1%</tspan> <tspan fill="#94A3B8">· 276.1 KB</tspan></text>
+  <rect x="620" y="329" width="516" height="8" rx="4" fill="#0B1626" />
+  <g clip-path="url(#bar-clip-3)">
+    <rect x="620" y="329" width="0" height="8" rx="4" fill="#A855F7">
+      <animate attributeName="width" from="0" to="75.6" dur="1.05s" begin="0.27s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+    </rect>
+    <rect x="560" y="329" width="56" height="8" fill="url(#bar-shimmer)">
+      <animate attributeName="x" values="560;1140" dur="3.4s" begin="2.05s" repeatCount="indefinite" />
+    </rect>
+  </g>
+  <rect x="620" y="329" width="516" height="8" rx="4" fill="url(#led-mask)" />
+
+  <!-- Row 05: HTML -->
+  <clipPath id="bar-clip-4"><rect x="620" y="378" width="69.9" height="8" rx="4" /></clipPath>
+  <rect x="546" y="350" width="602" height="42" rx="8" fill="#14263D" stroke="#243B55" stroke-width="1" />
+  <rect x="546" y="358" width="3" height="26" rx="1.5" fill="#F59E0B" />
+  <rect x="556" y="360" width="26" height="22" rx="5" fill="#0B1626" stroke="#F59E0B" stroke-width="0.9" stroke-opacity="0.65" />
+  <text x="569" y="375" text-anchor="middle" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">05</text>
+  <rect x="589" y="360" width="22" height="22" rx="5" fill="#0B1626" stroke="#243B55" stroke-width="0.7" />
+  <g transform="translate(592, 363)"><polygon points="2,1 14,1 13,13 8,15 3,13" fill="#F59E0B" /><path d="M5 4.5 H11 L10.7 6.5 H6.8 L7 8.5 H10.5 L10 11.5 L8 12.2 L6 11.5 L5.8 9.8" fill="none" stroke="#FFFFFF" stroke-width="1.2" /></g>
+  <text x="620" y="370" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">HTML</text>
+  <text x="1136" y="370" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5"><tspan fill="#F59E0B" font-weight="700">1.8%</tspan> <tspan fill="#94A3B8">· 236.0 KB</tspan></text>
+  <rect x="620" y="378" width="516" height="8" rx="4" fill="#0B1626" />
+  <g clip-path="url(#bar-clip-4)">
+    <rect x="620" y="378" width="0" height="8" rx="4" fill="#F59E0B">
+      <animate attributeName="width" from="0" to="69.9" dur="1.05s" begin="0.36s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+    </rect>
+    <rect x="560" y="378" width="56" height="8" fill="url(#bar-shimmer)">
+      <animate attributeName="x" values="560;1140" dur="3.4s" begin="2.40s" repeatCount="indefinite" />
+    </rect>
+  </g>
+  <rect x="620" y="378" width="516" height="8" rx="4" fill="url(#led-mask)" />
+
+  <!-- Row 06: Python -->
+  <clipPath id="bar-clip-5"><rect x="620" y="427" width="62.5" height="8" rx="4" /></clipPath>
+  <rect x="546" y="399" width="602" height="42" rx="8" fill="#14263D" stroke="#243B55" stroke-width="1" />
+  <rect x="546" y="407" width="3" height="26" rx="1.5" fill="#3B82F6" />
+  <rect x="556" y="409" width="26" height="22" rx="5" fill="#0B1626" stroke="#3B82F6" stroke-width="0.9" stroke-opacity="0.65" />
+  <text x="569" y="424" text-anchor="middle" fill="#3B82F6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">06</text>
+  <rect x="589" y="409" width="22" height="22" rx="5" fill="#0B1626" stroke="#243B55" stroke-width="0.7" />
+  <g transform="translate(592, 412)"><path d="M8 1.5 C5 1.5 5 3.5 5 5.5 H9 V6.5 H4 C2.5 6.5 2 8 2 9.5 C2 11 2.5 12.5 4 12.5 H5.5 V10.5 C5.5 9 6.5 8 8 8 H10.5 C11.8 8 12.5 7 12.5 5.5 V3.5 C12.5 2 11 1.5 8 1.5 Z" fill="#3B82F6" /><path d="M8 14.5 C11 14.5 11 12.5 11 10.5 H7 V9.5 H12 C13.5 9.5 14 8 14 6.5 C14 5 13.5 3.5 12 3.5 H10.5 V5.5 C10.5 7 9.5 8 8 8 H5.5 C4.2 8 3.5 9 3.5 10.5 V12.5 C3.5 14 5 14.5 8 14.5 Z" fill="#FACC15" opacity="0.9" /></g>
+  <text x="620" y="419" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Python</text>
+  <text x="1136" y="419" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5"><tspan fill="#3B82F6" font-weight="700">1.5%</tspan> <tspan fill="#94A3B8">· 189.0 KB</tspan></text>
+  <rect x="620" y="427" width="516" height="8" rx="4" fill="#0B1626" />
+  <g clip-path="url(#bar-clip-5)">
+    <rect x="620" y="427" width="0" height="8" rx="4" fill="#3B82F6">
+      <animate attributeName="width" from="0" to="62.5" dur="1.05s" begin="0.45s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+    </rect>
+    <rect x="560" y="427" width="56" height="8" fill="url(#bar-shimmer)">
+      <animate attributeName="x" values="560;1140" dur="3.4s" begin="2.75s" repeatCount="indefinite" />
+    </rect>
+  </g>
+  <rect x="620" y="427" width="516" height="8" rx="4" fill="url(#led-mask)" />
+
+  <!-- Row 07: TypeScript -->
+  <clipPath id="bar-clip-6"><rect x="620" y="476" width="24.7" height="8" rx="4" /></clipPath>
+  <rect x="546" y="448" width="602" height="42" rx="8" fill="#14263D" stroke="#243B55" stroke-width="1" />
+  <rect x="546" y="456" width="3" height="26" rx="1.5" fill="#F472B6" />
+  <rect x="556" y="458" width="26" height="22" rx="5" fill="#0B1626" stroke="#F472B6" stroke-width="0.9" stroke-opacity="0.65" />
+  <text x="569" y="473" text-anchor="middle" fill="#F472B6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">07</text>
+  <rect x="589" y="458" width="22" height="22" rx="5" fill="#0B1626" stroke="#243B55" stroke-width="0.7" />
+  <g transform="translate(592, 461)"><rect x="0" y="0" width="16" height="16" rx="3" fill="#F472B6" /><text x="8" y="11.5" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="8.6" font-weight="800">TS</text></g>
+  <text x="620" y="468" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">TypeScript</text>
+  <text x="1136" y="468" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5"><tspan fill="#F472B6" font-weight="700">0.2%</tspan> <tspan fill="#94A3B8">· 29.5 KB</tspan></text>
+  <rect x="620" y="476" width="516" height="8" rx="4" fill="#0B1626" />
+  <g clip-path="url(#bar-clip-6)">
+    <rect x="620" y="476" width="0" height="8" rx="4" fill="#F472B6">
+      <animate attributeName="width" from="0" to="24.7" dur="1.05s" begin="0.54s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+    </rect>
+    <rect x="560" y="476" width="56" height="8" fill="url(#bar-shimmer)">
+      <animate attributeName="x" values="560;1140" dur="3.4s" begin="3.10s" repeatCount="indefinite" />
+    </rect>
+  </g>
+  <rect x="620" y="476" width="516" height="8" rx="4" fill="url(#led-mask)" />
+
+  <!-- Row 08: PLpgSQL -->
+  <clipPath id="bar-clip-7"><rect x="620" y="525" width="18.3" height="8" rx="4" /></clipPath>
+  <rect x="546" y="497" width="602" height="42" rx="8" fill="#14263D" stroke="#243B55" stroke-width="1" />
+  <rect x="546" y="505" width="3" height="26" rx="1.5" fill="#94A3B8" />
+  <rect x="556" y="507" width="26" height="22" rx="5" fill="#0B1626" stroke="#94A3B8" stroke-width="0.9" stroke-opacity="0.65" />
+  <text x="569" y="522" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">08</text>
+  <rect x="589" y="507" width="22" height="22" rx="5" fill="#0B1626" stroke="#243B55" stroke-width="0.7" />
+  <g transform="translate(592, 510)"><ellipse cx="8" cy="4" rx="5.2" ry="2.1" fill="none" stroke="#94A3B8" stroke-width="1.3" /><path d="M2.8 4 V12 C2.8 13.1 5.1 14.1 8 14.1 C10.9 14.1 13.2 13.1 13.2 12 V4" fill="none" stroke="#94A3B8" stroke-width="1.3" /><path d="M2.8 8 C2.8 9.1 5.1 10.1 8 10.1 C10.9 10.1 13.2 9.1 13.2 8" fill="none" stroke="#94A3B8" stroke-width="1.1" /></g>
+  <text x="620" y="517" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">PLpgSQL</text>
+  <text x="1136" y="517" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5"><tspan fill="#94A3B8" font-weight="700">0.1%</tspan> <tspan fill="#94A3B8">· 16.1 KB</tspan></text>
+  <rect x="620" y="525" width="516" height="8" rx="4" fill="#0B1626" />
+  <g clip-path="url(#bar-clip-7)">
+    <rect x="620" y="525" width="0" height="8" rx="4" fill="#94A3B8">
+      <animate attributeName="width" from="0" to="18.3" dur="1.05s" begin="0.63s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+    </rect>
+    <rect x="560" y="525" width="56" height="8" fill="url(#bar-shimmer)">
+      <animate attributeName="x" values="560;1140" dur="3.4s" begin="3.45s" repeatCount="indefinite" />
+    </rect>
+  </g>
+  <rect x="620" y="525" width="516" height="8" rx="4" fill="url(#led-mask)" />
+
+  <!-- Bottom Chamfered Telemetry Dock -->
+  <polygon points="41,576 1159,576 1168,585 1168,611 1159,620 41,620 32,611 32,585" fill="url(#card-bg)" stroke="#243B55" stroke-width="1.2" />
+  <rect x="32" y="585" width="4" height="26" fill="#22D3EE" />
+  <text x="52" y="602" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600">ANALYZED 31 PUBLIC REPOS · 12.9 MB TOTAL · FILTER: OWN / NON-FORK / NON-ARCHIVED</text>
+  <circle cx="882" cy="598" r="3" fill="#22D3EE"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" /></circle>
+  <text x="1148" y="602" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">BYTE SHARE ≠ SKILL LEVEL · ZERO-JS SVG</text>
 </svg>

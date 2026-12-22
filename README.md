@@ -49,9 +49,9 @@ Beyond writing code, I focus on software architecture, technical documentation, 
 <br />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/languages-dark.svg?v=2" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/languages-light.svg?v=2" />
-  <img src="./assets/generated/languages-dark.svg?v=2" alt="Language Intelligence — Byte distribution across public repositories" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/languages-dark.svg?v=3" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/languages-light.svg?v=3" />
+  <img src="./assets/generated/languages-dark.svg?v=3" alt="Language Intelligence — Byte distribution across public repositories" width="100%" />
 </picture>
 
 <img src="./assets/divider.svg" alt="" width="100%" />
