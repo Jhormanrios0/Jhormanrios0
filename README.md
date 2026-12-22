@@ -41,9 +41,9 @@ Beyond writing code, I focus on software architecture, technical documentation, 
 ## Engineering Ecosystem
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/engineering-ecosystem-dark.svg?v=3" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/engineering-ecosystem-light.svg?v=3" />
-  <img src="./assets/generated/engineering-ecosystem-dark.svg?v=3" alt="Engineering Ecosystem — Modular technology districts" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/engineering-ecosystem-dark.svg?v=4" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/engineering-ecosystem-light.svg?v=4" />
+  <img src="./assets/generated/engineering-ecosystem-dark.svg?v=4" alt="Engineering Ecosystem — Modular technology districts" width="100%" />
 </picture>
 
 <br />
