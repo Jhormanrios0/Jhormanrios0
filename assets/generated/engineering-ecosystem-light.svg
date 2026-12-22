@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="svg-title svg-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1190" width="1200" height="1190" role="img" aria-labelledby="svg-title svg-desc">
   <title id="svg-title">Engineering Ecosystem — Technology Architecture</title>
-  <desc id="svg-desc">Enlarged sci-fi HUD technology districts with bespoke vector icons, central animated data bus, scanner beams, and live telemetry meters.</desc>
+  <desc id="svg-desc">Large-format 2x3 sci-fi HUD technology districts with bespoke vector icons, animated crossbar PCB network, scanner beams, and live telemetry meters.</desc>
 
   <defs>
     <linearGradient id="eco-bg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -13,7 +13,7 @@
     </linearGradient>
     <radialGradient id="eco-glow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#0891B2" stop-opacity="0.10" />
-      <stop offset="70%" stop-color="#1D4ED8" stop-opacity="0.04" />
+      <stop offset="68%" stop-color="#1D4ED8" stop-opacity="0.04" />
       <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="packet-lr" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -24,368 +24,445 @@
       <stop offset="0%" stop-color="#0284C7" stop-opacity="0" />
       <stop offset="100%" stop-color="#0284C7" stop-opacity="1" />
     </linearGradient>
-    <pattern id="eco-grid" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#E2E8F0" stroke-width="0.9" stroke-opacity="0.45" />
+    <linearGradient id="packet-tb" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0891B2" stop-opacity="0" />
+      <stop offset="100%" stop-color="#0891B2" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="packet-bt" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0" />
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="1" />
+    </linearGradient>
+    <pattern id="eco-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="0.9" stroke-opacity="0.45" />
     </pattern>
   </defs>
 
-  <rect x="2" y="2" width="1196" height="756" rx="18" fill="url(#eco-bg)" stroke="#CBD5E1" stroke-width="1.5" />
-  <rect x="2" y="2" width="1196" height="756" rx="18" fill="url(#eco-grid)" />
-  <ellipse cx="600" cy="380" rx="520" ry="260" fill="url(#eco-glow)">
+  <rect x="2" y="2" width="1196" height="1186" rx="18" fill="url(#eco-bg)" stroke="#CBD5E1" stroke-width="1.5" />
+  <rect x="2" y="2" width="1196" height="1186" rx="18" fill="url(#eco-grid)" />
+  <ellipse cx="600" cy="595" rx="540" ry="440" fill="url(#eco-glow)">
     <animate attributeName="opacity" values="0.65;1;0.65" dur="6s" repeatCount="indefinite" />
   </ellipse>
 
   <!-- Unified 4-Corner HUD Brackets -->
-  <path d="M 18 44 V 18 H 44" fill="none" stroke="#0891B2" stroke-width="1.8" stroke-linecap="round" opacity="0.75" />
-  <path d="M 1156 18 H 1182 V 44" fill="none" stroke="#0891B2" stroke-width="1.8" stroke-linecap="round" opacity="0.75" />
-  <path d="M 18 716 V 742 H 44" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" opacity="0.75" />
-  <path d="M 1156 742 H 1182 V 716" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" opacity="0.75" />
+  <path d="M 18 44 V 18 H 44" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" opacity="0.78" />
+  <path d="M 1156 18 H 1182 V 44" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" opacity="0.78" />
+  <path d="M 18 1146 V 1172 H 44" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" opacity="0.78" />
+  <path d="M 1156 1172 H 1182 V 1146" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" opacity="0.78" />
 
   <!-- Header -->
-  <text x="42" y="35" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" letter-spacing="1.3">TECHNICAL ARCHITECTURE · 6 CAPABILITY DISTRICTS</text>
-  <text x="42" y="65" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.4">Engineering Ecosystem</text>
-  <text x="42" y="88" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5">Core capabilities, enterprise platforms, data &amp; automation tooling organized by domain</text>
+  <text x="36" y="38" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600" letter-spacing="1.4">TECHNICAL ARCHITECTURE · 6 CAPABILITY DISTRICTS</text>
+  <text x="36" y="74" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.5">Engineering Ecosystem</text>
+  <text x="36" y="98" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16">Core capabilities, enterprise platforms, data &amp; automation tooling organized by domain</text>
 
   <!-- Top-Right Live Telemetry Pill -->
-  <rect x="912" y="26" width="252" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
-  <circle cx="930" cy="42" r="3.6" fill="#0891B2">
+  <rect x="868" y="28" width="300" height="38" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+  <circle cx="890" cy="47" r="4.2" fill="#0891B2">
     <animate attributeName="opacity" values="0.35;1;0.35" dur="2s" repeatCount="indefinite" />
   </circle>
-  <text x="944" y="46" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600">6 DISTRICTS · 38 CAPABILITIES</text>
+  <text x="906" y="51.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" letter-spacing="0.4">6 DISTRICTS · 38 CAPABILITIES</text>
 
-  <!-- Open Central Data Bus Highway (y=380) -->
-  <line x1="64" y1="380" x2="1136" y2="380" stroke="#CBD5E1" stroke-width="2" />
-  <line x1="64" y1="380" x2="1136" y2="380" stroke="#0891B2" stroke-width="1.8" stroke-dasharray="14 22" opacity="0.72">
+  <!-- Central Vertical PCB Spine (x=600, y=148..1044) -->
+  <line x1="600" y1="148" x2="600" y2="1044" stroke="#CBD5E1" stroke-width="2.2" />
+  <line x1="600" y1="148" x2="600" y2="1044" stroke="#0891B2" stroke-width="1.8" stroke-dasharray="14 22" opacity="0.72">
     <animate attributeName="stroke-dashoffset" from="0" to="-72" dur="3.6s" repeatCount="indefinite" />
   </line>
-  <!-- Streaming Data Packet L->R -->
+  <!-- Vertical Packet T->B -->
   <g>
-    <rect x="-24" y="-1.5" width="24" height="3" rx="1.5" fill="url(#packet-lr)" />
-    <circle cx="0" cy="0" r="3.2" fill="#0891B2" />
-    <animateTransform attributeName="transform" type="translate" values="64 380;1136 380" dur="4.8s" repeatCount="indefinite" />
+    <rect x="-1.6" y="-28" width="3.2" height="28" rx="1.6" fill="url(#packet-tb)" />
+    <circle cx="0" cy="0" r="3.4" fill="#0891B2" />
+    <animateTransform attributeName="transform" type="translate" values="600 148;600 1044" dur="5.2s" repeatCount="indefinite" />
   </g>
-  <!-- Streaming Data Packet R->L -->
+  <!-- Vertical Packet B->T -->
   <g>
-    <rect x="0" y="-1.5" width="24" height="3" rx="1.5" fill="url(#packet-rl)" />
-    <circle cx="0" cy="0" r="3" fill="#0284C7" />
-    <animateTransform attributeName="transform" type="translate" values="1136 380;64 380" dur="5.6s" repeatCount="indefinite" />
+    <rect x="-1.6" y="0" width="3.2" height="28" rx="1.6" fill="url(#packet-bt)" />
+    <circle cx="0" cy="0" r="3.2" fill="#0284C7" />
+    <animateTransform attributeName="transform" type="translate" values="600 1044;600 148" dur="6.0s" repeatCount="indefinite" />
   </g>
-  <!-- Horizontal Inter-Column Bridges -->
-  <line x1="396" y1="235" x2="420" y2="235" stroke="#0891B2" stroke-width="1.6" opacity="0.6" />
-  <circle cx="408" cy="235" r="2.6" fill="#0891B2"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.1s" repeatCount="indefinite" /></circle>
-  <line x1="780" y1="235" x2="804" y2="235" stroke="#0284C7" stroke-width="1.6" opacity="0.6" />
-  <circle cx="792" cy="235" r="2.6" fill="#0284C7"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.5s" begin="0.5s" repeatCount="indefinite" /></circle>
-  <line x1="396" y1="525" x2="420" y2="525" stroke="#0284C7" stroke-width="1.6" opacity="0.6" />
-  <circle cx="408" cy="525" r="2.6" fill="#0284C7"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.3s" begin="0.3s" repeatCount="indefinite" /></circle>
-  <line x1="780" y1="525" x2="804" y2="525" stroke="#0891B2" stroke-width="1.6" opacity="0.6" />
-  <circle cx="792" cy="525" r="2.6" fill="#0891B2"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.7s" begin="0.8s" repeatCount="indefinite" /></circle>
-  <line x1="216" y1="362" x2="216" y2="398" stroke="#CBD5E1" stroke-width="2" />
-  <line x1="216" y1="362" x2="216" y2="398" stroke="#0891B2" stroke-width="1.4" opacity="0.55" />
-  <circle cx="216" cy="362" r="2.2" fill="#0891B2"><animate attributeName="cy" values="362;398;362" dur="2.8s" begin="0.0s" repeatCount="indefinite" /></circle>
-  <circle cx="216" cy="380" r="5.5" fill="none" stroke="#0891B2" stroke-width="1.3"><animate attributeName="r" values="4.5;9;4.5" dur="2.4s" begin="0.0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.85;0.15;0.85" dur="2.4s" begin="0.0s" repeatCount="indefinite" /></circle>
-  <circle cx="216" cy="380" r="2.4" fill="#0891B2" />
-  <line x1="600" y1="362" x2="600" y2="398" stroke="#CBD5E1" stroke-width="2" />
-  <line x1="600" y1="362" x2="600" y2="398" stroke="#0891B2" stroke-width="1.4" opacity="0.55" />
-  <circle cx="600" cy="362" r="2.2" fill="#0891B2"><animate attributeName="cy" values="362;398;362" dur="2.8s" begin="0.6s" repeatCount="indefinite" /></circle>
-  <circle cx="600" cy="380" r="5.5" fill="none" stroke="#0891B2" stroke-width="1.3"><animate attributeName="r" values="4.5;9;4.5" dur="2.4s" begin="0.6s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.85;0.15;0.85" dur="2.4s" begin="0.6s" repeatCount="indefinite" /></circle>
-  <circle cx="600" cy="380" r="2.4" fill="#0891B2" />
-  <line x1="984" y1="362" x2="984" y2="398" stroke="#CBD5E1" stroke-width="2" />
-  <line x1="984" y1="362" x2="984" y2="398" stroke="#0891B2" stroke-width="1.4" opacity="0.55" />
-  <circle cx="984" cy="362" r="2.2" fill="#0891B2"><animate attributeName="cy" values="362;398;362" dur="2.8s" begin="1.2s" repeatCount="indefinite" /></circle>
-  <circle cx="984" cy="380" r="5.5" fill="none" stroke="#0891B2" stroke-width="1.3"><animate attributeName="r" values="4.5;9;4.5" dur="2.4s" begin="1.2s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.85;0.15;0.85" dur="2.4s" begin="1.2s" repeatCount="indefinite" /></circle>
-  <circle cx="984" cy="380" r="2.4" fill="#0891B2" />
+
+  <!-- Horizontal Highway #1 (y=426) -->
+  <line x1="64" y1="426" x2="1136" y2="426" stroke="#CBD5E1" stroke-width="2.2" />
+  <line x1="64" y1="426" x2="1136" y2="426" stroke="#0891B2" stroke-width="1.8" stroke-dasharray="14 22" opacity="0.72">
+    <animate attributeName="stroke-dashoffset" from="0" to="-72" dur="3.6s" repeatCount="indefinite" />
+  </line>
+  <g>
+    <rect x="-28" y="-1.6" width="28" height="3.2" rx="1.6" fill="url(#packet-lr)" />
+    <circle cx="0" cy="0" r="3.4" fill="#0891B2" />
+    <animateTransform attributeName="transform" type="translate" values="64 426;1136 426" dur="4.6s" repeatCount="indefinite" />
+  </g>
+
+  <!-- Horizontal Highway #2 (y=758) -->
+  <line x1="64" y1="758" x2="1136" y2="758" stroke="#CBD5E1" stroke-width="2.2" />
+  <line x1="64" y1="758" x2="1136" y2="758" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="14 22" opacity="0.72">
+    <animate attributeName="stroke-dashoffset" from="0" to="-72" dur="3.6s" repeatCount="indefinite" />
+  </line>
+  <g>
+    <rect x="0" y="-1.6" width="28" height="3.2" rx="1.6" fill="url(#packet-rl)" />
+    <circle cx="0" cy="0" r="3.4" fill="#0284C7" />
+    <animateTransform attributeName="transform" type="translate" values="1136 758;64 758" dur="5.4s" repeatCount="indefinite" />
+  </g>
+  <line x1="582" y1="260" x2="618" y2="260" stroke="#CBD5E1" stroke-width="2" />
+  <line x1="582" y1="260" x2="618" y2="260" stroke="#0891B2" stroke-width="1.6" opacity="0.7" />
+  <circle cx="600" cy="260" r="3.2" fill="#0891B2"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.1s" begin="0.0s" repeatCount="indefinite" /></circle>
+  <line x1="582" y1="592" x2="618" y2="592" stroke="#CBD5E1" stroke-width="2" />
+  <line x1="582" y1="592" x2="618" y2="592" stroke="#0284C7" stroke-width="1.6" opacity="0.7" />
+  <circle cx="600" cy="592" r="3.2" fill="#0284C7"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.4s" begin="0.4s" repeatCount="indefinite" /></circle>
+  <line x1="582" y1="924" x2="618" y2="924" stroke="#CBD5E1" stroke-width="2" />
+  <line x1="582" y1="924" x2="618" y2="924" stroke="#0891B2" stroke-width="1.6" opacity="0.7" />
+  <circle cx="600" cy="924" r="3.2" fill="#0891B2"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.7s" begin="0.8s" repeatCount="indefinite" /></circle>
+  <circle cx="600" cy="426" r="7" fill="none" stroke="#0891B2" stroke-width="1.6"><animate attributeName="r" values="7;13;7" dur="2.6s" begin="0.0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.9;0.15;0.9" dur="2.6s" begin="0.0s" repeatCount="indefinite" /></circle>
+  <circle cx="600" cy="426" r="3.2" fill="#0891B2" />
+  <circle cx="600" cy="758" r="7" fill="none" stroke="#0284C7" stroke-width="1.6"><animate attributeName="r" values="7;13;7" dur="2.6s" begin="0.9s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.9;0.15;0.9" dur="2.6s" begin="0.9s" repeatCount="indefinite" /></circle>
+  <circle cx="600" cy="758" r="3.2" fill="#0284C7" />
+  <line x1="307" y1="408" x2="307" y2="444" stroke="#CBD5E1" stroke-width="2" />
+  <line x1="307" y1="408" x2="307" y2="444" stroke="#0891B2" stroke-width="1.5" opacity="0.6" />
+  <circle cx="307" cy="408" r="2.6" fill="#0891B2"><animate attributeName="cy" values="408;444;408" dur="2.8s" begin="0.0s" repeatCount="indefinite" /></circle>
+  <circle cx="307" cy="426" r="5" fill="none" stroke="#0891B2" stroke-width="1.2"><animate attributeName="r" values="4.5;8.5;4.5" dur="2.4s" begin="0.0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.85;0.15;0.85" dur="2.4s" begin="0.0s" repeatCount="indefinite" /></circle>
+  <circle cx="307" cy="426" r="2.4" fill="#0891B2" />
+  <line x1="893" y1="408" x2="893" y2="444" stroke="#CBD5E1" stroke-width="2" />
+  <line x1="893" y1="408" x2="893" y2="444" stroke="#0284C7" stroke-width="1.5" opacity="0.6" />
+  <circle cx="893" cy="408" r="2.6" fill="#0284C7"><animate attributeName="cy" values="408;444;408" dur="2.8s" begin="0.5s" repeatCount="indefinite" /></circle>
+  <circle cx="893" cy="426" r="5" fill="none" stroke="#0284C7" stroke-width="1.2"><animate attributeName="r" values="4.5;8.5;4.5" dur="2.4s" begin="0.5s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.85;0.15;0.85" dur="2.4s" begin="0.5s" repeatCount="indefinite" /></circle>
+  <circle cx="893" cy="426" r="2.4" fill="#0284C7" />
+  <line x1="307" y1="740" x2="307" y2="776" stroke="#CBD5E1" stroke-width="2" />
+  <line x1="307" y1="740" x2="307" y2="776" stroke="#0891B2" stroke-width="1.5" opacity="0.6" />
+  <circle cx="307" cy="740" r="2.6" fill="#0891B2"><animate attributeName="cy" values="740;776;740" dur="2.8s" begin="1.0s" repeatCount="indefinite" /></circle>
+  <circle cx="307" cy="758" r="5" fill="none" stroke="#0891B2" stroke-width="1.2"><animate attributeName="r" values="4.5;8.5;4.5" dur="2.4s" begin="1.0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.85;0.15;0.85" dur="2.4s" begin="1.0s" repeatCount="indefinite" /></circle>
+  <circle cx="307" cy="758" r="2.4" fill="#0891B2" />
+  <line x1="893" y1="740" x2="893" y2="776" stroke="#CBD5E1" stroke-width="2" />
+  <line x1="893" y1="740" x2="893" y2="776" stroke="#0284C7" stroke-width="1.5" opacity="0.6" />
+  <circle cx="893" cy="740" r="2.6" fill="#0284C7"><animate attributeName="cy" values="740;776;740" dur="2.8s" begin="1.5s" repeatCount="indefinite" /></circle>
+  <circle cx="893" cy="758" r="5" fill="none" stroke="#0284C7" stroke-width="1.2"><animate attributeName="r" values="4.5;8.5;4.5" dur="2.4s" begin="1.5s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.85;0.15;0.85" dur="2.4s" begin="1.5s" repeatCount="indefinite" /></circle>
+  <circle cx="893" cy="758" r="2.4" fill="#0284C7" />
 
   <!-- District 01: Frontend &amp; Web -->
-  <polygon points="48,108 384,108 396,120 396,350 384,362 48,362 36,350 36,120" fill="url(#card-bg)" stroke="#CBD5E1" stroke-width="1.3">
+  <polygon points="44,112 570,112 582,124 582,396 570,408 44,408 32,396 32,124" fill="url(#card-bg)" stroke="#CBD5E1" stroke-width="1.4">
     <animate attributeName="stroke" values="#CBD5E1;#0891B2;#CBD5E1;#CBD5E1" keyTimes="0;0.16;0.34;1" dur="7.2s" begin="0.0s" repeatCount="indefinite" />
   </polygon>
-  <line x1="56" y1="108" x2="376" y2="108" stroke="#0891B2" stroke-width="1.4" opacity="0.35" />
-  <rect x="56" y="106.8" width="54" height="2.6" rx="1.3" fill="#0891B2">
-    <animate attributeName="x" values="56;322;56" dur="5.2s" begin="0.0s" repeatCount="indefinite" />
+  <line x1="54" y1="112" x2="560" y2="112" stroke="#0891B2" stroke-width="1.5" opacity="0.35" />
+  <rect x="54" y="110.5" width="84" height="3" rx="1.5" fill="#0891B2">
+    <animate attributeName="x" values="54;476;54" dur="5.2s" begin="0.0s" repeatCount="indefinite" />
   </rect>
   <!-- Index Pill -->
-  <rect x="52" y="122" width="26" height="20" rx="4" fill="#E2E8F0" stroke="#0891B2" stroke-width="0.9" stroke-opacity="0.7" />
-  <text x="65" y="136" text-anchor="middle" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">01</text>
-  <text x="86" y="137" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.2" font-weight="700" letter-spacing="0.8">FRONTEND &amp; WEB</text>
+  <rect x="52" y="128" width="34" height="24" rx="5" fill="#E2E8F0" stroke="#0891B2" stroke-width="1" stroke-opacity="0.72" />
+  <text x="69" y="144.5" text-anchor="middle" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700">01</text>
+  <text x="96" y="146" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16.5" font-weight="700" letter-spacing="1.0">FRONTEND &amp; WEB</text>
   <!-- Live 3-Bar Equalizer -->
-  <rect x="348" y="129" width="3.5" height="9" rx="1" fill="#0891B2"><animate attributeName="height" values="4;12;6;10;4" dur="1.7s" begin="0.0s" repeatCount="indefinite" /><animate attributeName="y" values="134;126;132;128;134" dur="1.7s" begin="0.0s" repeatCount="indefinite" /></rect>
-  <rect x="354" y="126" width="3.5" height="12" rx="1" fill="#0891B2"><animate attributeName="height" values="11;5;13;7;11" dur="2.1s" begin="0.0s" repeatCount="indefinite" /><animate attributeName="y" values="127;133;125;131;127" dur="2.1s" begin="0.0s" repeatCount="indefinite" /></rect>
-  <rect x="360" y="130" width="3.5" height="8" rx="1" fill="#0891B2"><animate attributeName="height" values="6;11;4;12;6" dur="1.9s" begin="0.0s" repeatCount="indefinite" /><animate attributeName="y" values="132;127;134;126;132" dur="1.9s" begin="0.0s" repeatCount="indefinite" /></rect>
+  <rect x="518" y="136" width="5" height="12" rx="1.4" fill="#0891B2"><animate attributeName="height" values="5;16;8;13;5" dur="1.7s" begin="0.0s" repeatCount="indefinite" /><animate attributeName="y" values="143;132;140;135;143" dur="1.7s" begin="0.0s" repeatCount="indefinite" /></rect>
+  <rect x="526" y="133" width="5" height="15" rx="1.4" fill="#0891B2"><animate attributeName="height" values="14;6;16;9;14" dur="2.1s" begin="0.0s" repeatCount="indefinite" /><animate attributeName="y" values="134;142;132;139;134" dur="2.1s" begin="0.0s" repeatCount="indefinite" /></rect>
+  <rect x="534" y="137" width="5" height="11" rx="1.4" fill="#0891B2"><animate attributeName="height" values="7;15;5;16;7" dur="1.9s" begin="0.00s" repeatCount="indefinite" /><animate attributeName="y" values="141;133;143;132;141" dur="1.9s" begin="0.00s" repeatCount="indefinite" /></rect>
   <!-- Pulsing Radar LED -->
-  <circle cx="376" cy="132" r="5" fill="none" stroke="#0891B2" stroke-width="1"><animate attributeName="r" values="3.5;7.5;3.5" dur="2.4s" begin="0.0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.8;0.1;0.8" dur="2.4s" begin="0.0s" repeatCount="indefinite" /></circle>
-  <circle cx="376" cy="132" r="2.4" fill="#0891B2" />
-  <line x1="52" y1="154" x2="380" y2="154" stroke="#CBD5E1" stroke-width="1" />
-  <rect x="52" y="164" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="58" y="170" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(62, 174) scale(1.25)"><rect x="0" y="0" width="16" height="16" rx="3" fill="#F7DF1E" /><text x="8" y="12" text-anchor="middle" fill="#0F172A" font-family="ui-monospace, monospace" font-size="9" font-weight="800">JS</text></g>
-  <text x="92" y="188.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">JavaScript</text>
-  <rect x="222" y="164" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="228" y="170" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(232, 174) scale(1.25)"><rect x="0" y="0" width="16" height="16" rx="3" fill="#3178C6" /><text x="8" y="12" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9" font-weight="800">TS</text></g>
-  <text x="262" y="188.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">TypeScript</text>
-  <rect x="52" y="213" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="58" y="219" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(62, 223) scale(1.25)"><polygon points="1,2 8,14 15,2 12,2 8,9 4,2" fill="#41B883" /><polygon points="4.5,2 8,8 11.5,2 9.5,2 8,4.6 6.5,2" fill="#35495E" /></g>
-  <text x="92" y="237.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Vue.js</text>
-  <rect x="222" y="213" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="228" y="219" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(232, 223) scale(1.25)"><circle cx="8" cy="8" r="1.8" fill="#61DAFB" /><ellipse cx="8" cy="8" rx="6.8" ry="2.6" fill="none" stroke="#61DAFB" stroke-width="1.1" /><ellipse cx="8" cy="8" rx="6.8" ry="2.6" fill="none" stroke="#61DAFB" stroke-width="1.1" transform="rotate(60 8 8)" /><ellipse cx="8" cy="8" rx="6.8" ry="2.6" fill="none" stroke="#61DAFB" stroke-width="1.1" transform="rotate(120 8 8)" /></g>
-  <text x="262" y="237.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">React</text>
-  <rect x="52" y="262" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="58" y="268" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(62, 272) scale(1.25)"><path d="M8 1.5 L13 13.5 L10.2 13.5 L8 8 L5.8 13.5 L3 13.5 Z" fill="#FF5D01" /><circle cx="8" cy="13.5" r="1.6" fill="#FF5D01" /></g>
-  <text x="92" y="286.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Astro</text>
-  <rect x="222" y="262" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="228" y="268" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(232, 272) scale(1.25)"><path d="M2 7 C3.5 4.5 6 4.5 8 6.5 C10 8.5 12 8.5 14 6.5 C12.5 9 10 9 8 7 C6 5 4 5 2 7 Z" fill="#38BDF8" /><path d="M2 11 C3.5 8.5 6 8.5 8 10.5 C10 12.5 12 12.5 14 10.5 C12.5 13 10 13 8 11 C6 9 4 9 2 11 Z" fill="#38BDF8" /></g>
-  <text x="262" y="286.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Tailwind CSS</text>
-  <rect x="52" y="311" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="58" y="317" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(62, 321) scale(1.25)"><polygon points="2,1 14,1 13,13 8,15 3,13" fill="#E34F26" /><path d="M5 4.5 H11 L10.7 6.5 H6.8 L7 8.5 H10.5 L10 11.5 L8 12.2 L6 11.5 L5.8 9.8" fill="none" stroke="#FFFFFF" stroke-width="1.2" /></g>
-  <text x="92" y="335.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">HTML5 / CSS3</text>
-  <rect x="222" y="311" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="228" y="317" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(232, 321) scale(1.25)"><circle cx="7" cy="7" r="4.5" fill="none" stroke="#22D3EE" stroke-width="1.5" /><line x1="10.5" y1="10.5" x2="14" y2="14" stroke="#22D3EE" stroke-width="1.6" stroke-linecap="round" /><circle cx="7" cy="7" r="1.4" fill="#38BDF8" /></g>
-  <text x="262" y="335.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">SEO</text>
+  <circle cx="556" cy="140" r="5.5" fill="none" stroke="#0891B2" stroke-width="1.2"><animate attributeName="r" values="4.5;9;4.5" dur="2.4s" begin="0.0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.85;0.12;0.85" dur="2.4s" begin="0.0s" repeatCount="indefinite" /></circle>
+  <circle cx="556" cy="140" r="3" fill="#0891B2" />
+  <line x1="52" y1="168" x2="562" y2="168" stroke="#CBD5E1" stroke-width="1.1" />
+  <rect x="52" y="180" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="58" y="186" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(63, 191) scale(1.5)"><rect x="0" y="0" width="16" height="16" rx="3" fill="#F7DF1E" /><text x="8" y="12" text-anchor="middle" fill="#0F172A" font-family="ui-monospace, monospace" font-size="9" font-weight="800">JS</text></g>
+  <text x="102" y="208.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">JavaScript</text>
+  <circle cx="286" cy="203" r="2.2" fill="#0891B2" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="0.00s" repeatCount="indefinite" /></circle>
+  <rect x="314" y="180" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="320" y="186" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(325, 191) scale(1.5)"><rect x="0" y="0" width="16" height="16" rx="3" fill="#3178C6" /><text x="8" y="12" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="9" font-weight="800">TS</text></g>
+  <text x="364" y="208.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">TypeScript</text>
+  <circle cx="548" cy="203" r="2.2" fill="#0891B2" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="0.25s" repeatCount="indefinite" /></circle>
+  <rect x="52" y="236" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="58" y="242" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(63, 247) scale(1.5)"><polygon points="1,2 8,14 15,2 12,2 8,9 4,2" fill="#41B883" /><polygon points="4.5,2 8,8 11.5,2 9.5,2 8,4.6 6.5,2" fill="#35495E" /></g>
+  <text x="102" y="264.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Vue.js</text>
+  <circle cx="286" cy="259" r="2.2" fill="#0891B2" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="0.50s" repeatCount="indefinite" /></circle>
+  <rect x="314" y="236" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="320" y="242" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(325, 247) scale(1.5)"><circle cx="8" cy="8" r="1.8" fill="#61DAFB" /><ellipse cx="8" cy="8" rx="6.8" ry="2.6" fill="none" stroke="#61DAFB" stroke-width="1.1" /><ellipse cx="8" cy="8" rx="6.8" ry="2.6" fill="none" stroke="#61DAFB" stroke-width="1.1" transform="rotate(60 8 8)" /><ellipse cx="8" cy="8" rx="6.8" ry="2.6" fill="none" stroke="#61DAFB" stroke-width="1.1" transform="rotate(120 8 8)" /></g>
+  <text x="364" y="264.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">React</text>
+  <circle cx="548" cy="259" r="2.2" fill="#0891B2" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="0.75s" repeatCount="indefinite" /></circle>
+  <rect x="52" y="292" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="58" y="298" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(63, 303) scale(1.5)"><path d="M8 1.5 L13 13.5 L10.2 13.5 L8 8 L5.8 13.5 L3 13.5 Z" fill="#FF5D01" /><circle cx="8" cy="13.5" r="1.6" fill="#FF5D01" /></g>
+  <text x="102" y="320.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Astro</text>
+  <circle cx="286" cy="315" r="2.2" fill="#0891B2" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.00s" repeatCount="indefinite" /></circle>
+  <rect x="314" y="292" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="320" y="298" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(325, 303) scale(1.5)"><path d="M2 7 C3.5 4.5 6 4.5 8 6.5 C10 8.5 12 8.5 14 6.5 C12.5 9 10 9 8 7 C6 5 4 5 2 7 Z" fill="#38BDF8" /><path d="M2 11 C3.5 8.5 6 8.5 8 10.5 C10 12.5 12 12.5 14 10.5 C12.5 13 10 13 8 11 C6 9 4 9 2 11 Z" fill="#38BDF8" /></g>
+  <text x="364" y="320.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Tailwind CSS</text>
+  <circle cx="548" cy="315" r="2.2" fill="#0891B2" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.25s" repeatCount="indefinite" /></circle>
+  <rect x="52" y="348" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="58" y="354" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(63, 359) scale(1.5)"><polygon points="2,1 14,1 13,13 8,15 3,13" fill="#E34F26" /><path d="M5 4.5 H11 L10.7 6.5 H6.8 L7 8.5 H10.5 L10 11.5 L8 12.2 L6 11.5 L5.8 9.8" fill="none" stroke="#FFFFFF" stroke-width="1.2" /></g>
+  <text x="102" y="376.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">HTML5 / CSS3</text>
+  <circle cx="286" cy="371" r="2.2" fill="#0891B2" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.50s" repeatCount="indefinite" /></circle>
+  <rect x="314" y="348" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="320" y="354" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(325, 359) scale(1.5)"><circle cx="7" cy="7" r="4.5" fill="none" stroke="#22D3EE" stroke-width="1.5" /><line x1="10.5" y1="10.5" x2="14" y2="14" stroke="#22D3EE" stroke-width="1.6" stroke-linecap="round" /><circle cx="7" cy="7" r="1.4" fill="#38BDF8" /></g>
+  <text x="364" y="376.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">SEO</text>
+  <circle cx="548" cy="371" r="2.2" fill="#0891B2" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.75s" repeatCount="indefinite" /></circle>
 
   <!-- District 02: Automation &amp; Data -->
-  <polygon points="432,108 768,108 780,120 780,350 768,362 432,362 420,350 420,120" fill="url(#card-bg)" stroke="#CBD5E1" stroke-width="1.3">
+  <polygon points="630,112 1156,112 1168,124 1168,396 1156,408 630,408 618,396 618,124" fill="url(#card-bg)" stroke="#CBD5E1" stroke-width="1.4">
     <animate attributeName="stroke" values="#CBD5E1;#0284C7;#CBD5E1;#CBD5E1" keyTimes="0;0.16;0.34;1" dur="7.2s" begin="1.2s" repeatCount="indefinite" />
   </polygon>
-  <line x1="440" y1="108" x2="760" y2="108" stroke="#0284C7" stroke-width="1.4" opacity="0.35" />
-  <rect x="440" y="106.8" width="54" height="2.6" rx="1.3" fill="#0284C7">
-    <animate attributeName="x" values="440;706;440" dur="5.8s" begin="0.4s" repeatCount="indefinite" />
+  <line x1="640" y1="112" x2="1146" y2="112" stroke="#0284C7" stroke-width="1.5" opacity="0.35" />
+  <rect x="640" y="110.5" width="84" height="3" rx="1.5" fill="#0284C7">
+    <animate attributeName="x" values="640;1062;640" dur="5.8s" begin="0.4s" repeatCount="indefinite" />
   </rect>
   <!-- Index Pill -->
-  <rect x="436" y="122" width="26" height="20" rx="4" fill="#E2E8F0" stroke="#0284C7" stroke-width="0.9" stroke-opacity="0.7" />
-  <text x="449" y="136" text-anchor="middle" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">02</text>
-  <text x="470" y="137" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.2" font-weight="700" letter-spacing="0.8">AUTOMATION &amp; DATA</text>
+  <rect x="638" y="128" width="34" height="24" rx="5" fill="#E2E8F0" stroke="#0284C7" stroke-width="1" stroke-opacity="0.72" />
+  <text x="655" y="144.5" text-anchor="middle" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700">02</text>
+  <text x="682" y="146" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16.5" font-weight="700" letter-spacing="1.0">AUTOMATION &amp; DATA</text>
   <!-- Live 3-Bar Equalizer -->
-  <rect x="732" y="129" width="3.5" height="9" rx="1" fill="#0284C7"><animate attributeName="height" values="4;12;6;10;4" dur="1.7s" begin="0.2s" repeatCount="indefinite" /><animate attributeName="y" values="134;126;132;128;134" dur="1.7s" begin="0.2s" repeatCount="indefinite" /></rect>
-  <rect x="738" y="126" width="3.5" height="12" rx="1" fill="#0284C7"><animate attributeName="height" values="11;5;13;7;11" dur="2.1s" begin="0.3s" repeatCount="indefinite" /><animate attributeName="y" values="127;133;125;131;127" dur="2.1s" begin="0.3s" repeatCount="indefinite" /></rect>
-  <rect x="744" y="130" width="3.5" height="8" rx="1" fill="#0284C7"><animate attributeName="height" values="6;11;4;12;6" dur="1.9s" begin="0.1s" repeatCount="indefinite" /><animate attributeName="y" values="132;127;134;126;132" dur="1.9s" begin="0.1s" repeatCount="indefinite" /></rect>
+  <rect x="1104" y="136" width="5" height="12" rx="1.4" fill="#0284C7"><animate attributeName="height" values="5;16;8;13;5" dur="1.7s" begin="0.2s" repeatCount="indefinite" /><animate attributeName="y" values="143;132;140;135;143" dur="1.7s" begin="0.2s" repeatCount="indefinite" /></rect>
+  <rect x="1112" y="133" width="5" height="15" rx="1.4" fill="#0284C7"><animate attributeName="height" values="14;6;16;9;14" dur="2.1s" begin="0.3s" repeatCount="indefinite" /><animate attributeName="y" values="134;142;132;139;134" dur="2.1s" begin="0.3s" repeatCount="indefinite" /></rect>
+  <rect x="1120" y="137" width="5" height="11" rx="1.4" fill="#0284C7"><animate attributeName="height" values="7;15;5;16;7" dur="1.9s" begin="0.15s" repeatCount="indefinite" /><animate attributeName="y" values="141;133;143;132;141" dur="1.9s" begin="0.15s" repeatCount="indefinite" /></rect>
   <!-- Pulsing Radar LED -->
-  <circle cx="760" cy="132" r="5" fill="none" stroke="#0284C7" stroke-width="1"><animate attributeName="r" values="3.5;7.5;3.5" dur="2.4s" begin="1.2s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.8;0.1;0.8" dur="2.4s" begin="1.2s" repeatCount="indefinite" /></circle>
-  <circle cx="760" cy="132" r="2.4" fill="#0284C7" />
-  <line x1="436" y1="154" x2="764" y2="154" stroke="#CBD5E1" stroke-width="1" />
-  <rect x="436" y="164" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="442" y="170" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(446, 174) scale(1.25)"><rect x="1" y="2" width="14" height="12" rx="2.5" fill="#2563EB" /><path d="M4.5 6 L7.5 8.5 L4.5 11 M8.5 11 H11.5" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" /></g>
-  <text x="476" y="188.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">PowerShell</text>
-  <rect x="606" y="164" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="612" y="170" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(616, 174) scale(1.25)"><path d="M8 1.5 C5 1.5 5 3.5 5 5.5 H9 V6.5 H4 C2.5 6.5 2 8 2 9.5 C2 11 2.5 12.5 4 12.5 H5.5 V10.5 C5.5 9 6.5 8 8 8 H10.5 C11.8 8 12.5 7 12.5 5.5 V3.5 C12.5 2 11 1.5 8 1.5 Z" fill="#3776AB" /><path d="M8 14.5 C11 14.5 11 12.5 11 10.5 H7 V9.5 H12 C13.5 9.5 14 8 14 6.5 C14 5 13.5 3.5 12 3.5 H10.5 V5.5 C10.5 7 9.5 8 8 8 H5.5 C4.2 8 3.5 9 3.5 10.5 V12.5 C3.5 14 5 14.5 8 14.5 Z" fill="#FFD43B" opacity="0.92" /></g>
-  <text x="646" y="188.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Python</text>
-  <rect x="436" y="213" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="442" y="219" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(446, 223) scale(1.25)"><rect x="2" y="9" width="2.8" height="5" rx="0.8" fill="#38BDF8" /><rect x="6.6" y="5.5" width="2.8" height="8.5" rx="0.8" fill="#22D3EE" /><rect x="11.2" y="2.5" width="2.8" height="11.5" rx="0.8" fill="#3B82F6" /></g>
-  <text x="476" y="237.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Data Analysis</text>
-  <rect x="606" y="213" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="612" y="219" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(616, 223) scale(1.25)"><path d="M4 3 L12 8 L4 13 Z" fill="#4285F4" /><circle cx="12" cy="8" r="2.2" fill="#34A853" /></g>
-  <text x="646" y="237.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Apps Script</text>
-  <rect x="436" y="262" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="442" y="268" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(446, 272) scale(1.25)"><rect x="1.5" y="2.5" width="13" height="10.5" rx="2" fill="none" stroke="#38BDF8" stroke-width="1.3" /><line x1="1.5" y1="5.5" x2="14.5" y2="5.5" stroke="#38BDF8" stroke-width="1.1" /><circle cx="7.4" cy="9.2" r="2" fill="none" stroke="#22D3EE" stroke-width="1.2" /><line x1="8.9" y1="10.7" x2="10.8" y2="12.5" stroke="#22D3EE" stroke-width="1.2" stroke-linecap="round" /></g>
-  <text x="476" y="286.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Browser Audits</text>
-  <rect x="606" y="262" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="612" y="268" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(616, 272) scale(1.25)"><path d="M12.6 6.8 A4.8 4.8 0 0 0 4.2 5.2" fill="none" stroke="#34D399" stroke-width="1.4" stroke-linecap="round" /><polygon points="13.8,4.6 13,7.7 10,6.6" fill="#34D399" /><path d="M3.4 9.2 A4.8 4.8 0 0 0 11.8 10.8" fill="none" stroke="#22D3EE" stroke-width="1.4" stroke-linecap="round" /><polygon points="2.2,11.4 3,8.3 6,9.4" fill="#22D3EE" /><rect x="6.4" y="6.6" width="3.2" height="2.8" rx="0.6" fill="#38BDF8" /></g>
-  <text x="646" y="286.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Auto Backups</text>
+  <circle cx="1142" cy="140" r="5.5" fill="none" stroke="#0284C7" stroke-width="1.2"><animate attributeName="r" values="4.5;9;4.5" dur="2.4s" begin="1.2s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.85;0.12;0.85" dur="2.4s" begin="1.2s" repeatCount="indefinite" /></circle>
+  <circle cx="1142" cy="140" r="3" fill="#0284C7" />
+  <line x1="638" y1="168" x2="1148" y2="168" stroke="#CBD5E1" stroke-width="1.1" />
+  <rect x="638" y="180" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="644" y="186" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(649, 191) scale(1.5)"><rect x="1" y="2" width="14" height="12" rx="2.5" fill="#2563EB" /><path d="M4.5 6 L7.5 8.5 L4.5 11 M8.5 11 H11.5" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" /></g>
+  <text x="688" y="208.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">PowerShell</text>
+  <circle cx="872" cy="203" r="2.2" fill="#0284C7" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="0.40s" repeatCount="indefinite" /></circle>
+  <rect x="900" y="180" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="906" y="186" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(911, 191) scale(1.5)"><path d="M8 1.5 C5 1.5 5 3.5 5 5.5 H9 V6.5 H4 C2.5 6.5 2 8 2 9.5 C2 11 2.5 12.5 4 12.5 H5.5 V10.5 C5.5 9 6.5 8 8 8 H10.5 C11.8 8 12.5 7 12.5 5.5 V3.5 C12.5 2 11 1.5 8 1.5 Z" fill="#3776AB" /><path d="M8 14.5 C11 14.5 11 12.5 11 10.5 H7 V9.5 H12 C13.5 9.5 14 8 14 6.5 C14 5 13.5 3.5 12 3.5 H10.5 V5.5 C10.5 7 9.5 8 8 8 H5.5 C4.2 8 3.5 9 3.5 10.5 V12.5 C3.5 14 5 14.5 8 14.5 Z" fill="#FFD43B" opacity="0.92" /></g>
+  <text x="950" y="208.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Python</text>
+  <circle cx="1134" cy="203" r="2.2" fill="#0284C7" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="0.65s" repeatCount="indefinite" /></circle>
+  <rect x="638" y="236" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="644" y="242" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(649, 247) scale(1.5)"><rect x="2" y="9" width="2.8" height="5" rx="0.8" fill="#38BDF8" /><rect x="6.6" y="5.5" width="2.8" height="8.5" rx="0.8" fill="#22D3EE" /><rect x="11.2" y="2.5" width="2.8" height="11.5" rx="0.8" fill="#3B82F6" /></g>
+  <text x="688" y="264.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Data Analysis</text>
+  <circle cx="872" cy="259" r="2.2" fill="#0284C7" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="0.90s" repeatCount="indefinite" /></circle>
+  <rect x="900" y="236" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="906" y="242" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(911, 247) scale(1.5)"><path d="M4 3 L12 8 L4 13 Z" fill="#4285F4" /><circle cx="12" cy="8" r="2.2" fill="#34A853" /></g>
+  <text x="950" y="264.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Apps Script</text>
+  <circle cx="1134" cy="259" r="2.2" fill="#0284C7" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.15s" repeatCount="indefinite" /></circle>
+  <rect x="638" y="292" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="644" y="298" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(649, 303) scale(1.5)"><rect x="1.5" y="2.5" width="13" height="10.5" rx="2" fill="none" stroke="#38BDF8" stroke-width="1.3" /><line x1="1.5" y1="5.5" x2="14.5" y2="5.5" stroke="#38BDF8" stroke-width="1.1" /><circle cx="7.4" cy="9.2" r="2" fill="none" stroke="#22D3EE" stroke-width="1.2" /><line x1="8.9" y1="10.7" x2="10.8" y2="12.5" stroke="#22D3EE" stroke-width="1.2" stroke-linecap="round" /></g>
+  <text x="688" y="320.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Browser Audits</text>
+  <circle cx="872" cy="315" r="2.2" fill="#0284C7" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.40s" repeatCount="indefinite" /></circle>
+  <rect x="900" y="292" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="906" y="298" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(911, 303) scale(1.5)"><path d="M12.6 6.8 A4.8 4.8 0 0 0 4.2 5.2" fill="none" stroke="#34D399" stroke-width="1.4" stroke-linecap="round" /><polygon points="13.8,4.6 13,7.7 10,6.6" fill="#34D399" /><path d="M3.4 9.2 A4.8 4.8 0 0 0 11.8 10.8" fill="none" stroke="#22D3EE" stroke-width="1.4" stroke-linecap="round" /><polygon points="2.2,11.4 3,8.3 6,9.4" fill="#22D3EE" /><rect x="6.4" y="6.6" width="3.2" height="2.8" rx="0.6" fill="#38BDF8" /></g>
+  <text x="950" y="320.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Auto Backups</text>
+  <circle cx="1134" cy="315" r="2.2" fill="#0284C7" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.65s" repeatCount="indefinite" /></circle>
 
   <!-- District 03: Systems, APIs &amp; DB -->
-  <polygon points="816,108 1152,108 1164,120 1164,350 1152,362 816,362 804,350 804,120" fill="url(#card-bg)" stroke="#CBD5E1" stroke-width="1.3">
+  <polygon points="44,444 570,444 582,456 582,728 570,740 44,740 32,728 32,456" fill="url(#card-bg)" stroke="#CBD5E1" stroke-width="1.4">
     <animate attributeName="stroke" values="#CBD5E1;#1D4ED8;#CBD5E1;#CBD5E1" keyTimes="0;0.16;0.34;1" dur="7.2s" begin="2.4s" repeatCount="indefinite" />
   </polygon>
-  <line x1="824" y1="108" x2="1144" y2="108" stroke="#1D4ED8" stroke-width="1.4" opacity="0.35" />
-  <rect x="824" y="106.8" width="54" height="2.6" rx="1.3" fill="#1D4ED8">
-    <animate attributeName="x" values="824;1090;824" dur="6.4s" begin="0.8s" repeatCount="indefinite" />
+  <line x1="54" y1="444" x2="560" y2="444" stroke="#1D4ED8" stroke-width="1.5" opacity="0.35" />
+  <rect x="54" y="442.5" width="84" height="3" rx="1.5" fill="#1D4ED8">
+    <animate attributeName="x" values="54;476;54" dur="6.4s" begin="0.8s" repeatCount="indefinite" />
   </rect>
   <!-- Index Pill -->
-  <rect x="820" y="122" width="26" height="20" rx="4" fill="#E2E8F0" stroke="#1D4ED8" stroke-width="0.9" stroke-opacity="0.7" />
-  <text x="833" y="136" text-anchor="middle" fill="#1D4ED8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">03</text>
-  <text x="854" y="137" fill="#1D4ED8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.2" font-weight="700" letter-spacing="0.8">SYSTEMS, APIS &amp; DB</text>
+  <rect x="52" y="460" width="34" height="24" rx="5" fill="#E2E8F0" stroke="#1D4ED8" stroke-width="1" stroke-opacity="0.72" />
+  <text x="69" y="476.5" text-anchor="middle" fill="#1D4ED8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700">03</text>
+  <text x="96" y="478" fill="#1D4ED8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16.5" font-weight="700" letter-spacing="1.0">SYSTEMS, APIS &amp; DB</text>
   <!-- Live 3-Bar Equalizer -->
-  <rect x="1116" y="129" width="3.5" height="9" rx="1" fill="#1D4ED8"><animate attributeName="height" values="4;12;6;10;4" dur="1.7s" begin="0.4s" repeatCount="indefinite" /><animate attributeName="y" values="134;126;132;128;134" dur="1.7s" begin="0.4s" repeatCount="indefinite" /></rect>
-  <rect x="1122" y="126" width="3.5" height="12" rx="1" fill="#1D4ED8"><animate attributeName="height" values="11;5;13;7;11" dur="2.1s" begin="0.6s" repeatCount="indefinite" /><animate attributeName="y" values="127;133;125;131;127" dur="2.1s" begin="0.6s" repeatCount="indefinite" /></rect>
-  <rect x="1128" y="130" width="3.5" height="8" rx="1" fill="#1D4ED8"><animate attributeName="height" values="6;11;4;12;6" dur="1.9s" begin="0.3s" repeatCount="indefinite" /><animate attributeName="y" values="132;127;134;126;132" dur="1.9s" begin="0.3s" repeatCount="indefinite" /></rect>
+  <rect x="518" y="468" width="5" height="12" rx="1.4" fill="#1D4ED8"><animate attributeName="height" values="5;16;8;13;5" dur="1.7s" begin="0.4s" repeatCount="indefinite" /><animate attributeName="y" values="475;464;472;467;475" dur="1.7s" begin="0.4s" repeatCount="indefinite" /></rect>
+  <rect x="526" y="465" width="5" height="15" rx="1.4" fill="#1D4ED8"><animate attributeName="height" values="14;6;16;9;14" dur="2.1s" begin="0.6s" repeatCount="indefinite" /><animate attributeName="y" values="466;474;464;471;466" dur="2.1s" begin="0.6s" repeatCount="indefinite" /></rect>
+  <rect x="534" y="469" width="5" height="11" rx="1.4" fill="#1D4ED8"><animate attributeName="height" values="7;15;5;16;7" dur="1.9s" begin="0.30s" repeatCount="indefinite" /><animate attributeName="y" values="473;465;475;464;473" dur="1.9s" begin="0.30s" repeatCount="indefinite" /></rect>
   <!-- Pulsing Radar LED -->
-  <circle cx="1144" cy="132" r="5" fill="none" stroke="#1D4ED8" stroke-width="1"><animate attributeName="r" values="3.5;7.5;3.5" dur="2.4s" begin="2.4s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.8;0.1;0.8" dur="2.4s" begin="2.4s" repeatCount="indefinite" /></circle>
-  <circle cx="1144" cy="132" r="2.4" fill="#1D4ED8" />
-  <line x1="820" y1="154" x2="1148" y2="154" stroke="#CBD5E1" stroke-width="1" />
-  <rect x="820" y="164" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="826" y="170" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(830, 174) scale(1.25)"><circle cx="3.5" cy="8" r="2" fill="#38BDF8" /><circle cx="12.5" cy="4" r="2" fill="#22D3EE" /><circle cx="12.5" cy="12" r="2" fill="#22D3EE" /><path d="M5.3 7.2 L10.7 4.8 M5.3 8.8 L10.7 11.2" stroke="#38BDF8" stroke-width="1.3" /></g>
-  <text x="860" y="188.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">REST APIs</text>
-  <rect x="990" y="164" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="996" y="170" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(1000, 174) scale(1.25)"><path d="M3 5 H12 L9.5 2.5 M13 11 H4 L6.5 13.5" fill="none" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></g>
-  <text x="1030" y="188.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">WebSockets</text>
-  <rect x="820" y="213" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="826" y="219" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(830, 223) scale(1.25)"><ellipse cx="8" cy="4" rx="5.5" ry="2.2" fill="none" stroke="#38BDF8" stroke-width="1.3" /><path d="M2.5 4 V12 C2.5 13.2 5 14.2 8 14.2 C11 14.2 13.5 13.2 13.5 12 V4" fill="none" stroke="#38BDF8" stroke-width="1.3" /><path d="M2.5 8 C2.5 9.2 5 10.2 8 10.2 C11 10.2 13.5 9.2 13.5 8" fill="none" stroke="#22D3EE" stroke-width="1.1" /></g>
-  <text x="860" y="237.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">PostgreSQL</text>
-  <rect x="990" y="213" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="996" y="219" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(1000, 223) scale(1.25)"><ellipse cx="8" cy="4" rx="5.5" ry="2.2" fill="none" stroke="#38BDF8" stroke-width="1.3" /><path d="M2.5 4 V12 C2.5 13.2 5 14.2 8 14.2 C11 14.2 13.5 13.2 13.5 12 V4" fill="none" stroke="#38BDF8" stroke-width="1.3" /><path d="M2.5 8 C2.5 9.2 5 10.2 8 10.2 C11 10.2 13.5 9.2 13.5 8" fill="none" stroke="#22D3EE" stroke-width="1.1" /></g>
-  <text x="1030" y="237.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">SQL</text>
-  <rect x="820" y="262" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="826" y="268" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(830, 272) scale(1.25)"><path d="M4.5 12 H12.5 C13.8 12 14.5 11 14.5 9.8 C14.5 8.6 13.6 7.8 12.4 7.7 C12 5.7 10.3 4.5 8.3 4.5 C6.2 4.5 4.6 5.9 4.3 7.8 C3 8 2 9 2 10.2 C2 11.3 3 12 4.5 12 Z" fill="#F38020" /></g>
-  <text x="860" y="286.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Cloudflare</text>
-  <rect x="990" y="262" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="996" y="268" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(1000, 272) scale(1.25)"><polygon points="9,1.5 3,9 8,9 7,14.5 13,7 8,7" fill="#3ECF8E" /></g>
-  <text x="1030" y="286.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Supabase</text>
-  <rect x="820" y="311" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="826" y="317" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(830, 321) scale(1.25)"><path d="M8.5 1.8 C9.2 4.4 12.2 6.2 12.2 9.4 C12.2 12 10.3 14.2 8 14.2 C5.7 14.2 3.8 12.2 3.8 9.6 C3.8 7.8 4.8 6.4 5.9 5.5 C5.7 7 6.5 7.6 7 7.6 C7 5.2 7.5 3.3 8.5 1.8 Z" fill="#FF5C00" /></g>
-  <text x="860" y="335.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Hono</text>
+  <circle cx="556" cy="472" r="5.5" fill="none" stroke="#1D4ED8" stroke-width="1.2"><animate attributeName="r" values="4.5;9;4.5" dur="2.4s" begin="2.4s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.85;0.12;0.85" dur="2.4s" begin="2.4s" repeatCount="indefinite" /></circle>
+  <circle cx="556" cy="472" r="3" fill="#1D4ED8" />
+  <line x1="52" y1="500" x2="562" y2="500" stroke="#CBD5E1" stroke-width="1.1" />
+  <rect x="52" y="512" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="58" y="518" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(63, 523) scale(1.5)"><circle cx="3.5" cy="8" r="2" fill="#38BDF8" /><circle cx="12.5" cy="4" r="2" fill="#22D3EE" /><circle cx="12.5" cy="12" r="2" fill="#22D3EE" /><path d="M5.3 7.2 L10.7 4.8 M5.3 8.8 L10.7 11.2" stroke="#38BDF8" stroke-width="1.3" /></g>
+  <text x="102" y="540.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">REST APIs</text>
+  <circle cx="286" cy="535" r="2.2" fill="#1D4ED8" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="0.80s" repeatCount="indefinite" /></circle>
+  <rect x="314" y="512" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="320" y="518" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(325, 523) scale(1.5)"><path d="M3 5 H12 L9.5 2.5 M13 11 H4 L6.5 13.5" fill="none" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <text x="364" y="540.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">WebSockets</text>
+  <circle cx="548" cy="535" r="2.2" fill="#1D4ED8" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.05s" repeatCount="indefinite" /></circle>
+  <rect x="52" y="568" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="58" y="574" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(63, 579) scale(1.5)"><ellipse cx="8" cy="4" rx="5.5" ry="2.2" fill="none" stroke="#38BDF8" stroke-width="1.3" /><path d="M2.5 4 V12 C2.5 13.2 5 14.2 8 14.2 C11 14.2 13.5 13.2 13.5 12 V4" fill="none" stroke="#38BDF8" stroke-width="1.3" /><path d="M2.5 8 C2.5 9.2 5 10.2 8 10.2 C11 10.2 13.5 9.2 13.5 8" fill="none" stroke="#22D3EE" stroke-width="1.1" /></g>
+  <text x="102" y="596.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">PostgreSQL</text>
+  <circle cx="286" cy="591" r="2.2" fill="#1D4ED8" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.30s" repeatCount="indefinite" /></circle>
+  <rect x="314" y="568" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="320" y="574" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(325, 579) scale(1.5)"><ellipse cx="8" cy="4" rx="5.5" ry="2.2" fill="none" stroke="#38BDF8" stroke-width="1.3" /><path d="M2.5 4 V12 C2.5 13.2 5 14.2 8 14.2 C11 14.2 13.5 13.2 13.5 12 V4" fill="none" stroke="#38BDF8" stroke-width="1.3" /><path d="M2.5 8 C2.5 9.2 5 10.2 8 10.2 C11 10.2 13.5 9.2 13.5 8" fill="none" stroke="#22D3EE" stroke-width="1.1" /></g>
+  <text x="364" y="596.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">SQL</text>
+  <circle cx="548" cy="591" r="2.2" fill="#1D4ED8" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.55s" repeatCount="indefinite" /></circle>
+  <rect x="52" y="624" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="58" y="630" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(63, 635) scale(1.5)"><path d="M4.5 12 H12.5 C13.8 12 14.5 11 14.5 9.8 C14.5 8.6 13.6 7.8 12.4 7.7 C12 5.7 10.3 4.5 8.3 4.5 C6.2 4.5 4.6 5.9 4.3 7.8 C3 8 2 9 2 10.2 C2 11.3 3 12 4.5 12 Z" fill="#F38020" /></g>
+  <text x="102" y="652.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Cloudflare</text>
+  <circle cx="286" cy="647" r="2.2" fill="#1D4ED8" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.80s" repeatCount="indefinite" /></circle>
+  <rect x="314" y="624" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="320" y="630" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(325, 635) scale(1.5)"><polygon points="9,1.5 3,9 8,9 7,14.5 13,7 8,7" fill="#3ECF8E" /></g>
+  <text x="364" y="652.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Supabase</text>
+  <circle cx="548" cy="647" r="2.2" fill="#1D4ED8" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="2.05s" repeatCount="indefinite" /></circle>
+  <rect x="52" y="680" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="58" y="686" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(63, 691) scale(1.5)"><path d="M8.5 1.8 C9.2 4.4 12.2 6.2 12.2 9.4 C12.2 12 10.3 14.2 8 14.2 C5.7 14.2 3.8 12.2 3.8 9.6 C3.8 7.8 4.8 6.4 5.9 5.5 C5.7 7 6.5 7.6 7 7.6 C7 5.2 7.5 3.3 8.5 1.8 Z" fill="#FF5C00" /></g>
+  <text x="102" y="708.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Hono</text>
+  <circle cx="286" cy="703" r="2.2" fill="#1D4ED8" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="2.30s" repeatCount="indefinite" /></circle>
 
   <!-- District 04: Enterprise &amp; Infra -->
-  <polygon points="48,398 384,398 396,410 396,640 384,652 48,652 36,640 36,410" fill="url(#card-bg)" stroke="#CBD5E1" stroke-width="1.3">
+  <polygon points="630,444 1156,444 1168,456 1168,728 1156,740 630,740 618,728 618,456" fill="url(#card-bg)" stroke="#CBD5E1" stroke-width="1.4">
     <animate attributeName="stroke" values="#CBD5E1;#0284C7;#CBD5E1;#CBD5E1" keyTimes="0;0.16;0.34;1" dur="7.2s" begin="3.6s" repeatCount="indefinite" />
   </polygon>
-  <line x1="56" y1="398" x2="376" y2="398" stroke="#0284C7" stroke-width="1.4" opacity="0.35" />
-  <rect x="56" y="396.8" width="54" height="2.6" rx="1.3" fill="#0284C7">
-    <animate attributeName="x" values="56;322;56" dur="5.2s" begin="1.2s" repeatCount="indefinite" />
+  <line x1="640" y1="444" x2="1146" y2="444" stroke="#0284C7" stroke-width="1.5" opacity="0.35" />
+  <rect x="640" y="442.5" width="84" height="3" rx="1.5" fill="#0284C7">
+    <animate attributeName="x" values="640;1062;640" dur="5.2s" begin="1.2s" repeatCount="indefinite" />
   </rect>
   <!-- Index Pill -->
-  <rect x="52" y="412" width="26" height="20" rx="4" fill="#E2E8F0" stroke="#0284C7" stroke-width="0.9" stroke-opacity="0.7" />
-  <text x="65" y="426" text-anchor="middle" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">04</text>
-  <text x="86" y="427" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.2" font-weight="700" letter-spacing="0.8">ENTERPRISE &amp; INFRA</text>
+  <rect x="638" y="460" width="34" height="24" rx="5" fill="#E2E8F0" stroke="#0284C7" stroke-width="1" stroke-opacity="0.72" />
+  <text x="655" y="476.5" text-anchor="middle" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700">04</text>
+  <text x="682" y="478" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16.5" font-weight="700" letter-spacing="1.0">ENTERPRISE &amp; INFRA</text>
   <!-- Live 3-Bar Equalizer -->
-  <rect x="348" y="419" width="3.5" height="9" rx="1" fill="#0284C7"><animate attributeName="height" values="4;12;6;10;4" dur="1.7s" begin="0.6s" repeatCount="indefinite" /><animate attributeName="y" values="424;416;422;418;424" dur="1.7s" begin="0.6s" repeatCount="indefinite" /></rect>
-  <rect x="354" y="416" width="3.5" height="12" rx="1" fill="#0284C7"><animate attributeName="height" values="11;5;13;7;11" dur="2.1s" begin="0.9s" repeatCount="indefinite" /><animate attributeName="y" values="417;423;415;421;417" dur="2.1s" begin="0.9s" repeatCount="indefinite" /></rect>
-  <rect x="360" y="420" width="3.5" height="8" rx="1" fill="#0284C7"><animate attributeName="height" values="6;11;4;12;6" dur="1.9s" begin="0.4s" repeatCount="indefinite" /><animate attributeName="y" values="422;417;424;416;422" dur="1.9s" begin="0.4s" repeatCount="indefinite" /></rect>
+  <rect x="1104" y="468" width="5" height="12" rx="1.4" fill="#0284C7"><animate attributeName="height" values="5;16;8;13;5" dur="1.7s" begin="0.6s" repeatCount="indefinite" /><animate attributeName="y" values="475;464;472;467;475" dur="1.7s" begin="0.6s" repeatCount="indefinite" /></rect>
+  <rect x="1112" y="465" width="5" height="15" rx="1.4" fill="#0284C7"><animate attributeName="height" values="14;6;16;9;14" dur="2.1s" begin="0.9s" repeatCount="indefinite" /><animate attributeName="y" values="466;474;464;471;466" dur="2.1s" begin="0.9s" repeatCount="indefinite" /></rect>
+  <rect x="1120" y="469" width="5" height="11" rx="1.4" fill="#0284C7"><animate attributeName="height" values="7;15;5;16;7" dur="1.9s" begin="0.45s" repeatCount="indefinite" /><animate attributeName="y" values="473;465;475;464;473" dur="1.9s" begin="0.45s" repeatCount="indefinite" /></rect>
   <!-- Pulsing Radar LED -->
-  <circle cx="376" cy="422" r="5" fill="none" stroke="#0284C7" stroke-width="1"><animate attributeName="r" values="3.5;7.5;3.5" dur="2.4s" begin="3.6s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.8;0.1;0.8" dur="2.4s" begin="3.6s" repeatCount="indefinite" /></circle>
-  <circle cx="376" cy="422" r="2.4" fill="#0284C7" />
-  <line x1="52" y1="444" x2="380" y2="444" stroke="#CBD5E1" stroke-width="1" />
-  <rect x="52" y="454" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="58" y="460" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(62, 464) scale(1.25)"><circle cx="6.5" cy="6.5" r="4.5" fill="#038387" /><circle cx="10.5" cy="10" r="3.8" fill="#37C6D0" /><rect x="1.5" y="4.5" width="7" height="7" rx="1.2" fill="#005A5E" /><text x="5" y="10" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="6.5" font-weight="700">S</text></g>
-  <text x="92" y="478.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">SharePoint</text>
-  <rect x="222" y="454" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="228" y="460" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(232, 464) scale(1.25)"><circle cx="6.5" cy="6.5" r="4.5" fill="#038387" /><circle cx="10.5" cy="10" r="3.8" fill="#37C6D0" /><rect x="1.5" y="4.5" width="7" height="7" rx="1.2" fill="#005A5E" /><text x="5" y="10" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="6.5" font-weight="700">S</text></g>
-  <text x="262" y="478.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">SharePoint REST</text>
-  <rect x="52" y="503" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="58" y="509" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(62, 513) scale(1.25)"><rect x="0.5" y="2" width="15" height="12" rx="3" fill="#512BD4" /><text x="8" y="10.5" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="6.8" font-weight="800">.NET</text></g>
-  <text x="92" y="527.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">.NET</text>
-  <rect x="222" y="503" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="228" y="509" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(232, 513) scale(1.25)"><rect x="2" y="2.5" width="12" height="4.5" rx="1.2" fill="none" stroke="#38BDF8" stroke-width="1.3" /><rect x="2" y="9" width="12" height="4.5" rx="1.2" fill="none" stroke="#22D3EE" stroke-width="1.3" /><circle cx="4.5" cy="4.7" r="0.9" fill="#38BDF8" /><circle cx="4.5" cy="11.2" r="0.9" fill="#22D3EE" /><line x1="7.5" y1="4.7" x2="11.8" y2="4.7" stroke="#38BDF8" stroke-width="1" stroke-linecap="round" /><line x1="7.5" y1="11.2" x2="11.8" y2="11.2" stroke="#22D3EE" stroke-width="1" stroke-linecap="round" /></g>
-  <text x="262" y="527.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">IIS</text>
-  <rect x="52" y="552" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="58" y="558" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(62, 562) scale(1.25)"><rect x="2" y="2.5" width="12" height="4.5" rx="1.2" fill="none" stroke="#38BDF8" stroke-width="1.3" /><rect x="2" y="9" width="12" height="4.5" rx="1.2" fill="none" stroke="#22D3EE" stroke-width="1.3" /><circle cx="4.5" cy="4.7" r="0.9" fill="#38BDF8" /><circle cx="4.5" cy="11.2" r="0.9" fill="#22D3EE" /><line x1="7.5" y1="4.7" x2="11.8" y2="4.7" stroke="#38BDF8" stroke-width="1" stroke-linecap="round" /><line x1="7.5" y1="11.2" x2="11.8" y2="11.2" stroke="#22D3EE" stroke-width="1" stroke-linecap="round" /></g>
-  <text x="92" y="576.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Virtual Machines</text>
-  <rect x="222" y="552" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="228" y="558" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(232, 562) scale(1.25)"><polygon points="2,3.4 7.4,2.6 7.4,7.5 2,7.5" fill="#00A4EF" /><polygon points="8.6,2.4 14,1.6 14,7.5 8.6,7.5" fill="#7FBA00" /><polygon points="2,8.5 7.4,8.5 7.4,13.4 2,12.6" fill="#F25022" /><polygon points="8.6,8.5 14,8.5 14,14.4 8.6,13.6" fill="#FFB900" /></g>
-  <text x="262" y="576.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Microsoft 365</text>
+  <circle cx="1142" cy="472" r="5.5" fill="none" stroke="#0284C7" stroke-width="1.2"><animate attributeName="r" values="4.5;9;4.5" dur="2.4s" begin="3.6s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.85;0.12;0.85" dur="2.4s" begin="3.6s" repeatCount="indefinite" /></circle>
+  <circle cx="1142" cy="472" r="3" fill="#0284C7" />
+  <line x1="638" y1="500" x2="1148" y2="500" stroke="#CBD5E1" stroke-width="1.1" />
+  <rect x="638" y="512" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="644" y="518" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(649, 523) scale(1.5)"><circle cx="6.5" cy="6.5" r="4.5" fill="#038387" /><circle cx="10.5" cy="10" r="3.8" fill="#37C6D0" /><rect x="1.5" y="4.5" width="7" height="7" rx="1.2" fill="#005A5E" /><text x="5" y="10" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="6.5" font-weight="700">S</text></g>
+  <text x="688" y="540.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">SharePoint</text>
+  <circle cx="872" cy="535" r="2.2" fill="#0284C7" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.20s" repeatCount="indefinite" /></circle>
+  <rect x="900" y="512" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="906" y="518" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(911, 523) scale(1.5)"><circle cx="6.5" cy="6.5" r="4.5" fill="#038387" /><circle cx="10.5" cy="10" r="3.8" fill="#37C6D0" /><rect x="1.5" y="4.5" width="7" height="7" rx="1.2" fill="#005A5E" /><text x="5" y="10" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="6.5" font-weight="700">S</text></g>
+  <text x="950" y="540.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">SharePoint REST</text>
+  <circle cx="1134" cy="535" r="2.2" fill="#0284C7" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.45s" repeatCount="indefinite" /></circle>
+  <rect x="638" y="568" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="644" y="574" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(649, 579) scale(1.5)"><rect x="0.5" y="2" width="15" height="12" rx="3" fill="#512BD4" /><text x="8" y="10.5" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="6.8" font-weight="800">.NET</text></g>
+  <text x="688" y="596.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">.NET</text>
+  <circle cx="872" cy="591" r="2.2" fill="#0284C7" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.70s" repeatCount="indefinite" /></circle>
+  <rect x="900" y="568" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="906" y="574" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(911, 579) scale(1.5)"><rect x="2" y="2.5" width="12" height="4.5" rx="1.2" fill="none" stroke="#38BDF8" stroke-width="1.3" /><rect x="2" y="9" width="12" height="4.5" rx="1.2" fill="none" stroke="#22D3EE" stroke-width="1.3" /><circle cx="4.5" cy="4.7" r="0.9" fill="#38BDF8" /><circle cx="4.5" cy="11.2" r="0.9" fill="#22D3EE" /><line x1="7.5" y1="4.7" x2="11.8" y2="4.7" stroke="#38BDF8" stroke-width="1" stroke-linecap="round" /><line x1="7.5" y1="11.2" x2="11.8" y2="11.2" stroke="#22D3EE" stroke-width="1" stroke-linecap="round" /></g>
+  <text x="950" y="596.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">IIS</text>
+  <circle cx="1134" cy="591" r="2.2" fill="#0284C7" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.95s" repeatCount="indefinite" /></circle>
+  <rect x="638" y="624" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="644" y="630" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(649, 635) scale(1.5)"><rect x="2" y="2.5" width="12" height="4.5" rx="1.2" fill="none" stroke="#38BDF8" stroke-width="1.3" /><rect x="2" y="9" width="12" height="4.5" rx="1.2" fill="none" stroke="#22D3EE" stroke-width="1.3" /><circle cx="4.5" cy="4.7" r="0.9" fill="#38BDF8" /><circle cx="4.5" cy="11.2" r="0.9" fill="#22D3EE" /><line x1="7.5" y1="4.7" x2="11.8" y2="4.7" stroke="#38BDF8" stroke-width="1" stroke-linecap="round" /><line x1="7.5" y1="11.2" x2="11.8" y2="11.2" stroke="#22D3EE" stroke-width="1" stroke-linecap="round" /></g>
+  <text x="688" y="652.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Virtual Machines</text>
+  <circle cx="872" cy="647" r="2.2" fill="#0284C7" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="2.20s" repeatCount="indefinite" /></circle>
+  <rect x="900" y="624" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="906" y="630" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(911, 635) scale(1.5)"><polygon points="2,3.4 7.4,2.6 7.4,7.5 2,7.5" fill="#00A4EF" /><polygon points="8.6,2.4 14,1.6 14,7.5 8.6,7.5" fill="#7FBA00" /><polygon points="2,8.5 7.4,8.5 7.4,13.4 2,12.6" fill="#F25022" /><polygon points="8.6,8.5 14,8.5 14,14.4 8.6,13.6" fill="#FFB900" /></g>
+  <text x="950" y="652.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Microsoft 365</text>
+  <circle cx="1134" cy="647" r="2.2" fill="#0284C7" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="2.45s" repeatCount="indefinite" /></circle>
 
   <!-- District 05: DevOps &amp; Security -->
-  <polygon points="432,398 768,398 780,410 780,640 768,652 432,652 420,640 420,410" fill="url(#card-bg)" stroke="#CBD5E1" stroke-width="1.3">
+  <polygon points="44,776 570,776 582,788 582,1060 570,1072 44,1072 32,1060 32,788" fill="url(#card-bg)" stroke="#CBD5E1" stroke-width="1.4">
     <animate attributeName="stroke" values="#CBD5E1;#0891B2;#CBD5E1;#CBD5E1" keyTimes="0;0.16;0.34;1" dur="7.2s" begin="4.8s" repeatCount="indefinite" />
   </polygon>
-  <line x1="440" y1="398" x2="760" y2="398" stroke="#0891B2" stroke-width="1.4" opacity="0.35" />
-  <rect x="440" y="396.8" width="54" height="2.6" rx="1.3" fill="#0891B2">
-    <animate attributeName="x" values="440;706;440" dur="5.8s" begin="1.6s" repeatCount="indefinite" />
+  <line x1="54" y1="776" x2="560" y2="776" stroke="#0891B2" stroke-width="1.5" opacity="0.35" />
+  <rect x="54" y="774.5" width="84" height="3" rx="1.5" fill="#0891B2">
+    <animate attributeName="x" values="54;476;54" dur="5.8s" begin="1.6s" repeatCount="indefinite" />
   </rect>
   <!-- Index Pill -->
-  <rect x="436" y="412" width="26" height="20" rx="4" fill="#E2E8F0" stroke="#0891B2" stroke-width="0.9" stroke-opacity="0.7" />
-  <text x="449" y="426" text-anchor="middle" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">05</text>
-  <text x="470" y="427" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.2" font-weight="700" letter-spacing="0.8">DEVOPS &amp; SECURITY</text>
+  <rect x="52" y="792" width="34" height="24" rx="5" fill="#E2E8F0" stroke="#0891B2" stroke-width="1" stroke-opacity="0.72" />
+  <text x="69" y="808.5" text-anchor="middle" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700">05</text>
+  <text x="96" y="810" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16.5" font-weight="700" letter-spacing="1.0">DEVOPS &amp; SECURITY</text>
   <!-- Live 3-Bar Equalizer -->
-  <rect x="732" y="419" width="3.5" height="9" rx="1" fill="#0891B2"><animate attributeName="height" values="4;12;6;10;4" dur="1.7s" begin="0.8s" repeatCount="indefinite" /><animate attributeName="y" values="424;416;422;418;424" dur="1.7s" begin="0.8s" repeatCount="indefinite" /></rect>
-  <rect x="738" y="416" width="3.5" height="12" rx="1" fill="#0891B2"><animate attributeName="height" values="11;5;13;7;11" dur="2.1s" begin="1.2s" repeatCount="indefinite" /><animate attributeName="y" values="417;423;415;421;417" dur="2.1s" begin="1.2s" repeatCount="indefinite" /></rect>
-  <rect x="744" y="420" width="3.5" height="8" rx="1" fill="#0891B2"><animate attributeName="height" values="6;11;4;12;6" dur="1.9s" begin="0.6s" repeatCount="indefinite" /><animate attributeName="y" values="422;417;424;416;422" dur="1.9s" begin="0.6s" repeatCount="indefinite" /></rect>
+  <rect x="518" y="800" width="5" height="12" rx="1.4" fill="#0891B2"><animate attributeName="height" values="5;16;8;13;5" dur="1.7s" begin="0.8s" repeatCount="indefinite" /><animate attributeName="y" values="807;796;804;799;807" dur="1.7s" begin="0.8s" repeatCount="indefinite" /></rect>
+  <rect x="526" y="797" width="5" height="15" rx="1.4" fill="#0891B2"><animate attributeName="height" values="14;6;16;9;14" dur="2.1s" begin="1.2s" repeatCount="indefinite" /><animate attributeName="y" values="798;806;796;803;798" dur="2.1s" begin="1.2s" repeatCount="indefinite" /></rect>
+  <rect x="534" y="801" width="5" height="11" rx="1.4" fill="#0891B2"><animate attributeName="height" values="7;15;5;16;7" dur="1.9s" begin="0.60s" repeatCount="indefinite" /><animate attributeName="y" values="805;797;807;796;805" dur="1.9s" begin="0.60s" repeatCount="indefinite" /></rect>
   <!-- Pulsing Radar LED -->
-  <circle cx="760" cy="422" r="5" fill="none" stroke="#0891B2" stroke-width="1"><animate attributeName="r" values="3.5;7.5;3.5" dur="2.4s" begin="4.8s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.8;0.1;0.8" dur="2.4s" begin="4.8s" repeatCount="indefinite" /></circle>
-  <circle cx="760" cy="422" r="2.4" fill="#0891B2" />
-  <line x1="436" y1="444" x2="764" y2="444" stroke="#CBD5E1" stroke-width="1" />
-  <rect x="436" y="454" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="442" y="460" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(446, 464) scale(1.25)"><rect x="3" y="3" width="10" height="10" rx="2" transform="rotate(45 8 8)" fill="#F05032" /><circle cx="8" cy="5.5" r="1.2" fill="#FFFFFF" /><circle cx="8" cy="10.5" r="1.2" fill="#FFFFFF" /><line x1="8" y1="6.7" x2="8" y2="9.3" stroke="#FFFFFF" stroke-width="1.2" /></g>
-  <text x="476" y="478.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Git</text>
-  <rect x="606" y="454" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="612" y="460" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(616, 464) scale(1.25)"><circle cx="8" cy="8" r="6.4" fill="none" stroke="#94A3B8" stroke-width="1.3" /><circle cx="5.4" cy="5.8" r="1.4" fill="#22D3EE" /><circle cx="10.6" cy="5.8" r="1.4" fill="#22D3EE" /><circle cx="8" cy="11" r="1.4" fill="#38BDF8" /><path d="M5.4 7.2 V8.6 Q5.4 10 6.8 10.4 M10.6 7.2 V8.6 Q10.6 10 9.2 10.4" fill="none" stroke="#38BDF8" stroke-width="1.2" /></g>
-  <text x="646" y="478.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">GitHub</text>
-  <rect x="436" y="503" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="442" y="509" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(446, 513) scale(1.25)"><circle cx="8" cy="8" r="6.3" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="6 2.5" /><polygon points="6.6,5.2 11.4,8 6.6,10.8" fill="#22D3EE" /></g>
-  <text x="476" y="527.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">GitHub Actions</text>
-  <rect x="606" y="503" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="612" y="509" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(616, 513) scale(1.25)"><path d="M8 1.6 L13.5 3.6 V8 C13.5 11.2 11.1 13.4 8 14.5 C4.9 13.4 2.5 11.2 2.5 8 V3.6 Z" fill="none" stroke="#22D3EE" stroke-width="1.35" /><path d="M5.4 8.2 L7.2 10 L10.8 6.2" fill="none" stroke="#34D399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></g>
-  <text x="646" y="527.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Dependabot</text>
-  <rect x="436" y="552" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="442" y="558" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(446, 562) scale(1.25)"><rect x="3.2" y="7" width="9.6" height="7" rx="1.6" fill="none" stroke="#38BDF8" stroke-width="1.35" /><path d="M5.2 7 V5 A2.8 2.8 0 0 1 10.8 5 V7" fill="none" stroke="#22D3EE" stroke-width="1.35" /><circle cx="8" cy="10.5" r="1.3" fill="#22D3EE" /></g>
-  <text x="476" y="576.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">SHA Pinning</text>
-  <rect x="606" y="552" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="612" y="558" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(616, 562) scale(1.25)"><rect x="2" y="8" width="12" height="4.5" rx="1.5" fill="#2496ED" /><rect x="4" y="5" width="2.5" height="2.3" fill="#2496ED" /><rect x="7" y="5" width="2.5" height="2.3" fill="#2496ED" /><rect x="7" y="2.3" width="2.5" height="2.3" fill="#38BDF8" /></g>
-  <text x="646" y="576.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Docker</text>
+  <circle cx="556" cy="804" r="5.5" fill="none" stroke="#0891B2" stroke-width="1.2"><animate attributeName="r" values="4.5;9;4.5" dur="2.4s" begin="4.8s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.85;0.12;0.85" dur="2.4s" begin="4.8s" repeatCount="indefinite" /></circle>
+  <circle cx="556" cy="804" r="3" fill="#0891B2" />
+  <line x1="52" y1="832" x2="562" y2="832" stroke="#CBD5E1" stroke-width="1.1" />
+  <rect x="52" y="844" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="58" y="850" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(63, 855) scale(1.5)"><rect x="3" y="3" width="10" height="10" rx="2" transform="rotate(45 8 8)" fill="#F05032" /><circle cx="8" cy="5.5" r="1.2" fill="#FFFFFF" /><circle cx="8" cy="10.5" r="1.2" fill="#FFFFFF" /><line x1="8" y1="6.7" x2="8" y2="9.3" stroke="#FFFFFF" stroke-width="1.2" /></g>
+  <text x="102" y="872.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Git</text>
+  <circle cx="286" cy="867" r="2.2" fill="#0891B2" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.60s" repeatCount="indefinite" /></circle>
+  <rect x="314" y="844" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="320" y="850" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(325, 855) scale(1.5)"><circle cx="8" cy="8" r="6.4" fill="none" stroke="#94A3B8" stroke-width="1.3" /><circle cx="5.4" cy="5.8" r="1.4" fill="#22D3EE" /><circle cx="10.6" cy="5.8" r="1.4" fill="#22D3EE" /><circle cx="8" cy="11" r="1.4" fill="#38BDF8" /><path d="M5.4 7.2 V8.6 Q5.4 10 6.8 10.4 M10.6 7.2 V8.6 Q10.6 10 9.2 10.4" fill="none" stroke="#38BDF8" stroke-width="1.2" /></g>
+  <text x="364" y="872.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">GitHub</text>
+  <circle cx="548" cy="867" r="2.2" fill="#0891B2" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="1.85s" repeatCount="indefinite" /></circle>
+  <rect x="52" y="900" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="58" y="906" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(63, 911) scale(1.5)"><circle cx="8" cy="8" r="6.3" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="6 2.5" /><polygon points="6.6,5.2 11.4,8 6.6,10.8" fill="#22D3EE" /></g>
+  <text x="102" y="928.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">GitHub Actions</text>
+  <circle cx="286" cy="923" r="2.2" fill="#0891B2" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="2.10s" repeatCount="indefinite" /></circle>
+  <rect x="314" y="900" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="320" y="906" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(325, 911) scale(1.5)"><path d="M8 1.6 L13.5 3.6 V8 C13.5 11.2 11.1 13.4 8 14.5 C4.9 13.4 2.5 11.2 2.5 8 V3.6 Z" fill="none" stroke="#22D3EE" stroke-width="1.35" /><path d="M5.4 8.2 L7.2 10 L10.8 6.2" fill="none" stroke="#34D399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <text x="364" y="928.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Dependabot</text>
+  <circle cx="548" cy="923" r="2.2" fill="#0891B2" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="2.35s" repeatCount="indefinite" /></circle>
+  <rect x="52" y="956" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="58" y="962" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(63, 967) scale(1.5)"><rect x="3.2" y="7" width="9.6" height="7" rx="1.6" fill="none" stroke="#38BDF8" stroke-width="1.35" /><path d="M5.2 7 V5 A2.8 2.8 0 0 1 10.8 5 V7" fill="none" stroke="#22D3EE" stroke-width="1.35" /><circle cx="8" cy="10.5" r="1.3" fill="#22D3EE" /></g>
+  <text x="102" y="984.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">SHA Pinning</text>
+  <circle cx="286" cy="979" r="2.2" fill="#0891B2" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="2.60s" repeatCount="indefinite" /></circle>
+  <rect x="314" y="956" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="320" y="962" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(325, 967) scale(1.5)"><rect x="2" y="8" width="12" height="4.5" rx="1.5" fill="#2496ED" /><rect x="4" y="5" width="2.5" height="2.3" fill="#2496ED" /><rect x="7" y="5" width="2.5" height="2.3" fill="#2496ED" /><rect x="7" y="2.3" width="2.5" height="2.3" fill="#38BDF8" /></g>
+  <text x="364" y="984.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Docker</text>
+  <circle cx="548" cy="979" r="2.2" fill="#0891B2" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="2.85s" repeatCount="indefinite" /></circle>
 
   <!-- District 06: UI/UX &amp; AI Engineering -->
-  <polygon points="816,398 1152,398 1164,410 1164,640 1152,652 816,652 804,640 804,410" fill="url(#card-bg)" stroke="#CBD5E1" stroke-width="1.3">
+  <polygon points="630,776 1156,776 1168,788 1168,1060 1156,1072 630,1072 618,1060 618,788" fill="url(#card-bg)" stroke="#CBD5E1" stroke-width="1.4">
     <animate attributeName="stroke" values="#CBD5E1;#1D4ED8;#CBD5E1;#CBD5E1" keyTimes="0;0.16;0.34;1" dur="7.2s" begin="6.0s" repeatCount="indefinite" />
   </polygon>
-  <line x1="824" y1="398" x2="1144" y2="398" stroke="#1D4ED8" stroke-width="1.4" opacity="0.35" />
-  <rect x="824" y="396.8" width="54" height="2.6" rx="1.3" fill="#1D4ED8">
-    <animate attributeName="x" values="824;1090;824" dur="6.4s" begin="2.0s" repeatCount="indefinite" />
+  <line x1="640" y1="776" x2="1146" y2="776" stroke="#1D4ED8" stroke-width="1.5" opacity="0.35" />
+  <rect x="640" y="774.5" width="84" height="3" rx="1.5" fill="#1D4ED8">
+    <animate attributeName="x" values="640;1062;640" dur="6.4s" begin="2.0s" repeatCount="indefinite" />
   </rect>
   <!-- Index Pill -->
-  <rect x="820" y="412" width="26" height="20" rx="4" fill="#E2E8F0" stroke="#1D4ED8" stroke-width="0.9" stroke-opacity="0.7" />
-  <text x="833" y="426" text-anchor="middle" fill="#1D4ED8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700">06</text>
-  <text x="854" y="427" fill="#1D4ED8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.2" font-weight="700" letter-spacing="0.8">UI/UX &amp; AI ENGINEERING</text>
+  <rect x="638" y="792" width="34" height="24" rx="5" fill="#E2E8F0" stroke="#1D4ED8" stroke-width="1" stroke-opacity="0.72" />
+  <text x="655" y="808.5" text-anchor="middle" fill="#1D4ED8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700">06</text>
+  <text x="682" y="810" fill="#1D4ED8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16.5" font-weight="700" letter-spacing="1.0">UI/UX &amp; AI ENGINEERING</text>
   <!-- Live 3-Bar Equalizer -->
-  <rect x="1116" y="419" width="3.5" height="9" rx="1" fill="#1D4ED8"><animate attributeName="height" values="4;12;6;10;4" dur="1.7s" begin="1.0s" repeatCount="indefinite" /><animate attributeName="y" values="424;416;422;418;424" dur="1.7s" begin="1.0s" repeatCount="indefinite" /></rect>
-  <rect x="1122" y="416" width="3.5" height="12" rx="1" fill="#1D4ED8"><animate attributeName="height" values="11;5;13;7;11" dur="2.1s" begin="1.5s" repeatCount="indefinite" /><animate attributeName="y" values="417;423;415;421;417" dur="2.1s" begin="1.5s" repeatCount="indefinite" /></rect>
-  <rect x="1128" y="420" width="3.5" height="8" rx="1" fill="#1D4ED8"><animate attributeName="height" values="6;11;4;12;6" dur="1.9s" begin="0.8s" repeatCount="indefinite" /><animate attributeName="y" values="422;417;424;416;422" dur="1.9s" begin="0.8s" repeatCount="indefinite" /></rect>
+  <rect x="1104" y="800" width="5" height="12" rx="1.4" fill="#1D4ED8"><animate attributeName="height" values="5;16;8;13;5" dur="1.7s" begin="1.0s" repeatCount="indefinite" /><animate attributeName="y" values="807;796;804;799;807" dur="1.7s" begin="1.0s" repeatCount="indefinite" /></rect>
+  <rect x="1112" y="797" width="5" height="15" rx="1.4" fill="#1D4ED8"><animate attributeName="height" values="14;6;16;9;14" dur="2.1s" begin="1.5s" repeatCount="indefinite" /><animate attributeName="y" values="798;806;796;803;798" dur="2.1s" begin="1.5s" repeatCount="indefinite" /></rect>
+  <rect x="1120" y="801" width="5" height="11" rx="1.4" fill="#1D4ED8"><animate attributeName="height" values="7;15;5;16;7" dur="1.9s" begin="0.75s" repeatCount="indefinite" /><animate attributeName="y" values="805;797;807;796;805" dur="1.9s" begin="0.75s" repeatCount="indefinite" /></rect>
   <!-- Pulsing Radar LED -->
-  <circle cx="1144" cy="422" r="5" fill="none" stroke="#1D4ED8" stroke-width="1"><animate attributeName="r" values="3.5;7.5;3.5" dur="2.4s" begin="6.0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.8;0.1;0.8" dur="2.4s" begin="6.0s" repeatCount="indefinite" /></circle>
-  <circle cx="1144" cy="422" r="2.4" fill="#1D4ED8" />
-  <line x1="820" y1="444" x2="1148" y2="444" stroke="#CBD5E1" stroke-width="1" />
-  <rect x="820" y="454" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="826" y="460" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(830, 464) scale(1.25)"><circle cx="6" cy="4" r="2" fill="#F24E1E" /><circle cx="10" cy="4" r="2" fill="#FF7262" /><circle cx="6" cy="8" r="2" fill="#A259FF" /><circle cx="10" cy="8" r="2" fill="#1ABCFE" /><circle cx="6" cy="12" r="2" fill="#0ACF83" /></g>
-  <text x="860" y="478.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Figma</text>
-  <rect x="990" y="454" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="996" y="460" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(1000, 464) scale(1.25)"><rect x="2" y="2" width="5.2" height="5.2" rx="1.2" fill="#38BDF8" /><rect x="8.8" y="2" width="5.2" height="5.2" rx="1.2" fill="none" stroke="#22D3EE" stroke-width="1.3" /><rect x="2" y="8.8" width="5.2" height="5.2" rx="1.2" fill="none" stroke="#22D3EE" stroke-width="1.3" /><rect x="8.8" y="8.8" width="5.2" height="5.2" rx="1.2" fill="#2563EB" /></g>
-  <text x="1030" y="478.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Design Systems</text>
-  <rect x="820" y="503" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="826" y="509" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(830, 513) scale(1.25)"><path d="M8 1.5 L9.4 6.6 L14.5 8 L9.4 9.4 L8 14.5 L6.6 9.4 L1.5 8 L6.6 6.6 Z" fill="#22D3EE" /></g>
-  <text x="860" y="527.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">AI-Assisted Dev</text>
-  <rect x="990" y="503" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="996" y="509" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(1000, 513) scale(1.25)"><circle cx="8" cy="3.6" r="2" fill="#22D3EE" /><circle cx="3.4" cy="11.8" r="2" fill="#38BDF8" /><circle cx="12.6" cy="11.8" r="2" fill="#38BDF8" /><path d="M7 5.3 L4.4 10.1 M9 5.3 L11.6 10.1 M5.4 11.8 H10.6" stroke="#22D3EE" stroke-width="1.2" /></g>
-  <text x="1030" y="527.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">AI Agents &amp; MCP</text>
-  <rect x="820" y="552" width="158" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <rect x="826" y="558" width="28" height="28" rx="6" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
-  <g transform="translate(830, 562) scale(1.25)"><path d="M8 1.5 L9.4 6.6 L14.5 8 L9.4 9.4 L8 14.5 L6.6 9.4 L1.5 8 L6.6 6.6 Z" fill="#22D3EE" /></g>
-  <text x="860" y="576.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Prompt Eng.</text>
+  <circle cx="1142" cy="804" r="5.5" fill="none" stroke="#1D4ED8" stroke-width="1.2"><animate attributeName="r" values="4.5;9;4.5" dur="2.4s" begin="6.0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.85;0.12;0.85" dur="2.4s" begin="6.0s" repeatCount="indefinite" /></circle>
+  <circle cx="1142" cy="804" r="3" fill="#1D4ED8" />
+  <line x1="638" y1="832" x2="1148" y2="832" stroke="#CBD5E1" stroke-width="1.1" />
+  <rect x="638" y="844" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="644" y="850" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(649, 855) scale(1.5)"><circle cx="6" cy="4" r="2" fill="#F24E1E" /><circle cx="10" cy="4" r="2" fill="#FF7262" /><circle cx="6" cy="8" r="2" fill="#A259FF" /><circle cx="10" cy="8" r="2" fill="#1ABCFE" /><circle cx="6" cy="12" r="2" fill="#0ACF83" /></g>
+  <text x="688" y="872.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Figma</text>
+  <circle cx="872" cy="867" r="2.2" fill="#1D4ED8" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="2.00s" repeatCount="indefinite" /></circle>
+  <rect x="900" y="844" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="906" y="850" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(911, 855) scale(1.5)"><rect x="2" y="2" width="5.2" height="5.2" rx="1.2" fill="#38BDF8" /><rect x="8.8" y="2" width="5.2" height="5.2" rx="1.2" fill="none" stroke="#22D3EE" stroke-width="1.3" /><rect x="2" y="8.8" width="5.2" height="5.2" rx="1.2" fill="none" stroke="#22D3EE" stroke-width="1.3" /><rect x="8.8" y="8.8" width="5.2" height="5.2" rx="1.2" fill="#2563EB" /></g>
+  <text x="950" y="872.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Design Systems</text>
+  <circle cx="1134" cy="867" r="2.2" fill="#1D4ED8" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="2.25s" repeatCount="indefinite" /></circle>
+  <rect x="638" y="900" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="644" y="906" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(649, 911) scale(1.5)"><path d="M8 1.5 L9.4 6.6 L14.5 8 L9.4 9.4 L8 14.5 L6.6 9.4 L1.5 8 L6.6 6.6 Z" fill="#22D3EE" /></g>
+  <text x="688" y="928.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">AI-Assisted Dev</text>
+  <circle cx="872" cy="923" r="2.2" fill="#1D4ED8" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="2.50s" repeatCount="indefinite" /></circle>
+  <rect x="900" y="900" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="906" y="906" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(911, 911) scale(1.5)"><circle cx="8" cy="3.6" r="2" fill="#22D3EE" /><circle cx="3.4" cy="11.8" r="2" fill="#38BDF8" /><circle cx="12.6" cy="11.8" r="2" fill="#38BDF8" /><path d="M7 5.3 L4.4 10.1 M9 5.3 L11.6 10.1 M5.4 11.8 H10.6" stroke="#22D3EE" stroke-width="1.2" /></g>
+  <text x="950" y="928.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">AI Agents &amp; MCP</text>
+  <circle cx="1134" cy="923" r="2.2" fill="#1D4ED8" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="2.75s" repeatCount="indefinite" /></circle>
+  <rect x="638" y="956" width="248" height="46" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <rect x="644" y="962" width="34" height="34" rx="7" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.8" />
+  <g transform="translate(649, 967) scale(1.5)"><path d="M8 1.5 L9.4 6.6 L14.5 8 L9.4 9.4 L8 14.5 L6.6 9.4 L1.5 8 L6.6 6.6 Z" fill="#22D3EE" /></g>
+  <text x="688" y="984.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Prompt Eng.</text>
+  <circle cx="872" cy="979" r="2.2" fill="#1D4ED8" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="3.00s" repeatCount="indefinite" /></circle>
 
   <!-- Complementary Capabilities Bar -->
-  <polygon points="46,676 1154,676 1164,686 1164,724 1154,734 46,734 36,724 36,686" fill="url(#card-bg)" stroke="#CBD5E1" stroke-width="1.2" />
-  <rect x="36" y="688" width="4" height="34" fill="#0891B2" />
-  <text x="56" y="709" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="1.0">COMPLEMENTARY</text>
-  <rect x="186" y="689" width="92" height="32" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <g transform="translate(194, 696) scale(1.12)"><rect x="0.5" y="1.5" width="15" height="13" rx="3" fill="#512BD4" /><text x="8" y="11" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="8.2" font-weight="800">C#</text></g>
-  <text x="218" y="709.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">C#</text>
-  <rect x="290" y="689" width="92" height="32" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <g transform="translate(298, 696) scale(1.12)"><rect x="1" y="2" width="14" height="12" rx="2.5" fill="#1E293B" stroke="#34D399" stroke-width="1.1" /><path d="M4.2 6 L7 8.4 L4.2 10.8 M8 10.8 H11.4" fill="none" stroke="#34D399" stroke-width="1.35" stroke-linecap="round" /></g>
-  <text x="322" y="709.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Bash</text>
-  <rect x="394" y="689" width="169" height="32" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
-  <g transform="translate(402, 696) scale(1.12)"><path d="M4 1.8 H9.5 L12.5 4.8 V14.2 H4 Z" fill="none" stroke="#38BDF8" stroke-width="1.25" stroke-linejoin="round" /><line x1="5.8" y1="7.5" x2="10.7" y2="7.5" stroke="#22D3EE" stroke-width="1.1" /><line x1="5.8" y1="10" x2="10.7" y2="10" stroke="#22D3EE" stroke-width="1.1" /><line x1="5.8" y1="12.2" x2="9" y2="12.2" stroke="#38BDF8" stroke-width="1.1" /></g>
-  <text x="426" y="709.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">File Processing</text>
-  <circle cx="916" cy="705" r="3" fill="#0891B2"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" /></circle>
-  <text x="1146" y="709" text-anchor="end" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11">MODULAR ARCHITECTURE · ZERO-JS SVG</text>
+  <polygon points="42,1096 1158,1096 1168,1106 1168,1154 1158,1164 42,1164 32,1154 32,1106" fill="url(#card-bg)" stroke="#CBD5E1" stroke-width="1.3" />
+  <rect x="32" y="1108" width="4" height="44" fill="#0891B2" />
+  <text x="54" y="1135" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="700" letter-spacing="1.1">COMPLEMENTARY</text>
+  <rect x="196" y="1110" width="108" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <g transform="translate(206, 1119) scale(1.35)"><rect x="0.5" y="1.5" width="15" height="13" rx="3" fill="#512BD4" /><text x="8" y="11" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="8.2" font-weight="800">C#</text></g>
+  <text x="236" y="1135.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">C#</text>
+  <rect x="318" y="1110" width="108" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <g transform="translate(328, 1119) scale(1.35)"><rect x="1" y="2" width="14" height="12" rx="2.5" fill="#1E293B" stroke="#34D399" stroke-width="1.1" /><path d="M4.2 6 L7 8.4 L4.2 10.8 M8 10.8 H11.4" fill="none" stroke="#34D399" stroke-width="1.35" stroke-linecap="round" /></g>
+  <text x="358" y="1135.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">Bash</text>
+  <rect x="440" y="1110" width="199" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <g transform="translate(450, 1119) scale(1.35)"><path d="M4 1.8 H9.5 L12.5 4.8 V14.2 H4 Z" fill="none" stroke="#38BDF8" stroke-width="1.25" stroke-linejoin="round" /><line x1="5.8" y1="7.5" x2="10.7" y2="7.5" stroke="#22D3EE" stroke-width="1.1" /><line x1="5.8" y1="10" x2="10.7" y2="10" stroke="#22D3EE" stroke-width="1.1" /><line x1="5.8" y1="12.2" x2="9" y2="12.2" stroke="#38BDF8" stroke-width="1.1" /></g>
+  <text x="480" y="1135.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">File Processing</text>
+  <circle cx="876" cy="1130" r="3.5" fill="#0891B2"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" /></circle>
+  <text x="1148" y="1135" text-anchor="end" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5">MODULAR ARCHITECTURE · ZERO-JS SVG</text>
 </svg>

@@ -1,8 +1,9 @@
 """Generator for assets/generated/engineering-ecosystem-{theme}.svg.
 
-Renders enlarged modular sci-fi HUD technology districts with bespoke vector icons,
-an open central animated data bus highway, gliding top-rail scanner beams,
-live 3-bar equalizer meters, and a chamfered complementary chips bar.
+Renders large-format 2x3 sci-fi HUD technology districts with bespoke vector icons,
+an animated crossbar PCB network (vertical spine + dual horizontal highways),
+gliding top-rail scanner beams, live 3-bar equalizer meters, and a chamfered
+complementary chips bar.
 """
 
 from __future__ import annotations
@@ -249,8 +250,8 @@ def _short_label(name: str) -> str:
 
 
 def render_ecosystem(tech_config: dict[str, Any], theme: dict[str, Any]) -> str:
-    """Render enlarged 1200x760 Engineering Ecosystem HUD with bespoke icons and live circuit bus."""
-    w, h = 1200, 760
+    """Render large-format 1200x1190 2x3 Engineering Ecosystem HUD with bespoke icons and crossbar PCB bus."""
+    w, h = 1200, 1190
     t = theme
     is_light = t.get("name") == "light"
     districts = tech_config["districts"]
@@ -265,7 +266,7 @@ def render_ecosystem(tech_config: dict[str, Any], theme: dict[str, Any]) -> str:
             w,
             h,
             "Engineering Ecosystem — Technology Architecture",
-            "Enlarged sci-fi HUD technology districts with bespoke vector icons, central animated data bus, scanner beams, and live telemetry meters.",
+            "Large-format 2x3 sci-fi HUD technology districts with bespoke vector icons, animated crossbar PCB network, scanner beams, and live telemetry meters.",
         ),
         "  <defs>",
         '    <linearGradient id="eco-bg" x1="0%" y1="0%" x2="100%" y2="100%">',
@@ -278,7 +279,7 @@ def render_ecosystem(tech_config: dict[str, Any], theme: dict[str, Any]) -> str:
         "    </linearGradient>",
         '    <radialGradient id="eco-glow" cx="50%" cy="50%" r="50%">',
         f'      <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="{"0.10" if is_light else "0.16"}" />',
-        f'      <stop offset="70%" stop-color="{t["primary"]}" stop-opacity="0.04" />',
+        f'      <stop offset="68%" stop-color="{t["primary"]}" stop-opacity="0.04" />',
         f'      <stop offset="100%" stop-color="{t["bg"]}" stop-opacity="0" />',
         "    </radialGradient>",
         '    <linearGradient id="packet-lr" x1="0%" y1="0%" x2="100%" y2="0%">',
@@ -289,80 +290,117 @@ def render_ecosystem(tech_config: dict[str, Any], theme: dict[str, Any]) -> str:
         f'      <stop offset="0%" stop-color="{t["secondary"]}" stop-opacity="0" />',
         f'      <stop offset="100%" stop-color="{t["secondary"]}" stop-opacity="1" />',
         "    </linearGradient>",
-        '    <pattern id="eco-grid" width="36" height="36" patternUnits="userSpaceOnUse">',
-        f'      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="{t["grid"]}" stroke-width="0.9" stroke-opacity="{"0.45" if is_light else "0.38"}" />',
+        '    <linearGradient id="packet-tb" x1="0%" y1="0%" x2="0%" y2="100%">',
+        f'      <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0" />',
+        f'      <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="1" />',
+        "    </linearGradient>",
+        '    <linearGradient id="packet-bt" x1="0%" y1="100%" x2="0%" y2="0%">',
+        f'      <stop offset="0%" stop-color="{t["secondary"]}" stop-opacity="0" />',
+        f'      <stop offset="100%" stop-color="{t["secondary"]}" stop-opacity="1" />',
+        "    </linearGradient>",
+        '    <pattern id="eco-grid" width="40" height="40" patternUnits="userSpaceOnUse">',
+        f'      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="{t["grid"]}" stroke-width="0.9" stroke-opacity="{"0.45" if is_light else "0.38"}" />',
         "    </pattern>",
         "  </defs>",
         "",
         f'  <rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18" fill="url(#eco-bg)" stroke="{t["border"]}" stroke-width="1.5" />',
         f'  <rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="18" fill="url(#eco-grid)" />',
-        '  <ellipse cx="600" cy="380" rx="520" ry="260" fill="url(#eco-glow)">',
+        '  <ellipse cx="600" cy="595" rx="540" ry="440" fill="url(#eco-glow)">',
         '    <animate attributeName="opacity" values="0.65;1;0.65" dur="6s" repeatCount="indefinite" />',
         "  </ellipse>",
         "",
         "  <!-- Unified 4-Corner HUD Brackets -->",
-        f'  <path d="M 18 44 V 18 H 44" fill="none" stroke="{t["accent"]}" stroke-width="1.8" stroke-linecap="round" opacity="0.75" />',
-        f'  <path d="M {w - 44} 18 H {w - 18} V 44" fill="none" stroke="{t["accent"]}" stroke-width="1.8" stroke-linecap="round" opacity="0.75" />',
-        f'  <path d="M 18 {h - 44} V {h - 18} H 44" fill="none" stroke="{t["secondary"]}" stroke-width="1.8" stroke-linecap="round" opacity="0.75" />',
-        f'  <path d="M {w - 44} {h - 18} H {w - 18} V {h - 44}" fill="none" stroke="{t["secondary"]}" stroke-width="1.8" stroke-linecap="round" opacity="0.75" />',
+        f'  <path d="M 18 44 V 18 H 44" fill="none" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round" opacity="0.78" />',
+        f'  <path d="M {w - 44} 18 H {w - 18} V 44" fill="none" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round" opacity="0.78" />',
+        f'  <path d="M 18 {h - 44} V {h - 18} H 44" fill="none" stroke="{t["secondary"]}" stroke-width="2" stroke-linecap="round" opacity="0.78" />',
+        f'  <path d="M {w - 44} {h - 18} H {w - 18} V {h - 44}" fill="none" stroke="{t["secondary"]}" stroke-width="2" stroke-linecap="round" opacity="0.78" />',
         "",
         "  <!-- Header -->",
-        f'  <text x="42" y="35" fill="{t["accent"]}" font-family="{FONT_MONO}" font-size="11" font-weight="600" letter-spacing="1.3">TECHNICAL ARCHITECTURE · {len(districts)} CAPABILITY DISTRICTS</text>',
-        f'  <text x="42" y="65" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="28" font-weight="700" letter-spacing="-0.4">Engineering Ecosystem</text>',
-        f'  <text x="42" y="88" fill="{t["text_secondary"]}" font-family="{FONT_SANS}" font-size="13.5">Core capabilities, enterprise platforms, data &amp; automation tooling organized by domain</text>',
+        f'  <text x="36" y="38" fill="{t["accent"]}" font-family="{FONT_MONO}" font-size="13" font-weight="600" letter-spacing="1.4">TECHNICAL ARCHITECTURE · {len(districts)} CAPABILITY DISTRICTS</text>',
+        f'  <text x="36" y="74" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="34" font-weight="700" letter-spacing="-0.5">Engineering Ecosystem</text>',
+        f'  <text x="36" y="98" fill="{t["text_secondary"]}" font-family="{FONT_SANS}" font-size="16">Core capabilities, enterprise platforms, data &amp; automation tooling organized by domain</text>',
         "",
         "  <!-- Top-Right Live Telemetry Pill -->",
-        f'  <rect x="912" y="26" width="252" height="32" rx="8" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.2" />',
-        f'  <circle cx="930" cy="42" r="3.6" fill="{t["accent"]}">',
+        f'  <rect x="868" y="28" width="300" height="38" rx="9" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.2" />',
+        f'  <circle cx="890" cy="47" r="4.2" fill="{t["accent"]}">',
         '    <animate attributeName="opacity" values="0.35;1;0.35" dur="2s" repeatCount="indefinite" />',
         "  </circle>",
-        f'  <text x="944" y="46" fill="{t["text_primary"]}" font-family="{FONT_MONO}" font-size="11" font-weight="600">{len(districts)} DISTRICTS · {total_caps} CAPABILITIES</text>',
+        f'  <text x="906" y="51.5" fill="{t["text_primary"]}" font-family="{FONT_MONO}" font-size="13" font-weight="700" letter-spacing="0.4">{len(districts)} DISTRICTS · {total_caps} CAPABILITIES</text>',
         "",
-        "  <!-- Open Central Data Bus Highway (y=380) -->",
-        f'  <line x1="64" y1="380" x2="1136" y2="380" stroke="{t["border"]}" stroke-width="2" />',
-        f'  <line x1="64" y1="380" x2="1136" y2="380" stroke="{t["accent"]}" stroke-width="1.8" stroke-dasharray="14 22" opacity="0.72">',
+        "  <!-- Central Vertical PCB Spine (x=600, y=148..1044) -->",
+        f'  <line x1="600" y1="148" x2="600" y2="1044" stroke="{t["border"]}" stroke-width="2.2" />',
+        f'  <line x1="600" y1="148" x2="600" y2="1044" stroke="{t["accent"]}" stroke-width="1.8" stroke-dasharray="14 22" opacity="0.72">',
         '    <animate attributeName="stroke-dashoffset" from="0" to="-72" dur="3.6s" repeatCount="indefinite" />',
         "  </line>",
-        "  <!-- Streaming Data Packet L->R -->",
+        "  <!-- Vertical Packet T->B -->",
         "  <g>",
-        '    <rect x="-24" y="-1.5" width="24" height="3" rx="1.5" fill="url(#packet-lr)" />',
-        f'    <circle cx="0" cy="0" r="3.2" fill="{t["accent"]}" />',
-        '    <animateTransform attributeName="transform" type="translate" values="64 380;1136 380" dur="4.8s" repeatCount="indefinite" />',
+        '    <rect x="-1.6" y="-28" width="3.2" height="28" rx="1.6" fill="url(#packet-tb)" />',
+        f'    <circle cx="0" cy="0" r="3.4" fill="{t["accent"]}" />',
+        '    <animateTransform attributeName="transform" type="translate" values="600 148;600 1044" dur="5.2s" repeatCount="indefinite" />',
         "  </g>",
-        "  <!-- Streaming Data Packet R->L -->",
+        "  <!-- Vertical Packet B->T -->",
         "  <g>",
-        '    <rect x="0" y="-1.5" width="24" height="3" rx="1.5" fill="url(#packet-rl)" />',
-        f'    <circle cx="0" cy="0" r="3" fill="{t["secondary"]}" />',
-        '    <animateTransform attributeName="transform" type="translate" values="1136 380;64 380" dur="5.6s" repeatCount="indefinite" />',
+        '    <rect x="-1.6" y="0" width="3.2" height="28" rx="1.6" fill="url(#packet-bt)" />',
+        f'    <circle cx="0" cy="0" r="3.2" fill="{t["secondary"]}" />',
+        '    <animateTransform attributeName="transform" type="translate" values="600 1044;600 148" dur="6.0s" repeatCount="indefinite" />',
         "  </g>",
-        "  <!-- Horizontal Inter-Column Bridges -->",
-        f'  <line x1="396" y1="235" x2="420" y2="235" stroke="{t["accent"]}" stroke-width="1.6" opacity="0.6" />',
-        f'  <circle cx="408" cy="235" r="2.6" fill="{t["accent"]}"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.1s" repeatCount="indefinite" /></circle>',
-        f'  <line x1="780" y1="235" x2="804" y2="235" stroke="{t["secondary"]}" stroke-width="1.6" opacity="0.6" />',
-        f'  <circle cx="792" cy="235" r="2.6" fill="{t["secondary"]}"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.5s" begin="0.5s" repeatCount="indefinite" /></circle>',
-        f'  <line x1="396" y1="525" x2="420" y2="525" stroke="{t["secondary"]}" stroke-width="1.6" opacity="0.6" />',
-        f'  <circle cx="408" cy="525" r="2.6" fill="{t["secondary"]}"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.3s" begin="0.3s" repeatCount="indefinite" /></circle>',
-        f'  <line x1="780" y1="525" x2="804" y2="525" stroke="{t["accent"]}" stroke-width="1.6" opacity="0.6" />',
-        f'  <circle cx="792" cy="525" r="2.6" fill="{t["accent"]}"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.7s" begin="0.8s" repeatCount="indefinite" /></circle>',
+        "",
+        "  <!-- Horizontal Highway #1 (y=426) -->",
+        f'  <line x1="64" y1="426" x2="1136" y2="426" stroke="{t["border"]}" stroke-width="2.2" />',
+        f'  <line x1="64" y1="426" x2="1136" y2="426" stroke="{t["accent"]}" stroke-width="1.8" stroke-dasharray="14 22" opacity="0.72">',
+        '    <animate attributeName="stroke-dashoffset" from="0" to="-72" dur="3.6s" repeatCount="indefinite" />',
+        "  </line>",
+        "  <g>",
+        '    <rect x="-28" y="-1.6" width="28" height="3.2" rx="1.6" fill="url(#packet-lr)" />',
+        f'    <circle cx="0" cy="0" r="3.4" fill="{t["accent"]}" />',
+        '    <animateTransform attributeName="transform" type="translate" values="64 426;1136 426" dur="4.6s" repeatCount="indefinite" />',
+        "  </g>",
+        "",
+        "  <!-- Horizontal Highway #2 (y=758) -->",
+        f'  <line x1="64" y1="758" x2="1136" y2="758" stroke="{t["border"]}" stroke-width="2.2" />',
+        f'  <line x1="64" y1="758" x2="1136" y2="758" stroke="{t["secondary"]}" stroke-width="1.8" stroke-dasharray="14 22" opacity="0.72">',
+        '    <animate attributeName="stroke-dashoffset" from="0" to="-72" dur="3.6s" repeatCount="indefinite" />',
+        "  </line>",
+        "  <g>",
+        '    <rect x="0" y="-1.6" width="28" height="3.2" rx="1.6" fill="url(#packet-rl)" />',
+        f'    <circle cx="0" cy="0" r="3.4" fill="{t["secondary"]}" />',
+        '    <animateTransform attributeName="transform" type="translate" values="1136 758;64 758" dur="5.4s" repeatCount="indefinite" />',
+        "  </g>",
     ]
 
-    for j_idx, jx in enumerate((216, 600, 984)):
-        j_delay = f"{j_idx * 0.6:.1f}"
+    for s_idx, sy in enumerate((260, 592, 924)):
+        tap_color = t["accent"] if s_idx % 2 == 0 else t["secondary"]
         parts.extend([
-            f'  <line x1="{jx}" y1="362" x2="{jx}" y2="398" stroke="{t["border"]}" stroke-width="2" />',
-            f'  <line x1="{jx}" y1="362" x2="{jx}" y2="398" stroke="{t["accent"]}" stroke-width="1.4" opacity="0.55" />',
-            f'  <circle cx="{jx}" cy="362" r="2.2" fill="{t["accent"]}"><animate attributeName="cy" values="362;398;362" dur="2.8s" begin="{j_delay}s" repeatCount="indefinite" /></circle>',
-            f'  <circle cx="{jx}" cy="380" r="5.5" fill="none" stroke="{t["accent"]}" stroke-width="1.3"><animate attributeName="r" values="4.5;9;4.5" dur="2.4s" begin="{j_delay}s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.85;0.15;0.85" dur="2.4s" begin="{j_delay}s" repeatCount="indefinite" /></circle>',
-            f'  <circle cx="{jx}" cy="380" r="2.4" fill="{t["accent"]}" />',
+            f'  <line x1="582" y1="{sy}" x2="618" y2="{sy}" stroke="{t["border"]}" stroke-width="2" />',
+            f'  <line x1="582" y1="{sy}" x2="618" y2="{sy}" stroke="{tap_color}" stroke-width="1.6" opacity="0.7" />',
+            f'  <circle cx="600" cy="{sy}" r="3.2" fill="{tap_color}"><animate attributeName="opacity" values="0.25;1;0.25" dur="{2.1 + s_idx * 0.3:.1f}s" begin="{s_idx * 0.4:.1f}s" repeatCount="indefinite" /></circle>',
         ])
 
-    col_w, row_h, gap_x, gap_y = 360, 254, 24, 36
-    start_x, start_y = 36, 108
+    for h_idx, hy in enumerate((426, 758)):
+        hub_color = t["accent"] if h_idx == 0 else t["secondary"]
+        parts.extend([
+            f'  <circle cx="600" cy="{hy}" r="7" fill="none" stroke="{hub_color}" stroke-width="1.6"><animate attributeName="r" values="7;13;7" dur="2.6s" begin="{h_idx * 0.9:.1f}s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.9;0.15;0.9" dur="2.6s" begin="{h_idx * 0.9:.1f}s" repeatCount="indefinite" /></circle>',
+            f'  <circle cx="600" cy="{hy}" r="3.2" fill="{hub_color}" />',
+        ])
+
+    for j_idx, (jx, jy) in enumerate(((307, 426), (893, 426), (307, 758), (893, 758))):
+        j_delay = f"{j_idx * 0.5:.1f}"
+        j_color = t["accent"] if j_idx % 2 == 0 else t["secondary"]
+        parts.extend([
+            f'  <line x1="{jx}" y1="{jy - 18}" x2="{jx}" y2="{jy + 18}" stroke="{t["border"]}" stroke-width="2" />',
+            f'  <line x1="{jx}" y1="{jy - 18}" x2="{jx}" y2="{jy + 18}" stroke="{j_color}" stroke-width="1.5" opacity="0.6" />',
+            f'  <circle cx="{jx}" cy="{jy - 18}" r="2.6" fill="{j_color}"><animate attributeName="cy" values="{jy - 18};{jy + 18};{jy - 18}" dur="2.8s" begin="{j_delay}s" repeatCount="indefinite" /></circle>',
+            f'  <circle cx="{jx}" cy="{jy}" r="5" fill="none" stroke="{j_color}" stroke-width="1.2"><animate attributeName="r" values="4.5;8.5;4.5" dur="2.4s" begin="{j_delay}s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.85;0.15;0.85" dur="2.4s" begin="{j_delay}s" repeatCount="indefinite" /></circle>',
+            f'  <circle cx="{jx}" cy="{jy}" r="2.4" fill="{j_color}" />',
+        ])
+
+    col_w, row_h, gap_x, gap_y = 550, 296, 36, 36
+    start_x, start_y = 32, 112
     district_accents = [t["accent"], t["secondary"], t["primary"], t["secondary"], t["accent"], t["primary"]]
 
     for idx, dist in enumerate(districts[:6]):
-        col = idx % 3
-        row = idx // 3
+        col = idx % 2
+        row = idx // 2
         cx = start_x + col * (col_w + gap_x)
         cy = start_y + row * (row_h + gap_y)
         accent = district_accents[idx]
@@ -379,45 +417,47 @@ def render_ecosystem(tech_config: dict[str, Any], theme: dict[str, Any]) -> str:
         parts.extend([
             "",
             f'  <!-- District {num_str}: {esc(dist["title"])} -->',
-            f'  <polygon points="{card_pts}" fill="url(#card-bg)" stroke="{t["border"]}" stroke-width="1.3">',
+            f'  <polygon points="{card_pts}" fill="url(#card-bg)" stroke="{t["border"]}" stroke-width="1.4">',
             f'    <animate attributeName="stroke" values="{t["border"]};{accent};{t["border"]};{t["border"]}" keyTimes="0;0.16;0.34;1" dur="7.2s" begin="{pulse_delay}s" repeatCount="indefinite" />',
             "  </polygon>",
-            f'  <line x1="{cx + 20}" y1="{cy}" x2="{cx + col_w - 20}" y2="{cy}" stroke="{accent}" stroke-width="1.4" opacity="0.35" />',
-            f'  <rect x="{cx + 20}" y="{cy - 1.2:.1f}" width="54" height="2.6" rx="1.3" fill="{accent}">',
-            f'    <animate attributeName="x" values="{cx + 20};{cx + col_w - 74};{cx + 20}" dur="{scan_dur}s" begin="{idx * 0.4:.1f}s" repeatCount="indefinite" />',
+            f'  <line x1="{cx + 22}" y1="{cy}" x2="{cx + col_w - 22}" y2="{cy}" stroke="{accent}" stroke-width="1.5" opacity="0.35" />',
+            f'  <rect x="{cx + 22}" y="{cy - 1.5:.1f}" width="84" height="3" rx="1.5" fill="{accent}">',
+            f'    <animate attributeName="x" values="{cx + 22};{cx + col_w - 106};{cx + 22}" dur="{scan_dur}s" begin="{idx * 0.4:.1f}s" repeatCount="indefinite" />',
             "  </rect>",
             "  <!-- Index Pill -->",
-            f'  <rect x="{cx + 16}" y="{cy + 14}" width="26" height="20" rx="4" fill="{well_fill}" stroke="{accent}" stroke-width="0.9" stroke-opacity="0.7" />',
-            f'  <text x="{cx + 29}" y="{cy + 28}" text-anchor="middle" fill="{accent}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700">{num_str}</text>',
-            f'  <text x="{cx + 50}" y="{cy + 29}" fill="{accent}" font-family="{FONT_MONO}" font-size="13.2" font-weight="700" letter-spacing="0.8">{esc(dist["title"].upper())}</text>',
+            f'  <rect x="{cx + 20}" y="{cy + 16}" width="34" height="24" rx="5" fill="{well_fill}" stroke="{accent}" stroke-width="1" stroke-opacity="0.72" />',
+            f'  <text x="{cx + 37}" y="{cy + 32.5:.1f}" text-anchor="middle" fill="{accent}" font-family="{FONT_MONO}" font-size="13" font-weight="700">{num_str}</text>',
+            f'  <text x="{cx + 64}" y="{cy + 34}" fill="{accent}" font-family="{FONT_MONO}" font-size="16.5" font-weight="700" letter-spacing="1.0">{esc(dist["title"].upper())}</text>',
             "  <!-- Live 3-Bar Equalizer -->",
-            f'  <rect x="{cx + 312}" y="{cy + 21}" width="3.5" height="9" rx="1" fill="{accent}"><animate attributeName="height" values="4;12;6;10;4" dur="1.7s" begin="{idx * 0.2:.1f}s" repeatCount="indefinite" /><animate attributeName="y" values="{cy + 26};{cy + 18};{cy + 24};{cy + 20};{cy + 26}" dur="1.7s" begin="{idx * 0.2:.1f}s" repeatCount="indefinite" /></rect>',
-            f'  <rect x="{cx + 318}" y="{cy + 18}" width="3.5" height="12" rx="1" fill="{accent}"><animate attributeName="height" values="11;5;13;7;11" dur="2.1s" begin="{idx * 0.3:.1f}s" repeatCount="indefinite" /><animate attributeName="y" values="{cy + 19};{cy + 25};{cy + 17};{cy + 23};{cy + 19}" dur="2.1s" begin="{idx * 0.3:.1f}s" repeatCount="indefinite" /></rect>',
-            f'  <rect x="{cx + 324}" y="{cy + 22}" width="3.5" height="8" rx="1" fill="{accent}"><animate attributeName="height" values="6;11;4;12;6" dur="1.9s" begin="{idx * 0.15:.2f}s" repeatCount="indefinite" /><animate attributeName="y" values="{cy + 24};{cy + 19};{cy + 26};{cy + 18};{cy + 24}" dur="1.9s" begin="{idx * 0.15:.2f}s" repeatCount="indefinite" /></rect>',
+            f'  <rect x="{cx + 486}" y="{cy + 24}" width="5" height="12" rx="1.4" fill="{accent}"><animate attributeName="height" values="5;16;8;13;5" dur="1.7s" begin="{idx * 0.2:.1f}s" repeatCount="indefinite" /><animate attributeName="y" values="{cy + 31};{cy + 20};{cy + 28};{cy + 23};{cy + 31}" dur="1.7s" begin="{idx * 0.2:.1f}s" repeatCount="indefinite" /></rect>',
+            f'  <rect x="{cx + 494}" y="{cy + 21}" width="5" height="15" rx="1.4" fill="{accent}"><animate attributeName="height" values="14;6;16;9;14" dur="2.1s" begin="{idx * 0.3:.1f}s" repeatCount="indefinite" /><animate attributeName="y" values="{cy + 22};{cy + 30};{cy + 20};{cy + 27};{cy + 22}" dur="2.1s" begin="{idx * 0.3:.1f}s" repeatCount="indefinite" /></rect>',
+            f'  <rect x="{cx + 502}" y="{cy + 25}" width="5" height="11" rx="1.4" fill="{accent}"><animate attributeName="height" values="7;15;5;16;7" dur="1.9s" begin="{idx * 0.15:.2f}s" repeatCount="indefinite" /><animate attributeName="y" values="{cy + 29};{cy + 21};{cy + 31};{cy + 20};{cy + 29}" dur="1.9s" begin="{idx * 0.15:.2f}s" repeatCount="indefinite" /></rect>',
             "  <!-- Pulsing Radar LED -->",
-            f'  <circle cx="{cx + 340}" cy="{cy + 24}" r="5" fill="none" stroke="{accent}" stroke-width="1"><animate attributeName="r" values="3.5;7.5;3.5" dur="2.4s" begin="{pulse_delay}s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.8;0.1;0.8" dur="2.4s" begin="{pulse_delay}s" repeatCount="indefinite" /></circle>',
-            f'  <circle cx="{cx + 340}" cy="{cy + 24}" r="2.4" fill="{accent}" />',
-            f'  <line x1="{cx + 16}" y1="{cy + 46}" x2="{cx + col_w - 16}" y2="{cy + 46}" stroke="{t["border"]}" stroke-width="1" />',
+            f'  <circle cx="{cx + 524}" cy="{cy + 28}" r="5.5" fill="none" stroke="{accent}" stroke-width="1.2"><animate attributeName="r" values="4.5;9;4.5" dur="2.4s" begin="{pulse_delay}s" repeatCount="indefinite" /><animate attributeName="opacity" values="0.85;0.12;0.85" dur="2.4s" begin="{pulse_delay}s" repeatCount="indefinite" /></circle>',
+            f'  <circle cx="{cx + 524}" cy="{cy + 28}" r="3" fill="{accent}" />',
+            f'  <line x1="{cx + 20}" y1="{cy + 56}" x2="{cx + col_w - 20}" y2="{cy + 56}" stroke="{t["border"]}" stroke-width="1.1" />',
         ])
 
-        tile_w, tile_h = 158, 40
+        tile_w, tile_h = 248, 46
         for t_idx, item in enumerate(dist["items"][:8]):
             t_col = t_idx % 2
             t_row = t_idx // 2
-            tx = cx + 16 + t_col * (tile_w + 12)
-            ty = cy + 56 + t_row * (tile_h + 9)
+            tx = cx + 20 + t_col * (tile_w + 14)
+            ty = cy + 68 + t_row * (tile_h + 10)
             icon_svg = _tech_icon(item, accent)
             label = _short_label(item)
+            dot_delay = f"{(idx * 0.4) + (t_idx * 0.25):.2f}"
 
             parts.extend([
-                f'  <rect x="{tx}" y="{ty}" width="{tile_w}" height="{tile_h}" rx="7" fill="{t["surface_elevated"]}" stroke="{t["border"]}" stroke-width="0.95" />',
-                f'  <rect x="{tx + 6}" y="{ty + 6}" width="28" height="28" rx="6" fill="{well_fill}" stroke="{t["border"]}" stroke-width="0.7" />',
-                f'  <g transform="translate({tx + 10}, {ty + 10}) scale(1.25)">{icon_svg}</g>',
-                f'  <text x="{tx + 40}" y="{ty + 24.5:.1f}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="11.6" font-weight="600">{esc(label)}</text>',
+                f'  <rect x="{tx}" y="{ty}" width="{tile_w}" height="{tile_h}" rx="8" fill="{t["surface_elevated"]}" stroke="{t["border"]}" stroke-width="1" />',
+                f'  <rect x="{tx + 6}" y="{ty + 6}" width="34" height="34" rx="7" fill="{well_fill}" stroke="{t["border"]}" stroke-width="0.8" />',
+                f'  <g transform="translate({tx + 11}, {ty + 11}) scale(1.5)">{icon_svg}</g>',
+                f'  <text x="{tx + 50}" y="{ty + 28.5:.1f}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="16" font-weight="600">{esc(label)}</text>',
+                f'  <circle cx="{tx + 234}" cy="{ty + 23}" r="2.2" fill="{accent}" opacity="0.5"><animate attributeName="opacity" values="0.22;0.9;0.22" dur="2.8s" begin="{dot_delay}s" repeatCount="indefinite" /></circle>',
             ])
 
     # Upgraded Chamfered Complementary Footer Bar
-    fx, fy, fw, fh, fch = 36, 676, 1128, 58, 10
+    fx, fy, fw, fh, fch = 32, 1096, 1136, 68, 10
     foot_pts = (
         f"{fx + fch},{fy} {fx + fw - fch},{fy} {fx + fw},{fy + fch} "
         f"{fx + fw},{fy + fh - fch} {fx + fw - fch},{fy + fh} {fx + fch},{fy + fh} "
@@ -426,26 +466,26 @@ def render_ecosystem(tech_config: dict[str, Any], theme: dict[str, Any]) -> str:
     parts.extend([
         "",
         "  <!-- Complementary Capabilities Bar -->",
-        f'  <polygon points="{foot_pts}" fill="url(#card-bg)" stroke="{t["border"]}" stroke-width="1.2" />',
+        f'  <polygon points="{foot_pts}" fill="url(#card-bg)" stroke="{t["border"]}" stroke-width="1.3" />',
         f'  <rect x="{fx}" y="{fy + 12}" width="4" height="{fh - 24}" fill="{t["accent"]}" />',
-        f'  <text x="56" y="709" fill="{t["accent"]}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" letter-spacing="1.0">COMPLEMENTARY</text>',
+        f'  <text x="54" y="1135" fill="{t["accent"]}" font-family="{FONT_MONO}" font-size="13.5" font-weight="700" letter-spacing="1.1">COMPLEMENTARY</text>',
     ])
 
-    chip_x = 186.0
+    chip_x = 196
     for c_item in complementary:
-        cw = max(92.0, len(c_item) * 8.2 + 46.0)
-        cy_chip = fy + 13
+        cw = max(108, round(len(c_item) * 9.5 + 56))
+        cy_chip = fy + 14
         icon_svg = _tech_icon(c_item, t["accent"])
         parts.extend([
-            f'  <rect x="{chip_x:.0f}" y="{cy_chip}" width="{cw:.0f}" height="32" rx="6" fill="{t["surface_elevated"]}" stroke="{t["border"]}" stroke-width="0.95" />',
-            f'  <g transform="translate({chip_x + 8:.0f}, {cy_chip + 7}) scale(1.12)">{icon_svg}</g>',
-            f'  <text x="{chip_x + 32:.0f}" y="{cy_chip + 20.5:.1f}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="12" font-weight="600">{esc(c_item)}</text>',
+            f'  <rect x="{chip_x}" y="{cy_chip}" width="{cw}" height="40" rx="7" fill="{t["surface_elevated"]}" stroke="{t["border"]}" stroke-width="1" />',
+            f'  <g transform="translate({chip_x + 10}, {cy_chip + 9}) scale(1.35)">{icon_svg}</g>',
+            f'  <text x="{chip_x + 40}" y="{cy_chip + 25.5:.1f}" fill="{t["text_primary"]}" font-family="{FONT_SANS}" font-size="15" font-weight="600">{esc(c_item)}</text>',
         ])
-        chip_x += cw + 12.0
+        chip_x += cw + 14
 
     parts.extend([
-        f'  <circle cx="916" cy="705" r="3" fill="{t["accent"]}"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" /></circle>',
-        f'  <text x="1146" y="709" text-anchor="end" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="11">MODULAR ARCHITECTURE · ZERO-JS SVG</text>',
+        f'  <circle cx="876" cy="1130" r="3.5" fill="{t["accent"]}"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" /></circle>',
+        f'  <text x="1148" y="1135" text-anchor="end" fill="{t["text_secondary"]}" font-family="{FONT_MONO}" font-size="12.5">MODULAR ARCHITECTURE · ZERO-JS SVG</text>',
         "</svg>",
     ])
     return "\n".join(parts) + "\n"
