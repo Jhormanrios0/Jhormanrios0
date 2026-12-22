@@ -72,9 +72,9 @@ Beyond writing code, I focus on software architecture, technical documentation, 
 ## Engineering Workflow
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/workflow-dark.svg?v=2" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/workflow-light.svg?v=2" />
-  <img src="./assets/generated/workflow-dark.svg?v=2" alt="Engineering Workflow: Analyze, Design, Build, Automate, Validate, Improve" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/workflow-dark.svg?v=3" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/workflow-light.svg?v=3" />
+  <img src="./assets/generated/workflow-dark.svg?v=3" alt="Engineering Workflow: Analyze, Design, Build, Automate, Validate, Improve" width="100%" />
 </picture>
 
 - **Understand before implementing** — Analyze requirements, dependencies, and API contracts before touching code.

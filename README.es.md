@@ -72,9 +72,9 @@ Más allá del código, me enfoco en arquitectura de software, documentación t�
 ## Flujo de ingeniería
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/workflow-dark.svg?v=2" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/workflow-light.svg?v=2" />
-  <img src="./assets/generated/workflow-dark.svg?v=2" alt="Flujo de ingeniería: Analizar, Diseñar, Construir, Automatizar, Validar, Mejorar" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/workflow-dark.svg?v=3" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/workflow-light.svg?v=3" />
+  <img src="./assets/generated/workflow-dark.svg?v=3" alt="Flujo de ingeniería: Analizar, Diseñar, Construir, Automatizar, Validar, Mejorar" width="100%" />
 </picture>
 
 - **Entender antes de implementar** — Analizar requisitos, dependencias y contratos de API antes de modificar código.
