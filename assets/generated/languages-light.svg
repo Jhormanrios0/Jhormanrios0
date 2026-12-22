@@ -87,23 +87,23 @@
   <circle cx="265" cy="336" r="134" fill="none" stroke="#F1F5F9" stroke-width="22" />
   <!-- Segmented True-Proportion Data Donut -->
   <g transform="rotate(-90 265 336)">
-    <circle cx="265" cy="336" r="134" fill="none" stroke="#0891B2" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="0.00">
-      <animate attributeName="stroke-dasharray" from="0 841.95" to="701.53 140.41" dur="1.0s" begin="0s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+    <circle cx="265" cy="336" r="134" fill="none" stroke="#0891B2" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-0.00">
+      <animate attributeName="stroke-dasharray" from="0 841.95" to="701.11 140.83" dur="1.0s" begin="0s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
     </circle>
-    <circle cx="265" cy="336" r="134" fill="none" stroke="#0284C7" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-704.53">
-      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;43.96 797.99" keyTimes="0;0.091;1" dur="1.10s" begin="0s" fill="freeze" />
+    <circle cx="265" cy="336" r="134" fill="none" stroke="#0284C7" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-704.11">
+      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;43.92 798.02" keyTimes="0;0.091;1" dur="1.10s" begin="0s" fill="freeze" />
     </circle>
-    <circle cx="265" cy="336" r="134" fill="none" stroke="#059669" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-751.49">
-      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;27.57 814.38" keyTimes="0;0.167;1" dur="1.20s" begin="0s" fill="freeze" />
+    <circle cx="265" cy="336" r="134" fill="none" stroke="#059669" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-751.04">
+      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;27.55 814.40" keyTimes="0;0.167;1" dur="1.20s" begin="0s" fill="freeze" />
     </circle>
-    <circle cx="265" cy="336" r="134" fill="none" stroke="#7C3AED" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-782.06">
-      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;15.07 826.87" keyTimes="0;0.231;1" dur="1.30s" begin="0s" fill="freeze" />
+    <circle cx="265" cy="336" r="134" fill="none" stroke="#7C3AED" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-781.58">
+      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;15.06 826.89" keyTimes="0;0.231;1" dur="1.30s" begin="0s" fill="freeze" />
     </circle>
-    <circle cx="265" cy="336" r="134" fill="none" stroke="#D97706" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-800.13">
-      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;12.45 829.50" keyTimes="0;0.286;1" dur="1.40s" begin="0s" fill="freeze" />
+    <circle cx="265" cy="336" r="134" fill="none" stroke="#D97706" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-799.64">
+      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;12.44 829.51" keyTimes="0;0.286;1" dur="1.40s" begin="0s" fill="freeze" />
     </circle>
-    <circle cx="265" cy="336" r="134" fill="none" stroke="#2563EB" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-815.58">
-      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;9.37 832.58" keyTimes="0;0.333;1" dur="1.50s" begin="0s" fill="freeze" />
+    <circle cx="265" cy="336" r="134" fill="none" stroke="#2563EB" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-815.08">
+      <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;9.87 832.08" keyTimes="0;0.333;1" dur="1.50s" begin="0s" fill="freeze" />
     </circle>
     <circle cx="265" cy="336" r="134" fill="none" stroke="#DB2777" stroke-width="22" stroke-dasharray="0 841.95" stroke-dashoffset="-827.95">
       <animate attributeName="stroke-dasharray" values="0 841.95;0 841.95;4.00 837.95" keyTimes="0;0.375;1" dur="1.60s" begin="0s" fill="freeze" />
@@ -148,7 +148,7 @@
   <circle cx="265" cy="336" r="82" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
   <circle cx="265" cy="336" r="74" fill="none" stroke="#0891B2" stroke-width="1" stroke-dasharray="4 6" opacity="0.45" />
   <text x="265" y="302" text-anchor="middle" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.4">DOMINANT</text>
-  <text x="265" y="339" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="700">85.0%</text>
+  <text x="265" y="339" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="700">84.9%</text>
   <text x="265" y="361" text-anchor="middle" fill="#0891B2" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">JavaScript</text>
   <text x="265" y="381" text-anchor="middle" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5">12.9 MB · 8 LANGS</text>
   <text x="52" y="544" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10">DONUT: LINEAR SHARE</text>
@@ -176,12 +176,12 @@
   <clipPath id="ribbon-clip"><rect x="546" y="128" width="602" height="14" rx="7" /></clipPath>
   <rect x="546" y="128" width="602" height="14" rx="7" fill="#E2E8F0" />
   <g clip-path="url(#ribbon-clip)">
-    <rect x="546.0" y="128" width="505.8" height="14" fill="#0891B2" />
-    <rect x="1051.8" y="128" width="33.6" height="14" fill="#0284C7" />
-    <rect x="1085.3" y="128" width="21.9" height="14" fill="#059669" />
-    <rect x="1107.2" y="128" width="12.9" height="14" fill="#7C3AED" />
-    <rect x="1120.1" y="128" width="11.0" height="14" fill="#D97706" />
-    <rect x="1131.2" y="128" width="8.8" height="14" fill="#2563EB" />
+    <rect x="546.0" y="128" width="505.5" height="14" fill="#0891B2" />
+    <rect x="1051.5" y="128" width="33.6" height="14" fill="#0284C7" />
+    <rect x="1085.0" y="128" width="21.8" height="14" fill="#059669" />
+    <rect x="1106.9" y="128" width="12.9" height="14" fill="#7C3AED" />
+    <rect x="1119.8" y="128" width="11.0" height="14" fill="#D97706" />
+    <rect x="1130.8" y="128" width="9.2" height="14" fill="#2563EB" />
     <rect x="1140.0" y="128" width="4.0" height="14" fill="#DB2777" />
     <rect x="1144.0" y="128" width="4.0" height="14" fill="#64748B" />
     <rect x="456" y="128" width="90" height="14" fill="url(#bar-shimmer)">
@@ -190,7 +190,7 @@
   </g>
 
   <!-- Row 01: JavaScript -->
-  <clipPath id="bar-clip-0"><rect x="620" y="182" width="475.7" height="8" rx="4" /></clipPath>
+  <clipPath id="bar-clip-0"><rect x="620" y="182" width="475.5" height="8" rx="4" /></clipPath>
   <rect x="546" y="154" width="602" height="42" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
   <rect x="546" y="162" width="3" height="26" rx="1.5" fill="#0891B2" />
   <rect x="556" y="164" width="26" height="22" rx="5" fill="#E2E8F0" stroke="#0891B2" stroke-width="0.9" stroke-opacity="0.65" />
@@ -198,11 +198,11 @@
   <rect x="589" y="164" width="22" height="22" rx="5" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
   <g transform="translate(592, 167)"><rect x="0" y="0" width="16" height="16" rx="3" fill="#0891B2" /><text x="8" y="11.5" text-anchor="middle" fill="#0F172A" font-family="ui-monospace, monospace" font-size="8.6" font-weight="800">JS</text></g>
   <text x="620" y="174" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">JavaScript</text>
-  <text x="1136" y="174" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5"><tspan fill="#0891B2" font-weight="700">85.0%</tspan> <tspan fill="#475569">· 10.9 MB</tspan></text>
+  <text x="1136" y="174" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5"><tspan fill="#0891B2" font-weight="700">84.9%</tspan> <tspan fill="#475569">· 10.9 MB</tspan></text>
   <rect x="620" y="182" width="516" height="8" rx="4" fill="#E2E8F0" />
   <g clip-path="url(#bar-clip-0)">
     <rect x="620" y="182" width="0" height="8" rx="4" fill="#0891B2">
-      <animate attributeName="width" from="0" to="475.7" dur="1.05s" begin="0.00s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+      <animate attributeName="width" from="0" to="475.5" dur="1.05s" begin="0.00s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
     </rect>
     <rect x="560" y="182" width="56" height="8" fill="url(#bar-shimmer)">
       <animate attributeName="x" values="560;1140" dur="3.4s" begin="1.00s" repeatCount="indefinite" />
@@ -211,7 +211,7 @@
   <rect x="620" y="182" width="516" height="8" rx="4" fill="url(#led-mask)" />
 
   <!-- Row 02: Jupyter Notebook -->
-  <clipPath id="bar-clip-1"><rect x="620" y="231" width="121.9" height="8" rx="4" /></clipPath>
+  <clipPath id="bar-clip-1"><rect x="620" y="231" width="121.8" height="8" rx="4" /></clipPath>
   <rect x="546" y="203" width="602" height="42" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
   <rect x="546" y="211" width="3" height="26" rx="1.5" fill="#0284C7" />
   <rect x="556" y="213" width="26" height="22" rx="5" fill="#E2E8F0" stroke="#0284C7" stroke-width="0.9" stroke-opacity="0.65" />
@@ -223,7 +223,7 @@
   <rect x="620" y="231" width="516" height="8" rx="4" fill="#E2E8F0" />
   <g clip-path="url(#bar-clip-1)">
     <rect x="620" y="231" width="0" height="8" rx="4" fill="#0284C7">
-      <animate attributeName="width" from="0" to="121.9" dur="1.05s" begin="0.09s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+      <animate attributeName="width" from="0" to="121.8" dur="1.05s" begin="0.09s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
     </rect>
     <rect x="560" y="231" width="56" height="8" fill="url(#bar-shimmer)">
       <animate attributeName="x" values="560;1140" dur="3.4s" begin="1.35s" repeatCount="indefinite" />
@@ -295,7 +295,7 @@
   <rect x="620" y="378" width="516" height="8" rx="4" fill="url(#led-mask)" />
 
   <!-- Row 06: Python -->
-  <clipPath id="bar-clip-5"><rect x="620" y="427" width="62.5" height="8" rx="4" /></clipPath>
+  <clipPath id="bar-clip-5"><rect x="620" y="427" width="63.8" height="8" rx="4" /></clipPath>
   <rect x="546" y="399" width="602" height="42" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
   <rect x="546" y="407" width="3" height="26" rx="1.5" fill="#2563EB" />
   <rect x="556" y="409" width="26" height="22" rx="5" fill="#E2E8F0" stroke="#2563EB" stroke-width="0.9" stroke-opacity="0.65" />
@@ -303,11 +303,11 @@
   <rect x="589" y="409" width="22" height="22" rx="5" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="0.7" />
   <g transform="translate(592, 412)"><path d="M8 1.5 C5 1.5 5 3.5 5 5.5 H9 V6.5 H4 C2.5 6.5 2 8 2 9.5 C2 11 2.5 12.5 4 12.5 H5.5 V10.5 C5.5 9 6.5 8 8 8 H10.5 C11.8 8 12.5 7 12.5 5.5 V3.5 C12.5 2 11 1.5 8 1.5 Z" fill="#2563EB" /><path d="M8 14.5 C11 14.5 11 12.5 11 10.5 H7 V9.5 H12 C13.5 9.5 14 8 14 6.5 C14 5 13.5 3.5 12 3.5 H10.5 V5.5 C10.5 7 9.5 8 8 8 H5.5 C4.2 8 3.5 9 3.5 10.5 V12.5 C3.5 14 5 14.5 8 14.5 Z" fill="#FACC15" opacity="0.9" /></g>
   <text x="620" y="419" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Python</text>
-  <text x="1136" y="419" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5"><tspan fill="#2563EB" font-weight="700">1.5%</tspan> <tspan fill="#475569">· 189.0 KB</tspan></text>
+  <text x="1136" y="419" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5"><tspan fill="#2563EB" font-weight="700">1.5%</tspan> <tspan fill="#475569">· 196.7 KB</tspan></text>
   <rect x="620" y="427" width="516" height="8" rx="4" fill="#E2E8F0" />
   <g clip-path="url(#bar-clip-5)">
     <rect x="620" y="427" width="0" height="8" rx="4" fill="#2563EB">
-      <animate attributeName="width" from="0" to="62.5" dur="1.05s" begin="0.45s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+      <animate attributeName="width" from="0" to="63.8" dur="1.05s" begin="0.45s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
     </rect>
     <rect x="560" y="427" width="56" height="8" fill="url(#bar-shimmer)">
       <animate attributeName="x" values="560;1140" dur="3.4s" begin="2.75s" repeatCount="indefinite" />
@@ -337,7 +337,7 @@
   <rect x="620" y="476" width="516" height="8" rx="4" fill="url(#led-mask)" />
 
   <!-- Row 08: PLpgSQL -->
-  <clipPath id="bar-clip-7"><rect x="620" y="525" width="18.3" height="8" rx="4" /></clipPath>
+  <clipPath id="bar-clip-7"><rect x="620" y="525" width="18.2" height="8" rx="4" /></clipPath>
   <rect x="546" y="497" width="602" height="42" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
   <rect x="546" y="505" width="3" height="26" rx="1.5" fill="#64748B" />
   <rect x="556" y="507" width="26" height="22" rx="5" fill="#E2E8F0" stroke="#64748B" stroke-width="0.9" stroke-opacity="0.65" />
@@ -349,7 +349,7 @@
   <rect x="620" y="525" width="516" height="8" rx="4" fill="#E2E8F0" />
   <g clip-path="url(#bar-clip-7)">
     <rect x="620" y="525" width="0" height="8" rx="4" fill="#64748B">
-      <animate attributeName="width" from="0" to="18.3" dur="1.05s" begin="0.63s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
+      <animate attributeName="width" from="0" to="18.2" dur="1.05s" begin="0.63s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" />
     </rect>
     <rect x="560" y="525" width="56" height="8" fill="url(#bar-shimmer)">
       <animate attributeName="x" values="560;1140" dur="3.4s" begin="3.45s" repeatCount="indefinite" />
