@@ -18,6 +18,8 @@ EXPECTED_FILES = [
     "developer-signals-light.svg",
     "engineering-ecosystem-dark.svg",
     "engineering-ecosystem-light.svg",
+    "experience-dark.svg",
+    "experience-light.svg",
     "languages-dark.svg",
     "languages-light.svg",
     "workflow-dark.svg",

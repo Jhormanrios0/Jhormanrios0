@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from contribution_city import render_contribution_city
 from connect import render_connect, render_connect_button
 from ecosystem import render_ecosystem
+from experience import render_experience
 from github_client import fetch_github_data
 from hero import render_hero
 from languages import render_languages
@@ -47,6 +48,7 @@ def main() -> int:
             f"contribution-city-{theme_key}.svg": render_contribution_city(theme, github_data),
             f"developer-signals-{theme_key}.svg": render_signals(theme, github_data),
             f"engineering-ecosystem-{theme_key}.svg": render_ecosystem(tech_config, theme),
+            f"experience-{theme_key}.svg": render_experience(theme),
             f"languages-{theme_key}.svg": render_languages(theme, github_data),
             f"workflow-{theme_key}.svg": render_workflow(profile, theme),
             f"connect-{theme_key}.svg": render_connect(profile, theme),

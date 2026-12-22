@@ -1,13 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 20" width="1200" height="20" role="img" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 24" width="1200" height="24" role="img" aria-hidden="true">
   <defs>
-    <linearGradient id="pulse" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0" />
-      <stop offset="50%" stop-color="#22D3EE" stop-opacity="1" />
-      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" />
+    <linearGradient id="pulse-lr" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="pulse-rl" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
     </linearGradient>
   </defs>
-  <line x1="0" y1="10" x2="1200" y2="10" stroke="#1E293B" stroke-width="1.5" />
-  <rect x="-220" y="9" width="220" height="2" rx="1" fill="url(#pulse)">
-    <animate attributeName="x" values="-220;1200" dur="4.2s" repeatCount="indefinite" />
+  <line x1="0" y1="12" x2="1200" y2="12" stroke="#38BDF8" stroke-width="1.2" stroke-opacity="0.26" />
+  <rect x="-240" y="10.8" width="240" height="2.4" rx="1.2" fill="url(#pulse-lr)">
+    <animate attributeName="x" values="-240;1200" dur="4.2s" repeatCount="indefinite" />
   </rect>
+  <rect x="1200" y="11" width="180" height="2" rx="1" fill="url(#pulse-rl)">
+    <animate attributeName="x" values="1200;-180" dur="5.4s" repeatCount="indefinite" />
+  </rect>
+  <polygon points="600,5 607,12 600,19 593,12" fill="#0F172A" stroke="#22D3EE" stroke-width="1.3" stroke-opacity="0.8" />
+  <circle cx="600" cy="12" r="2.2" fill="#22D3EE"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite" /></circle>
 </svg>

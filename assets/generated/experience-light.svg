@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Engineering Experience — Capability Matrix</title>
+  <desc id="svg-desc">Eight practical engineering domains and four active R&amp;D exploration tracks in a unified HUD matrix.</desc>
+
+  <defs>
+    <linearGradient id="exp-bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F8FAFC" /><stop offset="100%" stop-color="#FFFFFF" /></linearGradient>
+    <linearGradient id="exp-card" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" /><stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.98" /></linearGradient>
+    <radialGradient id="exp-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0891B2" stop-opacity="0.09" /><stop offset="65%" stop-color="#1D4ED8" stop-opacity="0.04" /><stop offset="100%" stop-color="#F8FAFC" stop-opacity="0" /></radialGradient>
+    <linearGradient id="exp-pkt" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#0891B2" stop-opacity="0" /><stop offset="100%" stop-color="#0891B2" stop-opacity="1" /></linearGradient>
+    <pattern id="exp-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="0.9" stroke-opacity="0.45" /></pattern>
+  </defs>
+  <rect x="2" y="2" width="1196" height="686" rx="18" fill="url(#exp-bg)" stroke="#CBD5E1" stroke-width="1.5" />
+  <rect x="2" y="2" width="1196" height="686" rx="18" fill="url(#exp-grid)" />
+  <ellipse cx="600" cy="345" rx="520" ry="270" fill="url(#exp-glow)"><animate attributeName="opacity" values="0.65;1;0.65" dur="6s" repeatCount="indefinite" /></ellipse>
+  <path d="M 18 44 V 18 H 44" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" opacity="0.78" />
+  <path d="M 1156 18 H 1182 V 44" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round" opacity="0.78" />
+  <path d="M 18 646 V 672 H 44" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" opacity="0.78" />
+  <path d="M 1156 672 H 1182 V 646" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" opacity="0.78" />
+
+  <!-- Header -->
+  <text x="36" y="36" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="600" letter-spacing="1.4">ENGINEERING CAPABILITIES · PRACTICAL DOMAIN MATRIX</text>
+  <text x="36" y="70" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="-0.4">Engineering Experience</text>
+  <text x="36" y="92" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5">Production systems, automation tooling, architecture &amp; enterprise modernization</text>
+  <rect x="868" y="26" width="300" height="38" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+  <circle cx="890" cy="45" r="4.2" fill="#0891B2"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.1s" repeatCount="indefinite" /></circle>
+  <text x="906" y="49.5" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" letter-spacing="0.4">8 CORE DOMAINS · 4 R&amp;D TRACKS</text>
+
+  <!-- Central Vertical PCB Spine -->
+  <line x1="600" y1="140" x2="600" y2="580" stroke="#CBD5E1" stroke-width="2" />
+  <line x1="600" y1="140" x2="600" y2="580" stroke="#0891B2" stroke-width="1.6" stroke-dasharray="12 18" opacity="0.72"><animate attributeName="stroke-dashoffset" from="0" to="-60" dur="3.2s" repeatCount="indefinite" /></line>
+  <g><rect x="-1.5" y="-24" width="3" height="24" rx="1.5" fill="url(#exp-pkt)" /><circle cx="0" cy="0" r="3" fill="#0891B2" /><animateTransform attributeName="transform" type="translate" values="600 140;600 580" dur="4.6s" repeatCount="indefinite" /></g>
+  <line x1="586" y1="168" x2="614" y2="168" stroke="#CBD5E1" stroke-width="1.8" />
+  <circle cx="600" cy="168" r="2.8" fill="#0891B2"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" begin="0.0s" repeatCount="indefinite" /></circle>
+  <line x1="586" y1="296" x2="614" y2="296" stroke="#CBD5E1" stroke-width="1.8" />
+  <circle cx="600" cy="296" r="2.8" fill="#059669"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" begin="0.4s" repeatCount="indefinite" /></circle>
+  <line x1="586" y1="424" x2="614" y2="424" stroke="#CBD5E1" stroke-width="1.8" />
+  <circle cx="600" cy="424" r="2.8" fill="#2563EB"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" begin="0.8s" repeatCount="indefinite" /></circle>
+  <line x1="586" y1="552" x2="614" y2="552" stroke="#CBD5E1" stroke-width="1.8" />
+  <circle cx="600" cy="552" r="2.8" fill="#DB2777"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" begin="1.2s" repeatCount="indefinite" /></circle>
+
+  <!-- Domain 01: Software Development -->
+  <polygon points="42,112 576,112 586,122 586,214 576,224 42,224 32,214 32,122" fill="url(#exp-card)" stroke="#CBD5E1" stroke-width="1.3"><animate attributeName="stroke" values="#CBD5E1;#0891B2;#0891B2;#CBD5E1;#CBD5E1" keyTimes="0;0.015;0.110;0.125;1" dur="9.6s" repeatCount="indefinite" /></polygon>
+  <rect x="32" y="130" width="3.5" height="76" rx="1.5" fill="#0891B2" />
+  <rect x="52" y="110.8" width="52" height="2.4" rx="1.2" fill="#0891B2"><animate attributeName="x" values="52;514;52" dur="5.0s" begin="0.0s" repeatCount="indefinite" /></rect>
+  <rect x="50" y="134" width="44" height="44" rx="9" fill="#E2E8F0" stroke="#0891B2" stroke-width="1" stroke-opacity="0.55" />
+  <g transform="translate(60, 144)"><rect x="2" y="3" width="20" height="14" rx="2.5" fill="none" stroke="#0891B2" stroke-width="1.6" /><line x1="2" y1="8" x2="22" y2="8" stroke="#0891B2" stroke-width="1.3" /><circle cx="5.5" cy="5.5" r="1" fill="#0891B2" /><circle cx="8.8" cy="5.5" r="1" fill="#0891B2" /><path d="M8 12.5 L6 14 L8 15.5 M16 12.5 L18 14 L16 15.5 M13 11.5 L11 16.5" fill="none" stroke="#0891B2" stroke-width="1.4" stroke-linecap="round" /></g>
+  <rect x="496" y="130" width="72" height="22" rx="5" fill="#E2E8F0" stroke="#0891B2" stroke-width="0.9" stroke-opacity="0.65" />
+  <text x="532" y="145" text-anchor="middle" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.5">01·CORE</text>
+  <text x="108" y="149" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700">Software Development</text>
+  <text x="108" y="173" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">Web apps, admin platforms, reusable components</text>
+  <text x="108" y="193" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">&amp; maintainable production codebases.</text>
+
+  <!-- Domain 02: Frontend Engineering -->
+  <polygon points="624,112 1158,112 1168,122 1168,214 1158,224 624,224 614,214 614,122" fill="url(#exp-card)" stroke="#CBD5E1" stroke-width="1.3"><animate attributeName="stroke" values="#CBD5E1;#CBD5E1;#0284C7;#0284C7;#CBD5E1;#CBD5E1" keyTimes="0;0.110;0.125;0.235;0.250;1" dur="9.6s" repeatCount="indefinite" /></polygon>
+  <rect x="614" y="130" width="3.5" height="76" rx="1.5" fill="#0284C7" />
+  <rect x="634" y="110.8" width="52" height="2.4" rx="1.2" fill="#0284C7"><animate attributeName="x" values="634;1096;634" dur="5.5s" begin="0.3s" repeatCount="indefinite" /></rect>
+  <rect x="632" y="134" width="44" height="44" rx="9" fill="#E2E8F0" stroke="#0284C7" stroke-width="1" stroke-opacity="0.55" />
+  <g transform="translate(642, 144)"><rect x="2" y="3" width="20" height="18" rx="2.5" fill="none" stroke="#0284C7" stroke-width="1.5" /><rect x="5" y="6" width="14" height="5" rx="1" fill="#0284C7" opacity="0.35" /><rect x="5" y="13" width="6" height="5" rx="1" fill="#0284C7" /><rect x="13" y="13" width="6" height="5" rx="1" fill="none" stroke="#0284C7" stroke-width="1.3" /></g>
+  <rect x="1078" y="130" width="72" height="22" rx="5" fill="#E2E8F0" stroke="#0284C7" stroke-width="0.9" stroke-opacity="0.65" />
+  <text x="1114" y="145" text-anchor="middle" fill="#0284C7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.5">02·UI/UX</text>
+  <text x="690" y="149" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700">Frontend Engineering</text>
+  <text x="690" y="173" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">Responsive interfaces, complex forms, dashboards,</text>
+  <text x="690" y="193" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">SEO &amp; component-driven UI systems.</text>
+
+  <!-- Domain 03: Automation & Data -->
+  <polygon points="42,240 576,240 586,250 586,342 576,352 42,352 32,342 32,250" fill="url(#exp-card)" stroke="#CBD5E1" stroke-width="1.3"><animate attributeName="stroke" values="#CBD5E1;#CBD5E1;#059669;#059669;#CBD5E1;#CBD5E1" keyTimes="0;0.235;0.250;0.360;0.375;1" dur="9.6s" repeatCount="indefinite" /></polygon>
+  <rect x="32" y="258" width="3.5" height="76" rx="1.5" fill="#059669" />
+  <rect x="52" y="238.8" width="52" height="2.4" rx="1.2" fill="#059669"><animate attributeName="x" values="52;514;52" dur="6.0s" begin="0.6s" repeatCount="indefinite" /></rect>
+  <rect x="50" y="262" width="44" height="44" rx="9" fill="#E2E8F0" stroke="#059669" stroke-width="1" stroke-opacity="0.55" />
+  <g transform="translate(60, 272)"><circle cx="12" cy="12" r="7" fill="none" stroke="#059669" stroke-width="2.6" stroke-dasharray="3 3" /><circle cx="12" cy="12" r="3" fill="#059669" /><path d="M12 2 V5 M12 19 V22 M2 12 H5 M19 12 H22" stroke="#059669" stroke-width="1.4" stroke-linecap="round" /></g>
+  <rect x="496" y="258" width="72" height="22" rx="5" fill="#E2E8F0" stroke="#059669" stroke-width="0.9" stroke-opacity="0.65" />
+  <text x="532" y="273" text-anchor="middle" fill="#059669" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.5">03·AUTO</text>
+  <text x="108" y="277" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700">Automation &amp; Data</text>
+  <text x="108" y="301" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">PowerShell, Python analytics &amp; reporting, Google</text>
+  <text x="108" y="321" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">Apps Script, backups &amp; DevTools audits.</text>
+
+  <!-- Domain 04: Systems, APIs & Data -->
+  <polygon points="624,240 1158,240 1168,250 1168,342 1158,352 624,352 614,342 614,250" fill="url(#exp-card)" stroke="#CBD5E1" stroke-width="1.3"><animate attributeName="stroke" values="#CBD5E1;#CBD5E1;#7C3AED;#7C3AED;#CBD5E1;#CBD5E1" keyTimes="0;0.360;0.375;0.485;0.500;1" dur="9.6s" repeatCount="indefinite" /></polygon>
+  <rect x="614" y="258" width="3.5" height="76" rx="1.5" fill="#7C3AED" />
+  <rect x="634" y="238.8" width="52" height="2.4" rx="1.2" fill="#7C3AED"><animate attributeName="x" values="634;1096;634" dur="6.5s" begin="0.9s" repeatCount="indefinite" /></rect>
+  <rect x="632" y="262" width="44" height="44" rx="9" fill="#E2E8F0" stroke="#7C3AED" stroke-width="1" stroke-opacity="0.55" />
+  <g transform="translate(642, 272)"><ellipse cx="12" cy="6" rx="7.5" ry="2.8" fill="none" stroke="#7C3AED" stroke-width="1.5" /><path d="M4.5 6 V18 C4.5 19.6 7.9 20.8 12 20.8 C16.1 20.8 19.5 19.6 19.5 18 V6" fill="none" stroke="#7C3AED" stroke-width="1.5" /><path d="M4.5 12 C4.5 13.6 7.9 14.8 12 14.8 C16.1 14.8 19.5 13.6 19.5 12" fill="none" stroke="#7C3AED" stroke-width="1.3" /></g>
+  <rect x="1078" y="258" width="72" height="22" rx="5" fill="#E2E8F0" stroke="#7C3AED" stroke-width="0.9" stroke-opacity="0.65" />
+  <text x="1114" y="273" text-anchor="middle" fill="#7C3AED" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.5">04·DATA</text>
+  <text x="690" y="277" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700">Systems, APIs &amp; Data</text>
+  <text x="690" y="301" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">REST APIs, WebSockets, PostgreSQL, SQL,</text>
+  <text x="690" y="321" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">Cloudflare edge &amp; real-time sync.</text>
+
+  <!-- Domain 05: Enterprise & Infrastructure -->
+  <polygon points="42,368 576,368 586,378 586,470 576,480 42,480 32,470 32,378" fill="url(#exp-card)" stroke="#CBD5E1" stroke-width="1.3"><animate attributeName="stroke" values="#CBD5E1;#CBD5E1;#2563EB;#2563EB;#CBD5E1;#CBD5E1" keyTimes="0;0.485;0.500;0.610;0.625;1" dur="9.6s" repeatCount="indefinite" /></polygon>
+  <rect x="32" y="386" width="3.5" height="76" rx="1.5" fill="#2563EB" />
+  <rect x="52" y="366.8" width="52" height="2.4" rx="1.2" fill="#2563EB"><animate attributeName="x" values="52;514;52" dur="5.0s" begin="1.2s" repeatCount="indefinite" /></rect>
+  <rect x="50" y="390" width="44" height="44" rx="9" fill="#E2E8F0" stroke="#2563EB" stroke-width="1" stroke-opacity="0.55" />
+  <g transform="translate(60, 400)"><rect x="3" y="3" width="18" height="7" rx="1.8" fill="none" stroke="#2563EB" stroke-width="1.5" /><rect x="3" y="14" width="18" height="7" rx="1.8" fill="none" stroke="#2563EB" stroke-width="1.5" /><circle cx="6.5" cy="6.5" r="1.2" fill="#2563EB" /><circle cx="6.5" cy="17.5" r="1.2" fill="#2563EB" /><line x1="10" y1="6.5" x2="18" y2="6.5" stroke="#2563EB" stroke-width="1.3" stroke-linecap="round" /><line x1="10" y1="17.5" x2="18" y2="17.5" stroke="#2563EB" stroke-width="1.3" stroke-linecap="round" /></g>
+  <rect x="496" y="386" width="72" height="22" rx="5" fill="#E2E8F0" stroke="#2563EB" stroke-width="0.9" stroke-opacity="0.65" />
+  <text x="532" y="401" text-anchor="middle" fill="#2563EB" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.5">05·INFRA</text>
+  <text x="108" y="405" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700">Enterprise &amp; Infrastructure</text>
+  <text x="108" y="429" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">Microsoft SharePoint portals, .NET, IIS hosting,</text>
+  <text x="108" y="449" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">virtual machines &amp; institutional portals.</text>
+
+  <!-- Domain 06: Architecture & Scalability -->
+  <polygon points="624,368 1158,368 1168,378 1168,470 1158,480 624,480 614,470 614,378" fill="url(#exp-card)" stroke="#CBD5E1" stroke-width="1.3"><animate attributeName="stroke" values="#CBD5E1;#CBD5E1;#D97706;#D97706;#CBD5E1;#CBD5E1" keyTimes="0;0.610;0.625;0.735;0.750;1" dur="9.6s" repeatCount="indefinite" /></polygon>
+  <rect x="614" y="386" width="3.5" height="76" rx="1.5" fill="#D97706" />
+  <rect x="634" y="366.8" width="52" height="2.4" rx="1.2" fill="#D97706"><animate attributeName="x" values="634;1096;634" dur="5.5s" begin="1.5s" repeatCount="indefinite" /></rect>
+  <rect x="632" y="390" width="44" height="44" rx="9" fill="#E2E8F0" stroke="#D97706" stroke-width="1" stroke-opacity="0.55" />
+  <g transform="translate(642, 400)"><polygon points="12,2.5 21,7.5 21,16.5 12,21.5 3,16.5 3,7.5" fill="none" stroke="#D97706" stroke-width="1.5" stroke-linejoin="round" /><path d="M3 7.5 L12 12.5 L21 7.5 M12 12.5 V21.5" fill="none" stroke="#D97706" stroke-width="1.2" /><circle cx="12" cy="12.5" r="2" fill="#D97706" /></g>
+  <rect x="1078" y="386" width="72" height="22" rx="5" fill="#E2E8F0" stroke="#D97706" stroke-width="0.9" stroke-opacity="0.65" />
+  <text x="1114" y="401" text-anchor="middle" fill="#D97706" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.5">06·ARCH</text>
+  <text x="690" y="405" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700">Architecture &amp; Scalability</text>
+  <text x="690" y="429" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">Scalable web architecture, clean separation</text>
+  <text x="690" y="449" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">of concerns &amp; solid relational data models.</text>
+
+  <!-- Domain 07: App & Repo Security -->
+  <polygon points="42,496 576,496 586,506 586,598 576,608 42,608 32,598 32,506" fill="url(#exp-card)" stroke="#CBD5E1" stroke-width="1.3"><animate attributeName="stroke" values="#CBD5E1;#CBD5E1;#DB2777;#DB2777;#CBD5E1;#CBD5E1" keyTimes="0;0.735;0.750;0.860;0.875;1" dur="9.6s" repeatCount="indefinite" /></polygon>
+  <rect x="32" y="514" width="3.5" height="76" rx="1.5" fill="#DB2777" />
+  <rect x="52" y="494.8" width="52" height="2.4" rx="1.2" fill="#DB2777"><animate attributeName="x" values="52;514;52" dur="6.0s" begin="1.8s" repeatCount="indefinite" /></rect>
+  <rect x="50" y="518" width="44" height="44" rx="9" fill="#E2E8F0" stroke="#DB2777" stroke-width="1" stroke-opacity="0.55" />
+  <g transform="translate(60, 528)"><path d="M12 2.2 L20 5.4 V11.8 C20 16.8 16.5 20.2 12 21.8 C7.5 20.2 4 16.8 4 11.8 V5.4 Z" fill="none" stroke="#DB2777" stroke-width="1.6" stroke-linejoin="round" /><path d="M8.2 12.2 L10.8 14.8 L16 9.2" fill="none" stroke="#DB2777" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <rect x="496" y="514" width="72" height="22" rx="5" fill="#E2E8F0" stroke="#DB2777" stroke-width="0.9" stroke-opacity="0.65" />
+  <text x="532" y="529" text-anchor="middle" fill="#DB2777" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.5">07·SEC</text>
+  <text x="108" y="533" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700">App &amp; Repo Security</text>
+  <text x="108" y="557" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">Hardened GitHub Actions, SHA pinning, least-</text>
+  <text x="108" y="577" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">privilege permissions &amp; Dependabot.</text>
+
+  <!-- Domain 08: AI-Assisted Engineering -->
+  <polygon points="624,496 1158,496 1168,506 1168,598 1158,608 624,608 614,598 614,506" fill="url(#exp-card)" stroke="#CBD5E1" stroke-width="1.3"><animate attributeName="stroke" values="#CBD5E1;#CBD5E1;#0891B2;#0891B2;#CBD5E1;#CBD5E1" keyTimes="0;0.860;0.875;0.970;0.985;1" dur="9.6s" repeatCount="indefinite" /></polygon>
+  <rect x="614" y="514" width="3.5" height="76" rx="1.5" fill="#0891B2" />
+  <rect x="634" y="494.8" width="52" height="2.4" rx="1.2" fill="#0891B2"><animate attributeName="x" values="634;1096;634" dur="6.5s" begin="2.1s" repeatCount="indefinite" /></rect>
+  <rect x="632" y="518" width="44" height="44" rx="9" fill="#E2E8F0" stroke="#0891B2" stroke-width="1" stroke-opacity="0.55" />
+  <g transform="translate(642, 528)"><path d="M12 2 L14.2 9.4 L21.6 11.6 L14.2 13.8 L12 21.2 L9.8 13.8 L2.4 11.6 L9.8 9.4 Z" fill="#0891B2" opacity="0.92" /><circle cx="18.5" cy="5.5" r="1.4" fill="#0891B2" /><circle cx="5.5" cy="18.5" r="1.4" fill="#0891B2" /></g>
+  <rect x="1078" y="514" width="72" height="22" rx="5" fill="#E2E8F0" stroke="#0891B2" stroke-width="0.9" stroke-opacity="0.65" />
+  <text x="1114" y="529" text-anchor="middle" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.5">08·AI</text>
+  <text x="690" y="533" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700">AI-Assisted Engineering</text>
+  <text x="690" y="557" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">AI agents, MCP workflows, prompt engineering</text>
+  <text x="690" y="577" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">&amp; automated technical diagnostics.</text>
+
+  <!-- Currently Exploring R&D Radar Dock -->
+  <polygon points="41,624 1159,624 1168,633 1168,663 1159,672 41,672 32,663 32,633" fill="url(#exp-card)" stroke="#CBD5E1" stroke-width="1.2" />
+  <rect x="32" y="635" width="4" height="26" fill="#0891B2" />
+  <text x="52" y="652" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" letter-spacing="1.0">EXPLORING</text>
+  <rect x="156" y="633" width="208" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
+  <circle cx="169" cy="648" r="2.8" fill="#0891B2"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" begin="0.00s" repeatCount="indefinite" /></circle>
+  <text x="180" y="652.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">AI-Assisted Engineering</text>
+  <rect x="376" y="633" width="162" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
+  <circle cx="389" cy="648" r="2.8" fill="#0284C7"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" begin="0.45s" repeatCount="indefinite" /></circle>
+  <text x="400" y="652.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">AI Agents &amp; MCP</text>
+  <rect x="550" y="633" width="242" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
+  <circle cx="563" cy="648" r="2.8" fill="#059669"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" begin="0.90s" repeatCount="indefinite" /></circle>
+  <text x="574" y="652.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Business Process Automation</text>
+  <rect x="804" y="633" width="232" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.95" />
+  <circle cx="817" cy="648" r="2.8" fill="#7C3AED"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" begin="1.35s" repeatCount="indefinite" /></circle>
+  <text x="828" y="652.5" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Edge &amp; Distributed Systems</text>
+  <circle cx="1074" cy="648" r="3.2" fill="#0891B2"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" repeatCount="indefinite" /></circle>
+  <text x="1148" y="652" text-anchor="end" fill="#0891B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">R&amp;D LIVE</text>
+</svg>

@@ -10,8 +10,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from connect import render_connect, render_connect_button
 from contribution_city import _iso_rotate_project, _level_index, render_contribution_city
 from ecosystem import render_ecosystem
+from experience import render_experience
 from hero import render_hero
 from languages import render_languages
 from signals import render_signals
@@ -83,8 +85,14 @@ class TestGenerators(unittest.TestCase):
                 render_contribution_city(theme, None),
                 render_signals(theme, sample_github),
                 render_ecosystem(self.tech, theme),
+                render_experience(theme),
                 render_languages(theme, sample_github),
+                render_languages(theme, None),
                 render_workflow(self.profile, theme),
+                render_connect(self.profile, theme),
+                render_connect_button("GitHub", "github", theme),
+                render_connect_button("Repositories", "repos", theme),
+                render_connect_button("LinkedIn", "linkedin", theme),
             ]
             for svg in svgs:
                 root = ET.fromstring(svg)
